@@ -366,6 +366,78 @@
         <i data-lucide="log-out" class="h-4 w-4"></i>
         <span>ÇIKIŞ YAP</span>
       </button>
+
+      <!-- 4 SİTE KUTUSU -->
+      <div id="sites-grid-view" class="mx-auto grid max-w-3xl grid-cols-1 gap-6 pt-12 sm:grid-cols-2">
+        <button
+          type="button"
+          data-open-site="finans"
+          class="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-10 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/40 active:translate-y-0"
+        >
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md transition duration-200 group-hover:scale-105">
+            <i data-lucide="landmark" class="h-8 w-8"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-slate-900 group-hover:text-emerald-700">FİNANS</span>
+        </button>
+
+        <button
+          type="button"
+          data-open-site="kutuphane"
+          class="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-10 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:translate-y-0"
+        >
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white shadow-md transition duration-200 group-hover:scale-105">
+            <i data-lucide="book-open" class="h-8 w-8"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-slate-900 group-hover:text-indigo-700">KÜTÜPHANE</span>
+        </button>
+
+        <button
+          type="button"
+          data-open-site="sites3"
+          class="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-10 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40 active:translate-y-0"
+        >
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md transition duration-200 group-hover:scale-105">
+            <i data-lucide="globe" class="h-8 w-8"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-slate-900 group-hover:text-amber-700">SITES 3</span>
+        </button>
+
+        <button
+          type="button"
+          data-open-site="sites4"
+          class="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200/90 bg-white p-10 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-violet-500/40 active:translate-y-0"
+        >
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-md transition duration-200 group-hover:scale-105">
+            <i data-lucide="layers" class="h-8 w-8"></i>
+          </div>
+          <span class="text-xl font-bold tracking-wide text-slate-900 group-hover:text-violet-700">SITES 4</span>
+        </button>
+      </div>
+
+      <!-- SEÇİLEN SİTE EKRANI -->
+      <div id="site-detail-view" class="mx-auto hidden max-w-4xl pt-12">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div id="site-detail-header" class="flex items-center justify-between gap-4 bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-5 text-white">
+            <div class="flex items-center gap-3">
+              <div id="site-detail-icon" class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                <i data-lucide="globe" class="h-5 w-5 text-white"></i>
+              </div>
+              <h2 id="site-detail-title" class="text-xl font-bold tracking-wide">SİTE</h2>
+            </div>
+            <button
+              id="back-to-sites-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/25 sm:text-sm"
+            >
+              <i data-lucide="arrow-left" class="h-4 w-4"></i>
+              <span>Geri Dön</span>
+            </button>
+          </div>
+          <div class="flex min-h-[340px] flex-col items-center justify-center p-8 text-center">
+            <p id="site-detail-body" class="text-sm text-slate-500">Bu site sayfası hazır.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -921,10 +993,65 @@
         }
       }
 
+      const SITES_CONFIG = {
+        finans: {
+          title: 'FİNANS',
+          icon: 'landmark',
+          gradient: 'from-emerald-600 to-teal-600',
+          body: 'FİNANS sitesine hoş geldiniz.'
+        },
+        kutuphane: {
+          title: 'KÜTÜPHANE',
+          icon: 'book-open',
+          gradient: 'from-indigo-600 to-blue-600',
+          body: 'KÜTÜPHANE sitesine hoş geldiniz.'
+        },
+        sites3: {
+          title: 'SITES 3',
+          icon: 'globe',
+          gradient: 'from-amber-500 to-orange-600',
+          body: 'SITES 3 sayfasına hoş geldiniz.'
+        },
+        sites4: {
+          title: 'SITES 4',
+          icon: 'layers',
+          gradient: 'from-violet-600 to-purple-600',
+          body: 'SITES 4 sayfasına hoş geldiniz.'
+        }
+      };
+
+      function openSite(siteKey) {
+        const cfg = SITES_CONFIG[siteKey];
+        if (!cfg) return;
+        const gridView = document.getElementById('sites-grid-view');
+        const detailView = document.getElementById('site-detail-view');
+        const header = document.getElementById('site-detail-header');
+        const iconWrap = document.getElementById('site-detail-icon');
+        const titleEl = document.getElementById('site-detail-title');
+        const bodyEl = document.getElementById('site-detail-body');
+
+        header.className = 'flex items-center justify-between gap-4 bg-gradient-to-r ' + cfg.gradient + ' px-6 py-5 text-white';
+        iconWrap.innerHTML = '<i data-lucide="' + cfg.icon + '" class="h-5 w-5 text-white"></i>';
+        titleEl.textContent = cfg.title;
+        bodyEl.textContent = cfg.body;
+
+        gridView.classList.add('hidden');
+        detailView.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons({ nodes: [iconWrap] });
+      }
+
+      function showSitesGrid() {
+        const gridView = document.getElementById('sites-grid-view');
+        const detailView = document.getElementById('site-detail-view');
+        if (detailView) detailView.classList.add('hidden');
+        if (gridView) gridView.classList.remove('hidden');
+      }
+
       function handleLogout() {
         clearSession();
         setFormAlert('login-alert', '');
         setFormAlert('register-alert', '');
+        showSitesGrid();
         showAuthCard('login');
         renderView();
         showToast('Oturumunuz güvenli şekilde kapatıldı.', 'info');
@@ -1019,6 +1146,14 @@
 
         // Çıkış butonu
         document.getElementById('dash-logout-btn').addEventListener('click', handleLogout);
+
+        // 4 site kutusu ve geri dön butonu
+        document.querySelectorAll('[data-open-site]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openSite(btn.getAttribute('data-open-site'));
+          });
+        });
+        document.getElementById('back-to-sites-btn').addEventListener('click', showSitesGrid);
 
         // Şifre sıfırlama modalı
         document.getElementById('open-reset-btn').addEventListener('click', function () {

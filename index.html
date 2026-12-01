@@ -837,11 +837,11 @@
     </div>
   </div>
 
-  <!-- MODAL 3: GELİR & GİDER KAYIT EKLEME -->
+  <!-- MODAL 3: KAYIT -->
   <div id="gg-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="gg-modal-title">
     <div class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
       <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-        <h3 id="gg-modal-title" class="text-base font-bold text-slate-900">Yeni Gelir / Gider Kaydı</h3>
+        <h3 id="gg-modal-title" class="text-base font-bold tracking-wide text-slate-900">KAYIT</h3>
         <button id="close-gg-modal-btn" type="button" aria-label="Kapat" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
@@ -850,44 +850,34 @@
         <div id="gg-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-700">
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-wide text-slate-700 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-700">
             <input type="radio" name="ggType" value="gelir" checked class="sr-only" />
             <i data-lucide="arrow-up-circle" class="h-4 w-4"></i>
-            <span>Gelir</span>
+            <span>GELİR</span>
           </label>
-          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50 has-[:checked]:text-rose-700">
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-wide text-slate-700 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50 has-[:checked]:text-rose-700">
             <input type="radio" name="ggType" value="gider" class="sr-only" />
             <i data-lucide="arrow-down-circle" class="h-4 w-4"></i>
-            <span>Gider</span>
+            <span>GİDER</span>
           </label>
         </div>
 
+        <!-- Seçilen Kayıt Türüne Göre Dinamik Kategori Seçenekleri -->
         <div>
-          <label for="gg-title" class="mb-1 block text-xs font-medium text-slate-700">Açıklama</label>
-          <input id="gg-title" type="text" required placeholder="Örn: Maaş, Market, Fatura..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+          <label for="gg-category" class="mb-1.5 block text-xs font-semibold text-slate-700">Kategori Seçimi</label>
+          <select id="gg-category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"></select>
         </div>
 
+        <!-- Tarih (Sol) ve Tutar (Sağ) -->
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="gg-amount" class="mb-1 block text-xs font-medium text-slate-700">Tutar (₺)</label>
-            <input id="gg-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
-          </div>
           <div>
             <label for="gg-date" class="mb-1 block text-xs font-medium text-slate-700">Tarih</label>
             <input id="gg-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
           </div>
-        </div>
-
-        <div>
-          <label for="gg-category" class="mb-1 block text-xs font-medium text-slate-700">Kategori</label>
-          <select id="gg-category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-            <option value="Maaş / Gelir">Maaş / Gelir</option>
-            <option value="Ek Gelir">Ek Gelir</option>
-            <option value="Market &amp; Gıda">Market &amp; Gıda</option>
-            <option value="Fatura &amp; Kira">Fatura &amp; Kira</option>
-            <option value="Ulaşım">Ulaşım</option>
-            <option value="Diğer">Diğer</option>
-          </select>
+          <div>
+            <label for="gg-amount" class="mb-1 block text-xs font-medium text-slate-700">Tutar (₺)</label>
+            <input id="gg-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+          </div>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
@@ -1489,6 +1479,20 @@
         }
       }
 
+      const GG_CATEGORIES = {
+        gelir: ['Maaş', 'Yatırım', 'Knight Online', 'İddaa', 'Diğer'],
+        gider: ['Ulaşım', 'Gıda', 'Fatura', 'Banka Ödemeleri', 'Diğer']
+      };
+
+      function updateGgCategoryOptions(type) {
+        const select = document.getElementById('gg-category');
+        if (!select) return;
+        const list = GG_CATEGORIES[type] || GG_CATEGORIES.gelir;
+        select.innerHTML = list.map(function (item) {
+          return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
+        }).join('');
+      }
+
       function renderGgRecords() {
         const container = document.getElementById('gg-records-container');
         if (!container) return;
@@ -1510,10 +1514,10 @@
             '<div class="flex items-center justify-between gap-4 rounded-2xl border border-sky-200/80 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
               '<div class="min-w-0">' +
                 '<div class="flex items-center gap-2">' +
-                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isIncome ? 'Gelir' : 'Gider') + '</span>' +
-                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.title) + '</span>' +
+                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isIncome ? 'GELİR' : 'GİDER') + '</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.category) + '</span>' +
                 '</div>' +
-                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.category) + ' • ' + escapeHtml(rec.date) + '</p>' +
+                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.date) + '</p>' +
               '</div>' +
               '<div class="flex shrink-0 items-center gap-3">' +
                 '<span class="text-sm font-bold ' + amountCls + '">' + sign + formatCurrencyTr(rec.amount) + '</span>' +
@@ -1533,21 +1537,20 @@
 
         const typeInput = document.querySelector('input[name="ggType"]:checked');
         const type = typeInput ? typeInput.value : 'gelir';
-        const title = document.getElementById('gg-title').value.trim();
-        const amount = parseFloat(document.getElementById('gg-amount').value);
-        const date = document.getElementById('gg-date').value;
         const category = document.getElementById('gg-category').value;
+        const date = document.getElementById('gg-date').value;
+        const amount = parseFloat(document.getElementById('gg-amount').value);
 
-        if (!title) {
-          setFormAlert('gg-form-alert', 'Lütfen bir açıklama girin.', 'error');
-          return;
-        }
-        if (!Number.isFinite(amount) || amount <= 0) {
-          setFormAlert('gg-form-alert', 'Lütfen geçerli bir tutar girin.', 'error');
+        if (!category) {
+          setFormAlert('gg-form-alert', 'Lütfen bir kategori seçin.', 'error');
           return;
         }
         if (!date) {
           setFormAlert('gg-form-alert', 'Lütfen bir tarih seçin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          setFormAlert('gg-form-alert', 'Lütfen geçerli bir tutar girin.', 'error');
           return;
         }
 
@@ -1555,17 +1558,17 @@
         records.unshift({
           id: 'gg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           type: type,
-          title: title,
-          amount: amount,
+          category: category,
           date: date,
-          category: category
+          amount: amount
         });
         saveGgRecords(records);
 
         document.getElementById('gg-record-form').reset();
+        updateGgCategoryOptions('gelir');
         closeModal('gg-record-modal');
         renderGgRecords();
-        showToast((type === 'gelir' ? 'Gelir' : 'Gider') + ' kaydı başarıyla eklendi.', 'success');
+        showToast((type === 'gelir' ? 'GELİR' : 'GİDER') + ' kaydı başarıyla eklendi.', 'success');
       }
 
       function selectFinansTab(tabKey) {
@@ -1786,8 +1789,16 @@
         });
 
         // GELİR & GİDER KAYIT butonu ve modalı
+        updateGgCategoryOptions('gelir');
+        document.querySelectorAll('input[name="ggType"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            if (radio.checked) updateGgCategoryOptions(radio.value);
+          });
+        });
         document.getElementById('gg-open-record-btn').addEventListener('click', function () {
           setFormAlert('gg-form-alert', '');
+          const checkedType = document.querySelector('input[name="ggType"]:checked');
+          updateGgCategoryOptions(checkedType ? checkedType.value : 'gelir');
           const dateInput = document.getElementById('gg-date');
           if (dateInput && !dateInput.value) {
             dateInput.value = new Date().toISOString().slice(0, 10);

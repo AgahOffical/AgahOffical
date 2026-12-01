@@ -2284,6 +2284,48 @@
         );
       }
 
+      const YATIRIM_FX = [
+        { code: 'Amerikan Doları', iso: 'USD', symbol: '$', flag: 'us', color: '#1D4ED8' },
+        { code: 'Euro', iso: 'EUR', symbol: '€', flag: 'eu', color: '#1E3A8A' },
+        { code: 'İngiliz Sterlini', iso: 'GBP', symbol: '£', flag: 'gb', color: '#1E40AF' },
+        { code: 'İsviçre Frangı', iso: 'CHF', symbol: 'Fr', flag: 'ch', color: '#DC2626' },
+        { code: 'Japon Yeni', iso: 'JPY', symbol: '¥', flag: 'jp', color: '#BE123C' },
+        { code: 'Kanada Doları', iso: 'CAD', symbol: 'C$', flag: 'ca', color: '#DC2626' },
+        { code: 'Avustralya Doları', iso: 'AUD', symbol: 'A$', flag: 'au', color: '#1E3A8A' },
+        { code: 'Danimarka Kronu', iso: 'DKK', symbol: 'kr', flag: 'dk', color: '#B91C1C' },
+        { code: 'İsveç Kronu', iso: 'SEK', symbol: 'kr', flag: 'se', color: '#0369A1' },
+        { code: 'Kuveyt Dinarı', iso: 'KWD', symbol: 'KD', flag: 'kw', color: '#047857' },
+        { code: 'Norveç Kronu', iso: 'NOK', symbol: 'kr', flag: 'no', color: '#BE123C' },
+        { code: 'Suudi Arabistan Riyali', iso: 'SAR', symbol: '﷼', flag: 'sa', color: '#15803D' }
+      ];
+
+      function getFxLogoHtml(item) {
+        const primary = 'https://flagcdn.com/w160/' + item.flag + '.png';
+        const fallback = 'https://flagcdn.com/w80/' + item.flag + '.png';
+        return (
+          '<span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-0.5 shadow-md ring-2 ring-white" style="background:linear-gradient(145deg,#ffffff 0%,#cbd5e1 100%);">' +
+            '<span class="relative h-full w-full overflow-hidden rounded-full shadow-inner">' +
+              '<img ' +
+                'src="' + escapeHtml(primary) + '" ' +
+                'data-fallback-list="' + escapeHtml(fallback) + '" ' +
+                'data-fallback-color="' + escapeHtml(item.color) + '" ' +
+                'data-fallback-initials="' + escapeHtml(item.symbol) + '" ' +
+                'alt="' + escapeHtml(item.code) + ' Logosu" ' +
+                'referrerpolicy="no-referrer" ' +
+                'decoding="async" ' +
+                'class="fund-logo-img h-full w-full object-cover" ' +
+              '/>' +
+              '<span class="pointer-events-none absolute inset-0 rounded-full" style="background:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0) 48%,rgba(15,23,42,0.18) 100%);"></span>' +
+            '</span>' +
+            '<span class="absolute -bottom-0.5 -right-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full px-1 text-[9px] font-extrabold text-white shadow-sm ring-1 ring-white" style="background:' + escapeHtml(item.color) + ';">' + escapeHtml(item.symbol) + '</span>' +
+          '</span>'
+        );
+      }
+
+      function getFxByCode(code) {
+        return YATIRIM_FX.find(function (f) { return f.code === code; }) || YATIRIM_FX[0];
+      }
+
       function getMetalByCode(code) {
         return YATIRIM_METALS.find(function (m) { return m.code === code; }) || YATIRIM_METALS[0];
       }
@@ -2303,6 +2345,7 @@
         if (val === 'Hisse Senedi') return 'stock';
         if (val === 'Altın') return 'gold';
         if (val === 'Kıymetli Maden') return 'metal';
+        if (val === 'Döviz') return 'fx';
         return 'none';
       }
 
@@ -2315,7 +2358,17 @@
         const trigger = document.getElementById('yatirim-fund-trigger');
 
         let chosenCode = code;
-        if (mode === 'metal') {
+        if (mode === 'fx') {
+          const fx = getFxByCode(code);
+          chosenCode = fx.code;
+          if (hiddenInput) hiddenInput.value = fx.code;
+          if (selectedEl) {
+            selectedEl.innerHTML =
+              getFxLogoHtml(fx) +
+              '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(fx.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(fx.iso) + '</span></span>';
+            attachFundLogoFallbacks(selectedEl);
+          }
+        } else if (mode === 'metal') {
           const metal = getMetalByCode(code);
           chosenCode = metal.code;
           if (hiddenInput) hiddenInput.value = metal.code;
@@ -2376,6 +2429,29 @@
 
         const q = String(filterText || '').trim().toLowerCase();
         const currentCode = hiddenInput ? hiddenInput.value : '';
+
+        if (mode === 'fx') {
+          if (searchWrap) searchWrap.classList.add('hidden');
+          optionsBox.innerHTML = YATIRIM_FX.map(function (fx) {
+            const active = fx.code === currentCode;
+            const cls = active
+              ? 'flex w-full items-center gap-2.5 rounded-xl bg-blue-50 px-3 py-2 text-left ring-1 ring-blue-200 transition'
+              : 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100';
+            return (
+              '<button type="button" role="option" data-fund-option="' + escapeHtml(fx.code) + '" class="' + cls + '">' +
+                getFxLogoHtml(fx) +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="truncate text-sm font-extrabold text-slate-900">' + escapeHtml(fx.code) + '</span>' +
+                    '<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">' + escapeHtml(fx.iso) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+          attachFundLogoFallbacks(optionsBox);
+          return;
+        }
 
         if (mode === 'metal') {
           if (searchWrap) searchWrap.classList.add('hidden');
@@ -2479,12 +2555,12 @@
         if (!fundWrap || !assetWrap) return;
 
         if (searchInput) searchInput.value = '';
-        if (mode === 'fund' || mode === 'stock' || mode === 'gold' || mode === 'metal') {
+        if (mode === 'fund' || mode === 'stock' || mode === 'gold' || mode === 'metal' || mode === 'fx') {
           fundWrap.classList.remove('hidden');
           assetWrap.classList.add('hidden');
-          const defaultCode = mode === 'metal'
-            ? YATIRIM_METALS[0].code
-            : (mode === 'gold' ? YATIRIM_GOLD[0].code : (mode === 'stock' ? YATIRIM_STOCKS[0].code : YATIRIM_FUNDS[0].code));
+          const defaultCode = mode === 'fx'
+            ? YATIRIM_FX[0].code
+            : (mode === 'metal' ? YATIRIM_METALS[0].code : (mode === 'gold' ? YATIRIM_GOLD[0].code : (mode === 'stock' ? YATIRIM_STOCKS[0].code : YATIRIM_FUNDS[0].code)));
           setSelectedYatirimSub(defaultCode);
           renderYatirimSubOptions('');
         } else {
@@ -2547,12 +2623,15 @@
           const metal = (rec.category === 'Kıymetli Maden' && rec.subcategory)
             ? YATIRIM_METALS.find(function (m) { return m.code === rec.subcategory; })
             : null;
+          const fx = (rec.category === 'Döviz' && rec.subcategory)
+            ? YATIRIM_FX.find(function (x) { return x.code === rec.subcategory; })
+            : null;
           const logoHtml = fund
             ? getFundLogoSvg(fund.brand)
-            : (stock ? getStockLogoHtml(stock) : (gold ? getGoldLogoHtml(gold) : (metal ? getMetalLogoHtml(metal) : '')));
+            : (stock ? getStockLogoHtml(stock) : (gold ? getGoldLogoHtml(gold) : (metal ? getMetalLogoHtml(metal) : (fx ? getFxLogoHtml(fx) : ''))));
           const titleText = fund
             ? (fund.code + ' • ' + fund.issuer)
-            : (stock ? (stock.code + ' • ' + stock.name) : (gold ? gold.code : (metal ? metal.code : (rec.asset || rec.category))));
+            : (stock ? (stock.code + ' • ' + stock.name) : (gold ? gold.code : (metal ? metal.code : (fx ? (fx.code + ' (' + fx.iso + ')') : (rec.asset || rec.category)))));
           const subText = fund
             ? (rec.category + ' • ' + fund.name + ' • ' + rec.date)
             : (rec.category + ' • ' + rec.date);
@@ -2583,7 +2662,7 @@
         setFormAlert('yatirim-form-alert', '');
 
         const category = document.getElementById('yatirim-category').value;
-        const usesSubPicker = category === 'Yatırım Fonu' || category === 'Hisse Senedi' || category === 'Altın' || category === 'Kıymetli Maden';
+        const usesSubPicker = category === 'Yatırım Fonu' || category === 'Hisse Senedi' || category === 'Altın' || category === 'Kıymetli Maden' || category === 'Döviz';
         const subcategory = usesSubPicker ? document.getElementById('yatirim-fund-value').value : '';
         const asset = usesSubPicker ? subcategory : document.getElementById('yatirim-asset').value.trim();
         const date = document.getElementById('yatirim-date').value;

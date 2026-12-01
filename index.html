@@ -77,6 +77,59 @@
         0 3px 8px rgba(6, 78, 59, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
+    .finans-panel-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #dbe4ef;
+      box-shadow:
+        0 5px 0 #cbd5e1,
+        0 8px 15px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .finans-panel-3d:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 0 #94a3b8,
+        0 11px 18px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .finans-panel-3d:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 #94a3b8,
+        0 3px 6px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .finans-panel-3d-active {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 52%, #059669 100%);
+      border: 1px solid #10b981;
+      box-shadow:
+        0 5px 0 #065f46,
+        0 10px 18px rgba(5, 150, 105, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .finans-panel-3d-active:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 0 #065f46,
+        0 13px 20px rgba(5, 150, 105, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .finans-panel-3d-active:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 #065f46,
+        0 3px 8px rgba(5, 150, 105, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
   </style>
 </head>
 <body class="flex min-h-screen flex-col justify-center bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -505,50 +558,198 @@
             </button>
           </div>
 
-          <!-- İki Çizgili Alan İçerisinde Yukarıdan Aşağıya Hizalı Paneller -->
-          <nav class="flex flex-1 flex-col justify-evenly overflow-y-auto border-y-2 border-slate-200 px-3 py-4">
+          <!-- İki Çizgili Alan İçerisinde Yukarıdan Aşağıya Hizalı 3D Paneller -->
+          <nav class="flex flex-1 flex-col justify-evenly gap-3 overflow-y-auto border-y-2 border-slate-200 px-3.5 py-5">
+            <!-- ÖZET: 3D Yükseliş Çizgili Grafik Logosu -->
             <button
               type="button"
               data-finans-tab="ozet"
-              class="finans-nav-btn flex w-full items-center gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-left text-sm font-bold tracking-wide text-emerald-700 ring-1 ring-emerald-200/80 transition"
+              class="finans-nav-btn finans-panel-3d-active flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
             >
-              <i data-lucide="layout-dashboard" class="h-4 w-4 shrink-0"></i>
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gBar1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                  </linearGradient>
+                  <linearGradient id="gBar2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#818cf8"/>
+                    <stop offset="100%" stop-color="#4338ca"/>
+                  </linearGradient>
+                  <linearGradient id="gBar3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                  <linearGradient id="gArrowUp" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fb923c"/>
+                    <stop offset="55%" stop-color="#facc15"/>
+                    <stop offset="100%" stop-color="#fef08a"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Bar 1 -->
+                <path d="M15 28L18 26V41L15 43V28Z" fill="#0369a1"/>
+                <path d="M8 28L11 26H18L15 28H8Z" fill="#7dd3fc"/>
+                <rect x="8" y="28" width="7" height="15" rx="1" fill="url(#gBar1)"/>
+                <!-- 3D Bar 2 -->
+                <path d="M26 22L29 20V41L26 43V22Z" fill="#312e81"/>
+                <path d="M19 22L22 20H29L26 22H19Z" fill="#a5b4fc"/>
+                <rect x="19" y="22" width="7" height="21" rx="1" fill="url(#gBar2)"/>
+                <!-- 3D Bar 3 -->
+                <path d="M37 16L40 14V41L37 43V16Z" fill="#9a3412"/>
+                <path d="M30 16L33 14H40L37 16H30Z" fill="#fef08a"/>
+                <rect x="30" y="16" width="7" height="27" rx="1" fill="url(#gBar3)"/>
+                <!-- 3D Yükseliş Çizgisi ve Ok -->
+                <path d="M7 22L18 15L25 18L39 7" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)"/>
+                <path d="M7 22L18 15L25 18L39 7" stroke="url(#gArrowUp)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M33 6.5H40.5V14" stroke="#7c2d12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)"/>
+                <path d="M33 6.5H40.5V14" stroke="url(#gArrowUp)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
               <span>ÖZET</span>
             </button>
 
+            <!-- GELİR & GİDER: 3D Gelir (Yeşil Yukarı) & Gider (Kırmızı Aşağı) Akış Logosu -->
             <button
               type="button"
               data-finans-tab="gelir-gider"
-              class="finans-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              class="finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
             >
-              <i data-lucide="arrow-left-right" class="h-4 w-4 shrink-0"></i>
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gIncome" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6ee7b7"/>
+                    <stop offset="50%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <linearGradient id="gExpense" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fda4af"/>
+                    <stop offset="50%" stop-color="#f43f5e"/>
+                    <stop offset="100%" stop-color="#be123c"/>
+                  </linearGradient>
+                  <linearGradient id="gCoinMid" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Yeşil Yükselen Gelir Oku -->
+                <path d="M16 9L25 20H20V35H12V20H7L16 9Z" fill="#064e3b" transform="translate(2 2.5)"/>
+                <path d="M16 9L25 20H20V35H12V20H7L16 9Z" fill="url(#gIncome)" stroke="#a7f3d0" stroke-width="1"/>
+                <!-- 3D Kırmızı İnen Gider Oku -->
+                <path d="M32 39L23 28H28V13H36V28H41L32 39Z" fill="#881337" transform="translate(2 2.5)"/>
+                <path d="M32 39L23 28H28V13H36V28H41L32 39Z" fill="url(#gExpense)" stroke="#fecdd3" stroke-width="1"/>
+                <!-- Orta 3D Altın Parıltı -->
+                <circle cx="24" cy="24" r="6" fill="#92400e" transform="translate(1 1.5)"/>
+                <circle cx="24" cy="24" r="6" fill="url(#gCoinMid)" stroke="#fef9c3" stroke-width="1.2"/>
+                <path d="M22 24H26M24 22V26" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
               <span>GELİR &amp; GİDER</span>
             </button>
 
+            <!-- YATIRIM: 3D Dolar İşareti Logosu -->
             <button
               type="button"
               data-finans-tab="yatirim"
-              class="finans-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              class="finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
             >
-              <i data-lucide="trending-up" class="h-4 w-4 shrink-0"></i>
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gGoldFace" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef9c3"/>
+                    <stop offset="35%" stop-color="#facc15"/>
+                    <stop offset="75%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                  <linearGradient id="gGoldSide" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b45309"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Derinlik Katmanı -->
+                <g transform="translate(2.4 2.8)">
+                  <rect x="21.5" y="5" width="5" height="38" rx="2.5" fill="url(#gGoldSide)"/>
+                  <path d="M33.5 16.5C33.5 12.2 29.4 9.5 24 9.5C18.6 9.5 14.5 12.4 14.5 16.8C14.5 21.4 18.4 23.1 24.4 24.4C29.6 25.5 34.5 27.3 34.5 32.5C34.5 37.3 30 40.5 24 40.5C17.8 40.5 13.5 37.4 13.5 32.4" stroke="url(#gGoldSide)" stroke-width="6.2" stroke-linecap="round"/>
+                </g>
+                <!-- Ön Parlak Altın Yüzey -->
+                <rect x="21.5" y="5" width="5" height="38" rx="2.5" fill="url(#gGoldFace)" stroke="#fef08a" stroke-width="0.8"/>
+                <path d="M33.5 16.5C33.5 12.2 29.4 9.5 24 9.5C18.6 9.5 14.5 12.4 14.5 16.8C14.5 21.4 18.4 23.1 24.4 24.4C29.6 25.5 34.5 27.3 34.5 32.5C34.5 37.3 30 40.5 24 40.5C17.8 40.5 13.5 37.4 13.5 32.4" stroke="url(#gGoldFace)" stroke-width="6.2" stroke-linecap="round"/>
+                <path d="M32.5 15.8C32 12.5 28.6 10.5 24 10.5C19.4 10.5 16 12.7 16 16.2" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+              </svg>
               <span>YATIRIM</span>
             </button>
 
+            <!-- BORÇ: 3D Kredi Kartı Logosu -->
             <button
               type="button"
               data-finans-tab="borc"
-              class="finans-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              class="finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
             >
-              <i data-lucide="credit-card" class="h-4 w-4 shrink-0"></i>
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gCardFace" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#60a5fa"/>
+                    <stop offset="50%" stop-color="#4f46e5"/>
+                    <stop offset="100%" stop-color="#312e81"/>
+                  </linearGradient>
+                  <linearGradient id="gChip" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-8 24 24)">
+                  <!-- 3D Kart Alt Kalınlık -->
+                  <rect x="6" y="13" width="36" height="24" rx="5" fill="#1e1b4b" transform="translate(2 3.2)"/>
+                  <!-- Kart Ön Yüz -->
+                  <rect x="6" y="13" width="36" height="24" rx="5" fill="url(#gCardFace)" stroke="#a5b4fc" stroke-width="1"/>
+                  <!-- Parlak Cam Yansıma -->
+                  <path d="M11 13H24L15 37H11C8.2 37 6 34.8 6 32V18C6 15.2 8.2 13 11 13Z" fill="white" fill-opacity="0.14"/>
+                  <!-- Manyetik Şerit / Üst Çizgi -->
+                  <rect x="6" y="18" width="36" height="4" fill="#1e1b4b" fill-opacity="0.55"/>
+                  <!-- 3D Altın Çip -->
+                  <rect x="11" y="25" width="8" height="6" rx="1.5" fill="url(#gChip)" stroke="#fef9c3" stroke-width="0.7"/>
+                  <!-- Kart Numara Çizgileri ve Logo -->
+                  <rect x="22" y="28" width="14" height="2.4" rx="1.2" fill="#e0e7ff" fill-opacity="0.85"/>
+                  <circle cx="34" cy="33" r="2.2" fill="#fb7185"/>
+                  <circle cx="37" cy="33" r="2.2" fill="#fbbf24" fill-opacity="0.9"/>
+                </g>
+              </svg>
               <span>BORÇ</span>
             </button>
 
+            <!-- HEDEF: 3D Dart Hedef Tahtası Logosu -->
             <button
               type="button"
               data-finans-tab="hedef"
-              class="finans-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              class="finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
             >
-              <i data-lucide="target" class="h-4 w-4 shrink-0"></i>
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="gTargetRed" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#fb7185"/>
+                    <stop offset="60%" stop-color="#e11d48"/>
+                    <stop offset="100%" stop-color="#9f1239"/>
+                  </radialGradient>
+                  <linearGradient id="gDartShaft" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#1d4ed8"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Hedef Tahtası Derinlik -->
+                <circle cx="23.5" cy="27.5" r="17" fill="#881337"/>
+                <!-- Dış Kırmızı Halka -->
+                <circle cx="22" cy="25" r="17" fill="url(#gTargetRed)" stroke="#fecdd3" stroke-width="1"/>
+                <!-- Beyaz Halka -->
+                <circle cx="22" cy="25" r="12" fill="#f8fafc"/>
+                <!-- Orta Kırmızı Halka -->
+                <circle cx="22" cy="25" r="7.5" fill="url(#gTargetRed)"/>
+                <!-- Merkez Sarı/Beyaz Nokta -->
+                <circle cx="22" cy="25" r="3" fill="#fef08a"/>
+                <!-- 3D Dart Oku Gölgesi -->
+                <path d="M23 26L40 12" stroke="#0f172a" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round" transform="translate(0 3)"/>
+                <!-- 3D Dart Gövdesi ve Kanatları -->
+                <path d="M22.5 24.5L38 9" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M31 16L38.5 8.5" stroke="url(#gDartShaft)" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M34 13L35 5L40 7L37 10Z" fill="#0284c7"/>
+                <path d="M34 13L42 12L40 7L37 10Z" fill="#38bdf8"/>
+              </svg>
               <span>HEDEF</span>
             </button>
           </nav>
@@ -1187,9 +1388,9 @@
         document.querySelectorAll('.finans-nav-btn').forEach(function (btn) {
           const isActive = btn.getAttribute('data-finans-tab') === tabKey;
           if (isActive) {
-            btn.className = 'finans-nav-btn flex w-full items-center gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-left text-sm font-bold tracking-wide text-emerald-700 ring-1 ring-emerald-200/80 transition';
+            btn.className = 'finans-nav-btn finans-panel-3d-active flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide';
           } else {
-            btn.className = 'finans-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold tracking-wide text-slate-600 transition hover:bg-slate-100 hover:text-slate-900';
+            btn.className = 'finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide';
           }
         });
 

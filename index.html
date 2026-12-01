@@ -2140,9 +2140,14 @@
           if (img.dataset.boundFallback) return;
           img.dataset.boundFallback = '1';
           img.addEventListener('error', function () {
-            if (!img.dataset.triedFallback && img.dataset.fallbackSrc) {
-              img.dataset.triedFallback = '1';
-              img.src = img.dataset.fallbackSrc;
+            const step = Number(img.dataset.fallbackStep || '0');
+            const list = (img.dataset.fallbackList || img.dataset.fallbackSrc || '')
+              .split('|')
+              .map(function (u) { return u.trim(); })
+              .filter(Boolean);
+            if (step < list.length) {
+              img.dataset.fallbackStep = String(step + 1);
+              img.src = list[step];
               return;
             }
             const wrap = img.parentElement;
@@ -2225,18 +2230,21 @@
       ];
 
       function getStockLogoHtml(stock) {
-        const primary = 'https://www.google.com/s2/favicons?domain=' + stock.domain + '&sz=128';
-        const fallback = 'https://icons.duckduckgo.com/ip3/' + stock.domain + '.ico';
+        const primary = 'https://fvt.com.tr/hisse/' + stock.code + '.webp';
+        const fallbackChain = [
+          'https://logo.clearbit.com/' + stock.domain + '?size=256',
+          'https://www.google.com/s2/favicons?domain=' + stock.domain + '&sz=256'
+        ].join('|');
         return (
-          '<span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-2xs ring-1 ring-slate-200/90">' +
+          '<span class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-2xs ring-1 ring-slate-200/90">' +
             '<img ' +
               'src="' + escapeHtml(primary) + '" ' +
-              'data-fallback-src="' + escapeHtml(fallback) + '" ' +
+              'data-fallback-list="' + escapeHtml(fallbackChain) + '" ' +
               'data-fallback-color="' + escapeHtml(stock.color) + '" ' +
               'data-fallback-initials="' + escapeHtml(stock.code.slice(0, 3)) + '" ' +
               'alt="' + escapeHtml(stock.name) + ' Logosu" ' +
               'referrerpolicy="no-referrer" ' +
-              'loading="lazy" ' +
+              'decoding="async" ' +
               'class="fund-logo-img h-full w-full object-contain" ' +
             '/>' +
           '</span>'

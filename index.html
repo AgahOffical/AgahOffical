@@ -54,81 +54,74 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
     .btn-3d-home {
-      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #0ea5e9 100%);
-      box-shadow:
-        0 6px 0 #0369a1,
-        0 10px 16px rgba(3, 105, 161, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      text-shadow: 0 1px 1px rgba(3, 105, 161, 0.35);
-      transform: translateY(0);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-    }
-    .btn-3d-home:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-      box-shadow:
-        0 7px 0 #0369a1,
-        0 13px 20px rgba(3, 105, 161, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-    .btn-3d-home:active {
-      transform: translateY(5px);
-      box-shadow:
-        0 1px 0 #0369a1,
-        0 3px 8px rgba(3, 105, 161, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-    .finans-panel-3d {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid #dbe4ef;
-      box-shadow:
-        0 5px 0 #cbd5e1,
-        0 8px 15px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
       color: #1e293b;
       transform: translateY(0);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .finans-panel-3d:hover {
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      border-color: #cbd5e1;
+    .btn-3d-home:hover,
+    .btn-3d-home:focus-visible {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 52%, #2563eb 100%);
+      border-color: #3b82f6;
+      color: #ffffff;
       transform: translateY(-1px);
       box-shadow:
-        0 6px 0 #94a3b8,
-        0 11px 18px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 5px 0 #1d4ed8,
+        0 10px 18px rgba(37, 99, 235, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
-    .finans-panel-3d:active {
+    .btn-3d-home:active {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 52%, #2563eb 100%);
+      border-color: #2563eb;
+      color: #ffffff;
       transform: translateY(4px);
       box-shadow:
-        0 1px 0 #94a3b8,
-        0 3px 6px rgba(15, 23, 42, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        0 1px 0 #1d4ed8,
+        0 3px 8px rgba(37, 99, 235, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .finans-panel-3d {
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
+      color: #1e293b;
+      transform: translateY(0);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .finans-panel-3d:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.22);
+      color: #1d4ed8;
+    }
+    .finans-panel-3d:active {
+      transform: translateY(1px);
     }
     .finans-panel-3d-active {
-      background: linear-gradient(180deg, #34d399 0%, #10b981 52%, #059669 100%);
-      border: 1px solid #10b981;
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 52%, #2563eb 100%);
+      border: 1px solid #3b82f6;
       box-shadow:
-        0 5px 0 #065f46,
-        0 10px 18px rgba(5, 150, 105, 0.32),
+        0 5px 0 #1d4ed8,
+        0 10px 18px rgba(37, 99, 235, 0.32),
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
       color: #ffffff;
       transform: translateY(0);
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
     .finans-panel-3d-active:hover {
-      filter: brightness(1.04);
+      filter: brightness(1.05);
       transform: translateY(-1px);
       box-shadow:
-        0 6px 0 #065f46,
-        0 13px 20px rgba(5, 150, 105, 0.38),
+        0 6px 0 #1d4ed8,
+        0 13px 20px rgba(37, 99, 235, 0.38),
         inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
     .finans-panel-3d-active:active {
       transform: translateY(4px);
       box-shadow:
-        0 1px 0 #065f46,
-        0 3px 8px rgba(5, 150, 105, 0.28),
+        0 1px 0 #1d4ed8,
+        0 3px 8px rgba(37, 99, 235, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .finans-glacier-bg {
@@ -738,7 +731,7 @@
             <button
               id="finans-back-btn"
               type="button"
-              class="btn-3d-home flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2"
+              class="btn-3d-home flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
             >
               <i data-lucide="home" class="h-4 w-4"></i>
               <span>ANASAYFA</span>

@@ -765,7 +765,21 @@
             <!-- Sağ Üst Geniş İnce Halka -->
             <circle cx="1070" cy="80" r="175" stroke="#cfe3f9" stroke-width="34" stroke-opacity="0.48" />
           </svg>
-          <div class="relative z-10 mx-auto max-w-5xl px-6 pb-12 sm:px-10"></div>
+          <div class="relative z-10 mx-auto max-w-5xl px-6 pb-12 sm:px-10">
+            <!-- GELİR & GİDER PANEL İÇERİĞİ -->
+            <div id="finans-gelir-gider-panel" class="hidden">
+              <button
+                id="gg-open-record-btn"
+                type="button"
+                class="btn-3d-logout fixed right-5 top-5 z-30 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+              >
+                <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                <span>KAYIT</span>
+              </button>
+
+              <div id="gg-records-container" class="mt-14 hidden space-y-3"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -820,6 +834,67 @@
       <div class="flex justify-end border-t border-slate-100 px-5 py-3.5">
         <button id="accept-terms-btn" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Anladım ve Onaylıyorum</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GELİR & GİDER KAYIT EKLEME -->
+  <div id="gg-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="gg-modal-title">
+    <div class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h3 id="gg-modal-title" class="text-base font-bold text-slate-900">Yeni Gelir / Gider Kaydı</h3>
+        <button id="close-gg-modal-btn" type="button" aria-label="Kapat" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <form id="gg-record-form" class="space-y-4 p-5" novalidate>
+        <div id="gg-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-700">
+            <input type="radio" name="ggType" value="gelir" checked class="sr-only" />
+            <i data-lucide="arrow-up-circle" class="h-4 w-4"></i>
+            <span>Gelir</span>
+          </label>
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50 has-[:checked]:text-rose-700">
+            <input type="radio" name="ggType" value="gider" class="sr-only" />
+            <i data-lucide="arrow-down-circle" class="h-4 w-4"></i>
+            <span>Gider</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="gg-title" class="mb-1 block text-xs font-medium text-slate-700">Açıklama</label>
+          <input id="gg-title" type="text" required placeholder="Örn: Maaş, Market, Fatura..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="gg-amount" class="mb-1 block text-xs font-medium text-slate-700">Tutar (₺)</label>
+            <input id="gg-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+          </div>
+          <div>
+            <label for="gg-date" class="mb-1 block text-xs font-medium text-slate-700">Tarih</label>
+            <input id="gg-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" />
+          </div>
+        </div>
+
+        <div>
+          <label for="gg-category" class="mb-1 block text-xs font-medium text-slate-700">Kategori</label>
+          <select id="gg-category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            <option value="Maaş / Gelir">Maaş / Gelir</option>
+            <option value="Ek Gelir">Ek Gelir</option>
+            <option value="Market &amp; Gıda">Market &amp; Gıda</option>
+            <option value="Fatura &amp; Kira">Fatura &amp; Kira</option>
+            <option value="Ulaşım">Ulaşım</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-gg-modal-btn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Vazgeç</button>
+          <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">Kaydet</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1373,6 +1448,126 @@
         }
       }
 
+      const GG_STORAGE_PREFIX = 'tr_portal_gg_records_v1_';
+      let memoryGgRecords = {};
+
+      function getGgStorageKey() {
+        const user = getActiveUser();
+        return GG_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadGgRecords() {
+        const key = getGgStorageKey();
+        if (!persistentAvailable) return memoryGgRecords[key] ? [...memoryGgRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryGgRecords[key] ? [...memoryGgRecords[key]] : [];
+        }
+      }
+
+      function saveGgRecords(records) {
+        const key = getGgStorageKey();
+        memoryGgRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function formatCurrencyTr(amount) {
+        try {
+          return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(Number(amount) || 0);
+        } catch (err) {
+          return String(amount) + ' ₺';
+        }
+      }
+
+      function renderGgRecords() {
+        const container = document.getElementById('gg-records-container');
+        if (!container) return;
+        const records = loadGgRecords();
+        if (!records.length) {
+          container.classList.add('hidden');
+          container.innerHTML = '';
+          return;
+        }
+        container.classList.remove('hidden');
+        container.innerHTML = records.map(function (rec) {
+          const isIncome = rec.type === 'gelir';
+          const badgeCls = isIncome
+            ? 'bg-emerald-100 text-emerald-700'
+            : 'bg-rose-100 text-rose-700';
+          const amountCls = isIncome ? 'text-emerald-700' : 'text-rose-600';
+          const sign = isIncome ? '+' : '-';
+          return (
+            '<div class="flex items-center justify-between gap-4 rounded-2xl border border-sky-200/80 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isIncome ? 'Gelir' : 'Gider') + '</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.title) + '</span>' +
+                '</div>' +
+                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.category) + ' • ' + escapeHtml(rec.date) + '</p>' +
+              '</div>' +
+              '<div class="flex shrink-0 items-center gap-3">' +
+                '<span class="text-sm font-bold ' + amountCls + '">' + sign + formatCurrencyTr(rec.amount) + '</span>' +
+                '<button type="button" data-delete-gg="' + escapeHtml(rec.id) + '" aria-label="Kaydı sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                  '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
+      }
+
+      function handleGgSubmit(e) {
+        e.preventDefault();
+        setFormAlert('gg-form-alert', '');
+
+        const typeInput = document.querySelector('input[name="ggType"]:checked');
+        const type = typeInput ? typeInput.value : 'gelir';
+        const title = document.getElementById('gg-title').value.trim();
+        const amount = parseFloat(document.getElementById('gg-amount').value);
+        const date = document.getElementById('gg-date').value;
+        const category = document.getElementById('gg-category').value;
+
+        if (!title) {
+          setFormAlert('gg-form-alert', 'Lütfen bir açıklama girin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          setFormAlert('gg-form-alert', 'Lütfen geçerli bir tutar girin.', 'error');
+          return;
+        }
+        if (!date) {
+          setFormAlert('gg-form-alert', 'Lütfen bir tarih seçin.', 'error');
+          return;
+        }
+
+        const records = loadGgRecords();
+        records.unshift({
+          id: 'gg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: type,
+          title: title,
+          amount: amount,
+          date: date,
+          category: category
+        });
+        saveGgRecords(records);
+
+        document.getElementById('gg-record-form').reset();
+        closeModal('gg-record-modal');
+        renderGgRecords();
+        showToast((type === 'gelir' ? 'Gelir' : 'Gider') + ' kaydı başarıyla eklendi.', 'success');
+      }
+
       function selectFinansTab(tabKey) {
         if (!FINANS_SECTIONS[tabKey]) return;
 
@@ -1384,6 +1579,16 @@
             btn.className = 'finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide';
           }
         });
+
+        const ggPanel = document.getElementById('finans-gelir-gider-panel');
+        if (ggPanel) {
+          if (tabKey === 'gelir-gider') {
+            ggPanel.classList.remove('hidden');
+            renderGgRecords();
+          } else {
+            ggPanel.classList.add('hidden');
+          }
+        }
 
         toggleFinansSidebar(false);
       }
@@ -1580,8 +1785,30 @@
           closeModal('terms-modal');
         });
 
+        // GELİR & GİDER KAYIT butonu ve modalı
+        document.getElementById('gg-open-record-btn').addEventListener('click', function () {
+          setFormAlert('gg-form-alert', '');
+          const dateInput = document.getElementById('gg-date');
+          if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+          }
+          openModal('gg-record-modal');
+        });
+        document.getElementById('close-gg-modal-btn').addEventListener('click', function () { closeModal('gg-record-modal'); });
+        document.getElementById('cancel-gg-modal-btn').addEventListener('click', function () { closeModal('gg-record-modal'); });
+        document.getElementById('gg-record-form').addEventListener('submit', handleGgSubmit);
+        document.getElementById('gg-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-gg]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-gg');
+          const next = loadGgRecords().filter(function (r) { return r.id !== id; });
+          saveGgRecords(next);
+          renderGgRecords();
+          showToast('Kayıt silindi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -1590,7 +1817,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal'].forEach(closeModal);
           }
         });
 

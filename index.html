@@ -13,10 +13,6 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    .glass-header {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-    }
     .strength-bar {
       transition: width 0.25s ease, background-color 0.25s ease;
     }
@@ -35,160 +31,230 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
-
-  <!-- Üst Gezinme Çubuğu -->
-  <header class="glass-header sticky top-0 z-30 border-b border-slate-200/80">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-sm">
-          <i data-lucide="shield-check" class="h-5 w-5"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg">Üye Portalı</h1>
-          <p class="hidden text-xs text-slate-500 sm:block">Güvenli Giriş ve Kullanıcı Kayıt Sistemi</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <span id="storage-mode-badge" class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200/80 md:inline-flex">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          <span id="storage-mode-text">Kalıcı Depolama Aktif</span>
-        </span>
-
-        <button
-          id="open-db-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-700 sm:text-sm"
-        >
-          <i data-lucide="database" class="h-4 w-4 text-indigo-600"></i>
-          <span>Kayıtlı Kullanıcılar</span>
-          <span id="header-user-count" class="ml-0.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-indigo-100 px-1.5 py-0.5 text-xs font-bold text-indigo-700">0</span>
-        </button>
-
-        <button
-          id="header-logout-btn"
-          type="button"
-          class="hidden items-center gap-1.5 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 ring-1 ring-rose-200 transition hover:bg-rose-100 sm:text-sm"
-        >
-          <i data-lucide="log-out" class="h-4 w-4"></i>
-          <span>Çıkış Yap</span>
-        </button>
-      </div>
-    </div>
-  </header>
+<body class="flex min-h-screen flex-col justify-center bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- Ana İçerik -->
-  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+  <main class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
 
     <!-- GİRİŞ VE KAYIT EKRANI -->
-    <section id="auth-view" class="space-y-6">
-      <!-- Başlık ve Açıklama -->
-      <div class="mx-auto max-w-2xl text-center">
-        <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-100">
-          <i data-lucide="lock" class="h-3.5 w-3.5"></i>
-          <span>SHA-256 Şifre Korumalı Yerel Kayıt Sistemi</span>
-        </div>
+    <section id="auth-view" class="mx-auto max-w-md space-y-6">
+      <!-- Başlık -->
+      <div class="text-center">
         <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Hoş Geldiniz</h2>
-        <p class="mt-2 text-sm text-slate-600 sm:text-base">
-          Kayıtlı hesabınızla giriş yapabilir veya yeni kullanıcı kayıt alanından saniyeler içinde hesabınızı oluşturabilirsiniz.
-        </p>
       </div>
 
-      <!-- Küçük Ekranlar İçin Sekme Seçici (lg altında aktif) -->
-      <div class="mx-auto flex max-w-md rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm lg:hidden" role="tablist" aria-label="Giriş ve Kayıt Sekmeleri">
-        <button
-          id="tab-login-btn"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition"
-        >
-          <i data-lucide="log-in" class="h-4 w-4"></i>
-          <span>Kayıtlı Giriş</span>
-        </button>
-        <button
-          id="tab-register-btn"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          class="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
-        >
-          <i data-lucide="user-plus" class="h-4 w-4"></i>
-          <span>Yeni Kayıt</span>
-        </button>
-      </div>
-
-      <!-- İki Ayrı Alan: Sol = Kayıtlı Kullanıcı Girişi, Sağ = Yeni Kullanıcı Kaydı -->
-      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
-
-        <!-- 1. ALAN: KAYITLI KULLANICI GİRİŞ ALANI -->
-        <article id="login-card" class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:shadow-md">
-          <div class="border-b border-indigo-100 bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-5 text-white">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
-                  <i data-lucide="log-in" class="h-5 w-5 text-white"></i>
-                </div>
-                <div>
-                  <span class="text-xs font-medium uppercase tracking-wider text-indigo-200">Mevcut Üyeler</span>
-                  <h3 class="text-lg font-bold leading-snug">Kayıtlı Kullanıcı Girişi</h3>
-                </div>
+      <!-- 1. ALAN: KAYITLI KULLANICI GİRİŞ ALANI -->
+      <article id="login-card" class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:shadow-md">
+        <div class="border-b border-indigo-100 bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-5 text-white">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                <i data-lucide="log-in" class="h-5 w-5 text-white"></i>
               </div>
-              <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-indigo-50">Giriş Alanı</span>
+              <div>
+                <span class="text-xs font-medium uppercase tracking-wider text-indigo-200">Mevcut Üyeler</span>
+                <h3 class="text-lg font-bold leading-snug">Kayıtlı Kullanıcı Girişi</h3>
+              </div>
+            </div>
+            <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-indigo-50">Giriş Alanı</span>
+          </div>
+        </div>
+
+        <form id="login-form" class="space-y-4 p-6" novalidate>
+          <div id="login-alert" class="hidden rounded-xl border px-4 py-3 text-sm" role="alert"></div>
+
+          <div>
+            <label for="login-identifier" class="mb-1.5 block text-sm font-medium text-slate-700">
+              E-posta Adresi veya Kullanıcı Adı
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+              </span>
+              <input
+                id="login-identifier"
+                name="identifier"
+                type="text"
+                autocomplete="username"
+                placeholder="ornek@eposta.com veya kullaniciadi"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                required
+              />
             </div>
           </div>
 
-          <form id="login-form" class="space-y-4 p-6" novalidate>
-            <div id="login-alert" class="hidden rounded-xl border px-4 py-3 text-sm" role="alert"></div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label for="login-password" class="block text-sm font-medium text-slate-700">Şifre</label>
+              <button
+                id="open-reset-btn"
+                type="button"
+                class="text-xs font-semibold text-indigo-600 transition hover:text-indigo-800 hover:underline"
+              >
+                Şifremi Unuttum
+              </button>
+            </div>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i data-lucide="key-round" class="h-4 w-4"></i>
+              </span>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Şifrenizi girin"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                required
+              />
+              <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Şifreyi göster veya gizle"
+                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition hover:text-slate-600"
+              >
+                <i data-lucide="eye" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
 
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+              <input
+                id="login-remember"
+                type="checkbox"
+                checked
+                class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              />
+              <span>Oturumumu açık tut</span>
+            </label>
+          </div>
+
+          <!-- İkiye Bölünmüş Buton Alanı: Giriş Yap | Kayıt Ol -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button
+              type="submit"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 active:scale-[0.99]"
+            >
+              <i data-lucide="log-in" class="h-4 w-4"></i>
+              <span>Giriş Yap</span>
+            </button>
+            <button
+              id="open-register-btn"
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 active:scale-[0.99]"
+            >
+              <i data-lucide="user-plus" class="h-4 w-4"></i>
+              <span>Kayıt Ol</span>
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <!-- 2. ALAN: YENİ KULLANICI KAYIT ALANI (Kayıt Ol butonuna basıldığında açılır) -->
+      <article id="register-card" class="hidden overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:shadow-md">
+        <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-5 text-white">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                <i data-lucide="user-plus" class="h-5 w-5 text-white"></i>
+              </div>
+              <div>
+                <span class="text-xs font-medium uppercase tracking-wider text-emerald-100">Yeni Üyeler</span>
+                <h3 class="text-lg font-bold leading-snug">Yeni Kullanıcı Kaydı</h3>
+              </div>
+            </div>
+            <button
+              id="back-to-login-btn"
+              type="button"
+              class="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white transition hover:bg-white/25"
+            >
+              <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+              <span>Girişe Dön</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="register-form" class="space-y-4 p-6" novalidate>
+          <div id="register-alert" class="hidden rounded-xl border px-4 py-3 text-sm" role="alert"></div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="login-identifier" class="mb-1.5 block text-sm font-medium text-slate-700">
-                E-posta Adresi veya Kullanıcı Adı
-              </label>
+              <label for="reg-fullname" class="mb-1.5 block text-sm font-medium text-slate-700">Ad Soyad</label>
               <div class="relative">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                  <i data-lucide="mail" class="h-4 w-4"></i>
+                  <i data-lucide="user" class="h-4 w-4"></i>
                 </span>
                 <input
-                  id="login-identifier"
-                  name="identifier"
+                  id="reg-fullname"
+                  name="fullName"
                   type="text"
-                  autocomplete="username"
-                  placeholder="ornek@eposta.com veya kullaniciadi"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  autocomplete="name"
+                  placeholder="Ahmet Yılmaz"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <div class="mb-1.5 flex items-center justify-between">
-                <label for="login-password" class="block text-sm font-medium text-slate-700">Şifre</label>
-                <button
-                  id="open-reset-btn"
-                  type="button"
-                  class="text-xs font-semibold text-indigo-600 transition hover:text-indigo-800 hover:underline"
-                >
-                  Şifremi Unuttum
-                </button>
-              </div>
+              <label for="reg-username" class="mb-1.5 block text-sm font-medium text-slate-700">Kullanıcı Adı</label>
               <div class="relative">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                  <i data-lucide="key-round" class="h-4 w-4"></i>
+                  <i data-lucide="at-sign" class="h-4 w-4"></i>
                 </span>
                 <input
-                  id="login-password"
+                  id="reg-username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="ahmet_yilmaz"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  required
+                />
+              </div>
+              <p id="reg-username-hint" class="mt-1 text-xs text-slate-500">En az 3 karakter (harf, rakam veya _)</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-posta Adresi</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+              </span>
+              <input
+                id="reg-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="ahmet@eposta.com"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                required
+              />
+            </div>
+            <p id="reg-email-hint" class="mt-1 hidden text-xs"></p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="reg-password" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                  <i data-lucide="lock" class="h-4 w-4"></i>
+                </span>
+                <input
+                  id="reg-password"
                   name="password"
                   type="password"
-                  autocomplete="current-password"
-                  placeholder="Şifrenizi girin"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  autocomplete="new-password"
+                  placeholder="En az 6 karakter"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   required
                 />
                 <button
                   type="button"
-                  data-toggle-password="login-password"
+                  data-toggle-password="reg-password"
                   aria-label="Şifreyi göster veya gizle"
                   class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition hover:text-slate-600"
                 >
@@ -197,211 +263,73 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+            <div>
+              <label for="reg-password-confirm" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre Tekrarı</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                  <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+                </span>
                 <input
-                  id="login-remember"
-                  type="checkbox"
-                  checked
-                  class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  id="reg-password-confirm"
+                  name="passwordConfirm"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Şifrenizi tekrar girin"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  required
                 />
-                <span>Oturumumu açık tut</span>
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 active:scale-[0.99]"
-            >
-              <i data-lucide="arrow-right-circle" class="h-4 w-4"></i>
-              <span>Giriş Yap</span>
-            </button>
-
-            <!-- Hızlı Bilgi Kutusu -->
-            <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 text-xs text-slate-600">
-              <div class="flex items-start gap-2.5">
-                <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-indigo-500"></i>
-                <p>
-                  Henüz hesabınız yoksa sağdaki <strong>Yeni Kullanıcı Kaydı</strong> alanından kayıt oluşturabilirsiniz. Kayıtlı hesaplar tarayıcınızda güvenle saklanır.
-                </p>
+                <button
+                  type="button"
+                  data-toggle-password="reg-password-confirm"
+                  aria-label="Şifre tekrarını göster veya gizle"
+                  class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition hover:text-slate-600"
+                >
+                  <i data-lucide="eye" class="h-4 w-4"></i>
+                </button>
               </div>
-            </div>
-          </form>
-        </article>
-
-        <!-- 2. ALAN: YENİ KULLANICI KAYIT ALANI -->
-        <article id="register-card" class="hidden overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:shadow-md lg:block">
-          <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-5 text-white">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
-                  <i data-lucide="user-plus" class="h-5 w-5 text-white"></i>
-                </div>
-                <div>
-                  <span class="text-xs font-medium uppercase tracking-wider text-emerald-100">Yeni Üyeler</span>
-                  <h3 class="text-lg font-bold leading-snug">Yeni Kullanıcı Kaydı</h3>
-                </div>
-              </div>
-              <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-emerald-50">Kayıt Alanı</span>
             </div>
           </div>
 
-          <form id="register-form" class="space-y-4 p-6" novalidate>
-            <div id="register-alert" class="hidden rounded-xl border px-4 py-3 text-sm" role="alert"></div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label for="reg-fullname" class="mb-1.5 block text-sm font-medium text-slate-700">Ad Soyad</label>
-                <div class="relative">
-                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i data-lucide="user" class="h-4 w-4"></i>
-                  </span>
-                  <input
-                    id="reg-fullname"
-                    name="fullName"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="Ahmet Yılmaz"
-                    class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="reg-username" class="mb-1.5 block text-sm font-medium text-slate-700">Kullanıcı Adı</label>
-                <div class="relative">
-                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i data-lucide="at-sign" class="h-4 w-4"></i>
-                  </span>
-                  <input
-                    id="reg-username"
-                    name="username"
-                    type="text"
-                    autocomplete="username"
-                    placeholder="ahmet_yilmaz"
-                    class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                    required
-                  />
-                </div>
-                <p id="reg-username-hint" class="mt-1 text-xs text-slate-500">En az 3 karakter (harf, rakam veya _)</p>
-              </div>
+          <!-- Şifre Gücü Göstergesi -->
+          <div class="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70">
+            <div class="mb-1.5 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">Şifre Güvenlik Seviyesi</span>
+              <span id="strength-label" class="font-semibold text-slate-400">Belirlenmedi</span>
             </div>
-
-            <div>
-              <label for="reg-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-posta Adresi</label>
-              <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                  <i data-lucide="mail" class="h-4 w-4"></i>
-                </span>
-                <input
-                  id="reg-email"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  placeholder="ahmet@eposta.com"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                  required
-                />
-              </div>
-              <p id="reg-email-hint" class="mt-1 hidden text-xs"></p>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div id="strength-bar" class="strength-bar h-full w-0 rounded-full bg-slate-300"></div>
             </div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label for="reg-password" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre</label>
-                <div class="relative">
-                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i data-lucide="lock" class="h-4 w-4"></i>
-                  </span>
-                  <input
-                    id="reg-password"
-                    name="password"
-                    type="password"
-                    autocomplete="new-password"
-                    placeholder="En az 6 karakter"
-                    class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                    required
-                  />
-                  <button
-                    type="button"
-                    data-toggle-password="reg-password"
-                    aria-label="Şifreyi göster veya gizle"
-                    class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition hover:text-slate-600"
-                  >
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label for="reg-password-confirm" class="mb-1.5 block text-sm font-medium text-slate-700">Şifre Tekrarı</label>
-                <div class="relative">
-                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i data-lucide="check-circle-2" class="h-4 w-4"></i>
-                  </span>
-                  <input
-                    id="reg-password-confirm"
-                    name="passwordConfirm"
-                    type="password"
-                    autocomplete="new-password"
-                    placeholder="Şifrenizi tekrar girin"
-                    class="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                    required
-                  />
-                  <button
-                    type="button"
-                    data-toggle-password="reg-password-confirm"
-                    aria-label="Şifre tekrarını göster veya gizle"
-                    class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition hover:text-slate-600"
-                  >
-                    <i data-lucide="eye" class="h-4 w-4"></i>
-                  </button>
-                </div>
-              </div>
+            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+              <span id="rule-len" class="inline-flex items-center gap-1">• En az 6 karakter</span>
+              <span id="rule-case" class="inline-flex items-center gap-1">• Büyük/küçük harf</span>
+              <span id="rule-num" class="inline-flex items-center gap-1">• Rakam veya sembol</span>
+              <span id="rule-match" class="inline-flex items-center gap-1">• Şifreler eşleşmeli</span>
             </div>
+          </div>
 
-            <!-- Şifre Gücü Göstergesi -->
-            <div class="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70">
-              <div class="mb-1.5 flex items-center justify-between text-xs">
-                <span class="font-medium text-slate-600">Şifre Güvenlik Seviyesi</span>
-                <span id="strength-label" class="font-semibold text-slate-400">Belirlenmedi</span>
-              </div>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                <div id="strength-bar" class="strength-bar h-full w-0 rounded-full bg-slate-300"></div>
-              </div>
-              <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
-                <span id="rule-len" class="inline-flex items-center gap-1">• En az 6 karakter</span>
-                <span id="rule-case" class="inline-flex items-center gap-1">• Büyük/küçük harf</span>
-                <span id="rule-num" class="inline-flex items-center gap-1">• Rakam veya sembol</span>
-                <span id="rule-match" class="inline-flex items-center gap-1">• Şifreler eşleşmeli</span>
-              </div>
-            </div>
+          <label class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-600">
+            <input
+              id="reg-terms"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <span>
+              <button id="open-terms-btn" type="button" class="font-semibold text-emerald-700 underline hover:text-emerald-900">
+                Üyelik ve Yerel Veri Saklama Koşullarını
+              </button>
+              okudum ve onaylıyorum.
+            </span>
+          </label>
 
-            <label class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-600">
-              <input
-                id="reg-terms"
-                type="checkbox"
-                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-              />
-              <span>
-                <button id="open-terms-btn" type="button" class="font-semibold text-emerald-700 underline hover:text-emerald-900">
-                  Üyelik ve Yerel Veri Saklama Koşullarını
-                </button>
-                okudum ve onaylıyorum.
-              </span>
-            </label>
-
-            <button
-              type="submit"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 active:scale-[0.99]"
-            >
-              <i data-lucide="user-check" class="h-4 w-4"></i>
-              <span>Kayıt Oluştur ve Sakla</span>
-            </button>
-          </form>
-        </article>
-      </div>
+          <button
+            type="submit"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 active:scale-[0.99]"
+          >
+            <i data-lucide="user-check" class="h-4 w-4"></i>
+            <span>Kayıt Oluştur</span>
+          </button>
+        </form>
+      </article>
     </section>
 
     <!-- KULLANICI PANELİ (GİRİŞ YAPILDIĞINDA GÖRÜNÜR) -->
@@ -501,7 +429,7 @@
             </div>
             <div>
               <h3 class="text-base font-bold text-slate-900">Şifre Güncelle</h3>
-              <p class="text-xs text-slate-500">Yeni şifreniz SHA-256 ile şifrelenerek saklanır.</p>
+              <p class="text-xs text-slate-500">Yeni şifreniz şifrelenerek güvenle saklanır.</p>
             </div>
           </div>
 
@@ -551,78 +479,7 @@
     </section>
   </main>
 
-  <!-- MODAL 1: KAYITLI KULLANICILAR VERİTABANI -->
-  <div id="db-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="db-modal-title">
-    <div class="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
-      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-        <div class="flex items-center gap-2.5">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-            <i data-lucide="database" class="h-5 w-5"></i>
-          </div>
-          <div>
-            <h3 id="db-modal-title" class="text-base font-bold text-slate-900">Saklanan Kullanıcı Kayıtları</h3>
-            <p class="text-xs text-slate-500">Site içinde oluşturulan ve saklanan tüm hesaplar burada listelenir.</p>
-          </div>
-        </div>
-        <button id="close-db-btn" type="button" aria-label="Kapat" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3">
-        <div class="relative min-w-[200px] flex-1">
-          <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-            <i data-lucide="search" class="h-4 w-4"></i>
-          </span>
-          <input
-            id="db-search-input"
-            type="text"
-            placeholder="Ad, kullanıcı adı veya e-posta ara..."
-            class="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:text-sm"
-          />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="export-json-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
-            <i data-lucide="download" class="h-3.5 w-3.5"></i>
-            <span>JSON Dışa Aktar</span>
-          </button>
-          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
-            <i data-lucide="upload" class="h-3.5 w-3.5"></i>
-            <span>JSON İçe Aktar</span>
-            <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
-          </label>
-        </div>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5">
-        <div id="db-empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-12 text-center">
-          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-            <i data-lucide="users" class="h-6 w-6"></i>
-          </div>
-          <p class="text-sm font-semibold text-slate-700">Henüz kayıtlı kullanıcı bulunmuyor</p>
-          <p class="mt-1 text-xs text-slate-500">Yeni Kullanıcı Kaydı alanından ilk hesabınızı oluşturduğunuzda burada görünecektir.</p>
-        </div>
-
-        <div id="db-table-wrap" class="overflow-x-auto">
-          <table class="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="pb-3 pr-4 font-semibold">Kullanıcı</th>
-                <th class="pb-3 pr-4 font-semibold">E-posta</th>
-                <th class="pb-3 pr-4 font-semibold">Şifre Özeti (SHA-256)</th>
-                <th class="pb-3 pr-4 font-semibold">Kayıt Tarihi</th>
-                <th class="pb-3 text-right font-semibold">İşlemler</th>
-              </tr>
-            </thead>
-            <tbody id="db-table-body" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: ŞİFRE SIFIRLAMA -->
+  <!-- MODAL 1: ŞİFRE SIFIRLAMA -->
   <div id="reset-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
     <div class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
       <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
@@ -654,7 +511,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: KULLANIM KOŞULLARI -->
+  <!-- MODAL 2: KULLANIM KOŞULLARI -->
   <div id="terms-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
     <div class="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
       <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
@@ -664,29 +521,12 @@
         </button>
       </div>
       <div class="space-y-3 p-5 text-sm text-slate-600">
-        <p>Bu portalda oluşturduğunuz kullanıcı hesapları (ad soyad, kullanıcı adı, e-posta ve şifrelenmiş parola özeti) tarayıcınızın yerel depolama alanında (<strong>localStorage</strong>) saklanır.</p>
-        <p>Şifreler hiçbir zaman düz metin olarak tutulmaz; her kullanıcı için benzersiz bir tuzlama (salt) değeri ile <strong>SHA-256</strong> özetine dönüştürülerek kaydedilir.</p>
-        <p>Üst menüdeki <strong>Kayıtlı Kullanıcılar</strong> bölümünden kayıtlı hesapları inceleyebilir, JSON formatında yedekleyebilir veya dilediğiniz hesabı silebilirsiniz.</p>
+        <p>Bu sitede oluşturduğunuz kullanıcı hesapları (ad soyad, kullanıcı adı, e-posta ve şifrelenmiş parola özeti) tarayıcınızın yerel depolama alanında (<strong>localStorage</strong>) saklanır.</p>
+        <p>Şifreler hiçbir zaman düz metin olarak tutulmaz; her kullanıcı için benzersiz bir tuzlama (salt) değeri ile şifrelenerek kaydedilir.</p>
+        <p>Oturum açtıktan sonra kullanıcı panelinizden profil bilgilerinizi veya şifrenizi dilediğiniz zaman güncelleyebilirsiniz.</p>
       </div>
       <div class="flex justify-end border-t border-slate-100 px-5 py-3.5">
         <button id="accept-terms-btn" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Anladım ve Onaylıyorum</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: KULLANICI SİLME ONAYI -->
-  <div id="confirm-delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
-    <div class="w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
-      <div class="p-5">
-        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-          <i data-lucide="trash-2" class="h-5 w-5"></i>
-        </div>
-        <h3 id="confirm-delete-title" class="text-base font-bold text-slate-900">Kullanıcı Kaydını Sil</h3>
-        <p id="confirm-delete-desc" class="mt-1.5 text-sm text-slate-600">Bu kullanıcı kaydı kalıcı olarak silinecek. Devam etmek istiyor musunuz?</p>
-        <div class="mt-5 flex justify-end gap-2">
-          <button id="cancel-delete-btn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">İptal</button>
-          <button id="confirm-delete-btn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700">Evet, Sil</button>
-        </div>
       </div>
     </div>
   </div>
@@ -705,7 +545,6 @@
       let memoryUsers = [];
       let memorySession = null;
       let persistentAvailable = true;
-      let pendingDeleteUserId = null;
 
       // ---------- DEPOLAMA YARDIMCILARI ----------
       function detectStorage() {
@@ -716,10 +555,6 @@
           persistentAvailable = true;
         } catch (err) {
           persistentAvailable = false;
-        }
-        const badgeText = document.getElementById('storage-mode-text');
-        if (badgeText) {
-          badgeText.textContent = persistentAvailable ? 'Kalıcı Depolama Aktif' : 'Oturum Belleği Aktif';
         }
       }
 
@@ -744,7 +579,6 @@
             persistentAvailable = false;
           }
         }
-        updateHeaderUserCount();
       }
 
       function loadSession() {
@@ -799,7 +633,6 @@
         return Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
       }
 
-      // Saf JS SHA-256 (crypto.subtle kapalıysa fallback)
       function sha256Fallback(ascii) {
         function rightRotate(value, amount) {
           return (value >>> amount) | (value << (32 - amount));
@@ -939,38 +772,24 @@
         el.textContent = message;
       }
 
-      function updateHeaderUserCount() {
-        const countEl = document.getElementById('header-user-count');
-        if (countEl) {
-          countEl.textContent = String(loadUsers().length);
-        }
-      }
-
-      // ---------- SEKME GEÇİŞİ (MOBİL / DAR EKRAN) ----------
-      let activeMobileTab = 'login';
-      function setMobileTab(tab) {
-        activeMobileTab = tab;
+      // ---------- GİRİŞ <-> KAYIT EKRANI GEÇİŞİ ----------
+      function showAuthCard(mode) {
         const loginCard = document.getElementById('login-card');
         const registerCard = document.getElementById('register-card');
-        const tabLogin = document.getElementById('tab-login-btn');
-        const tabRegister = document.getElementById('tab-register-btn');
+        const authSection = document.getElementById('auth-view');
 
-        if (tab === 'login') {
-          loginCard.classList.remove('hidden');
-          registerCard.classList.add('hidden');
-          registerCard.classList.add('lg:block');
-          tabLogin.className = 'flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition';
-          tabLogin.setAttribute('aria-selected', 'true');
-          tabRegister.className = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900';
-          tabRegister.setAttribute('aria-selected', 'false');
-        } else {
-          registerCard.classList.remove('hidden');
+        if (mode === 'register') {
           loginCard.classList.add('hidden');
-          loginCard.classList.add('lg:block');
-          tabRegister.className = 'flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition';
-          tabRegister.setAttribute('aria-selected', 'true');
-          tabLogin.className = 'flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900';
-          tabLogin.setAttribute('aria-selected', 'false');
+          registerCard.classList.remove('hidden');
+          authSection.classList.remove('max-w-md');
+          authSection.classList.add('max-w-lg');
+          setFormAlert('register-alert', '');
+        } else {
+          registerCard.classList.add('hidden');
+          loginCard.classList.remove('hidden');
+          authSection.classList.remove('max-w-lg');
+          authSection.classList.add('max-w-md');
+          setFormAlert('login-alert', '');
         }
       }
 
@@ -1025,7 +844,6 @@
         label.className = 'font-semibold ' + lv.tc;
       }
 
-      // Canlı kullanıcı adı / e-posta benzersizlik kontrolü
       function checkLiveAvailability() {
         const users = loadUsers();
         const unameVal = document.getElementById('reg-username').value.trim().toLowerCase();
@@ -1110,7 +928,7 @@
           return;
         }
         if (users.some(function (u) { return u.emailLower === emailLower; })) {
-          setFormAlert('register-alert', 'Bu e-posta adresiyle kayıtlı bir hesap zaten mevcut. Giriş alanını kullanabilirsiniz.', 'error');
+          setFormAlert('register-alert', 'Bu e-posta adresiyle kayıtlı bir hesap zaten mevcut. Giriş ekranından oturum açabilirsiniz.', 'error');
           return;
         }
 
@@ -1139,15 +957,12 @@
         updatePasswordStrength();
         checkLiveAvailability();
 
-        // Kayıt başarılı: giriş alanına e-postayı hazırla
+        // Giriş ekranına dön ve e-posta alanını hazırla
+        showAuthCard('login');
         document.getElementById('login-identifier').value = email;
         document.getElementById('login-password').value = '';
-        setFormAlert('register-alert', 'Kayıt başarıyla oluşturuldu ve saklandı! Artık giriş alanından oturum açabilirsiniz.', 'success');
+        setFormAlert('login-alert', 'Kayıt başarıyla oluşturuldu ve saklandı! Şimdi şifrenizle giriş yapabilirsiniz.', 'success');
         showToast(fullName + ' için yeni kullanıcı kaydı oluşturuldu.', 'success');
-
-        if (window.innerWidth < 1024) {
-          setTimeout(function () { setMobileTab('login'); }, 900);
-        }
       }
 
       // ---------- KAYITLI KULLANICI GİRİŞİ ----------
@@ -1170,7 +985,7 @@
         });
 
         if (userIndex === -1) {
-          setFormAlert('login-alert', 'Bu bilgilerle eşleşen kayıtlı bir kullanıcı bulunamadı. Önce Yeni Kullanıcı Kaydı alanından kayıt oluşturun.', 'error');
+          setFormAlert('login-alert', 'Bu bilgilerle eşleşen kayıtlı bir kullanıcı bulunamadı. Kayıt Ol butonundan yeni hesap oluşturabilirsiniz.', 'error');
           return;
         }
 
@@ -1182,7 +997,6 @@
           return;
         }
 
-        // Giriş bilgilerini güncelle ve kaydet
         user.lastLoginAt = new Date().toISOString();
         user.loginCount = (user.loginCount || 0) + 1;
         users[userIndex] = user;
@@ -1207,13 +1021,10 @@
         const activeUser = getActiveUser();
         const authView = document.getElementById('auth-view');
         const dashView = document.getElementById('dashboard-view');
-        const headerLogout = document.getElementById('header-logout-btn');
 
         if (activeUser) {
           authView.classList.add('hidden');
           dashView.classList.remove('hidden');
-          headerLogout.classList.remove('hidden');
-          headerLogout.classList.add('inline-flex');
 
           document.getElementById('dash-avatar').textContent = getInitials(activeUser.fullName);
           document.getElementById('dash-fullname').textContent = activeUser.fullName;
@@ -1227,16 +1038,14 @@
         } else {
           dashView.classList.add('hidden');
           authView.classList.remove('hidden');
-          headerLogout.classList.add('hidden');
-          headerLogout.classList.remove('inline-flex');
         }
-        updateHeaderUserCount();
       }
 
       function handleLogout() {
         clearSession();
         setFormAlert('login-alert', '');
         setFormAlert('register-alert', '');
+        showAuthCard('login');
         renderView();
         showToast('Oturumunuz güvenli şekilde kapatıldı.', 'info');
       }
@@ -1338,119 +1147,6 @@
         showToast('Şifreniz yenilendi. Yeni şifrenizle giriş yapabilirsiniz.', 'success');
       }
 
-      // ---------- KAYITLI KULLANICILAR MODALI ----------
-      function renderDbTable() {
-        const query = (document.getElementById('db-search-input').value || '').trim().toLowerCase();
-        const allUsers = loadUsers();
-        const filtered = allUsers.filter(function (u) {
-          if (!query) return true;
-          return (
-            u.fullName.toLowerCase().includes(query) ||
-            u.usernameLower.includes(query) ||
-            u.emailLower.includes(query)
-          );
-        });
-
-        const emptyEl = document.getElementById('db-empty-state');
-        const tableWrap = document.getElementById('db-table-wrap');
-        const tbody = document.getElementById('db-table-body');
-
-        if (!filtered.length) {
-          emptyEl.classList.remove('hidden');
-          tableWrap.classList.add('hidden');
-          tbody.innerHTML = '';
-          return;
-        }
-
-        emptyEl.classList.add('hidden');
-        tableWrap.classList.remove('hidden');
-
-        tbody.innerHTML = filtered.map(function (u) {
-          return (
-            '<tr class="hover:bg-slate-50/80">' +
-              '<td class="py-3 pr-4">' +
-                '<div class="flex items-center gap-2.5">' +
-                  '<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700">' + escapeHtml(getInitials(u.fullName)) + '</div>' +
-                  '<div>' +
-                    '<div class="font-semibold text-slate-900">' + escapeHtml(u.fullName) + '</div>' +
-                    '<div class="text-xs text-slate-500">@' + escapeHtml(u.username) + '</div>' +
-                  '</div>' +
-                '</div>' +
-              '</td>' +
-              '<td class="py-3 pr-4 text-slate-700">' + escapeHtml(u.email) + '</td>' +
-              '<td class="py-3 pr-4"><code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">' + escapeHtml(u.passwordHash.slice(0, 14)) + '…</code></td>' +
-              '<td class="py-3 pr-4 text-xs text-slate-500">' + escapeHtml(formatDate(u.createdAt)) + '</td>' +
-              '<td class="py-3 text-right">' +
-                '<div class="inline-flex items-center gap-1.5">' +
-                  '<button type="button" data-fill-login="' + escapeHtml(u.email) + '" class="rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">Girişe Aktar</button>' +
-                  '<button type="button" data-delete-user="' + escapeHtml(u.id) + '" class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">Sil</button>' +
-                '</div>' +
-              '</td>' +
-            '</tr>'
-          );
-        }).join('');
-      }
-
-      function handleExportJson() {
-        const users = loadUsers();
-        const blob = new Blob([JSON.stringify(users, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'kayitli_kullanicilar.json';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast(users.length + ' kullanıcı kaydı JSON olarak dışa aktarıldı.', 'info');
-      }
-
-      function handleImportJson(e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            if (!Array.isArray(imported)) throw new Error('Geçersiz biçim');
-            const existing = loadUsers();
-            let added = 0;
-            imported.forEach(function (item) {
-              if (!item || !item.email || !item.username || !item.passwordHash || !item.salt) return;
-              const eLower = String(item.email).toLowerCase();
-              const uLower = String(item.username).toLowerCase();
-              const dup = existing.some(function (u) {
-                return u.emailLower === eLower || u.usernameLower === uLower;
-              });
-              if (!dup) {
-                existing.push({
-                  id: item.id || ('usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-                  fullName: String(item.fullName || item.username),
-                  username: String(item.username),
-                  usernameLower: uLower,
-                  email: String(item.email),
-                  emailLower: eLower,
-                  salt: String(item.salt),
-                  passwordHash: String(item.passwordHash),
-                  bio: String(item.bio || ''),
-                  createdAt: item.createdAt || new Date().toISOString(),
-                  lastLoginAt: item.lastLoginAt || null,
-                  loginCount: Number(item.loginCount) || 0
-                });
-                added++;
-              }
-            });
-            saveUsers(existing);
-            renderDbTable();
-            showToast(added + ' yeni kullanıcı kaydı içe aktarıldı.', 'success');
-          } catch (err) {
-            showToast('JSON dosyası okunamadı. Lütfen geçerli bir yedek dosyası seçin.', 'error');
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      }
-
       // ---------- MODAL KONTROLLERİ ----------
       function openModal(id) {
         const modal = document.getElementById(id);
@@ -1471,9 +1167,13 @@
         detectStorage();
         renderView();
 
-        // Mobil sekme butonları
-        document.getElementById('tab-login-btn').addEventListener('click', function () { setMobileTab('login'); });
-        document.getElementById('tab-register-btn').addEventListener('click', function () { setMobileTab('register'); });
+        // Giriş <-> Kayıt geçiş butonları
+        document.getElementById('open-register-btn').addEventListener('click', function () {
+          showAuthCard('register');
+        });
+        document.getElementById('back-to-login-btn').addEventListener('click', function () {
+          showAuthCard('login');
+        });
 
         // Şifre göster/gizle butonları
         document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
@@ -1501,65 +1201,8 @@
         document.getElementById('reg-username').addEventListener('input', checkLiveAvailability);
         document.getElementById('reg-email').addEventListener('input', checkLiveAvailability);
 
-        // Çıkış butonları
-        document.getElementById('header-logout-btn').addEventListener('click', handleLogout);
+        // Çıkış butonu
         document.getElementById('dash-logout-btn').addEventListener('click', handleLogout);
-
-        // Kayıtlı Kullanıcılar modalı
-        document.getElementById('open-db-btn').addEventListener('click', function () {
-          renderDbTable();
-          openModal('db-modal');
-        });
-        document.getElementById('close-db-btn').addEventListener('click', function () { closeModal('db-modal'); });
-        document.getElementById('db-search-input').addEventListener('input', renderDbTable);
-        document.getElementById('export-json-btn').addEventListener('click', handleExportJson);
-        document.getElementById('import-json-input').addEventListener('change', handleImportJson);
-
-        // Tablo içi aksiyonlar (olay delegasyonu)
-        document.getElementById('db-table-body').addEventListener('click', function (e) {
-          const fillBtn = e.target.closest('[data-fill-login]');
-          if (fillBtn) {
-            const email = fillBtn.getAttribute('data-fill-login');
-            document.getElementById('login-identifier').value = email;
-            closeModal('db-modal');
-            if (getActiveUser()) handleLogout();
-            setMobileTab('login');
-            document.getElementById('login-password').focus();
-            showToast('E-posta adresi giriş alanına aktarıldı.', 'info');
-            return;
-          }
-
-          const delBtn = e.target.closest('[data-delete-user]');
-          if (delBtn) {
-            const uid = delBtn.getAttribute('data-delete-user');
-            const target = loadUsers().find(function (u) { return u.id === uid; });
-            if (!target) return;
-            pendingDeleteUserId = uid;
-            document.getElementById('confirm-delete-desc').textContent =
-              '"' + target.fullName + ' (@' + target.username + ')" kullanıcısının kaydı kalıcı olarak silinecek. Devam etmek istiyor musunuz?';
-            openModal('confirm-delete-modal');
-          }
-        });
-
-        // Silme onayı modalı
-        document.getElementById('cancel-delete-btn').addEventListener('click', function () {
-          pendingDeleteUserId = null;
-          closeModal('confirm-delete-modal');
-        });
-        document.getElementById('confirm-delete-btn').addEventListener('click', function () {
-          if (!pendingDeleteUserId) return;
-          const active = getActiveUser();
-          const remaining = loadUsers().filter(function (u) { return u.id !== pendingDeleteUserId; });
-          saveUsers(remaining);
-          if (active && active.id === pendingDeleteUserId) {
-            clearSession();
-            renderView();
-          }
-          pendingDeleteUserId = null;
-          closeModal('confirm-delete-modal');
-          renderDbTable();
-          showToast('Kullanıcı kaydı silindi.', 'info');
-        });
 
         // Şifre sıfırlama modalı
         document.getElementById('open-reset-btn').addEventListener('click', function () {
@@ -1578,7 +1221,7 @@
         });
 
         // Modal arka planına tıklayınca kapatma
-        ['db-modal', 'reset-modal', 'terms-modal', 'confirm-delete-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -1587,7 +1230,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['confirm-delete-modal', 'reset-modal', 'terms-modal', 'db-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal'].forEach(closeModal);
           }
         });
 

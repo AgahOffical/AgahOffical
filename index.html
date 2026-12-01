@@ -1166,8 +1166,8 @@
 
   <!-- MODAL 4: YATIRIM 3 BOYUTLU KAYIT PENCERESİ -->
   <div id="yatirim-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="yatirim-modal-title">
-    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
-      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+    <div class="modal-3d-shell w-full max-w-md overflow-visible rounded-3xl">
+      <div class="flex items-center justify-between rounded-t-3xl border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
         <div class="flex items-center gap-2.5">
           <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
             <i data-lucide="plus-circle" class="h-4 w-4 text-white"></i>
@@ -1181,37 +1181,43 @@
       <form id="yatirim-record-form" class="space-y-4 p-6" novalidate>
         <div id="yatirim-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
 
-        <!-- 3D ALIM / SATIM Seçici -->
-        <div class="grid grid-cols-2 gap-3 pb-1">
-          <label class="gg-type-3d gg-type-3d-income flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-sm font-extrabold tracking-wide">
-            <input type="radio" name="yatirimAction" value="alim" checked class="sr-only" />
-            <i data-lucide="trending-up" class="h-4 w-4"></i>
-            <span>ALIM</span>
-          </label>
-          <label class="gg-type-3d gg-type-3d-expense flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-sm font-extrabold tracking-wide">
-            <input type="radio" name="yatirimAction" value="satim" class="sr-only" />
-            <i data-lucide="trending-down" class="h-4 w-4"></i>
-            <span>SATIM</span>
-          </label>
-        </div>
-
         <!-- 3D Yatırım Türü -->
         <div>
           <label for="yatirim-category" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Yatırım Türü</label>
           <select id="yatirim-category" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800">
+            <option value="Yatırım Fonu">Yatırım Fonu</option>
             <option value="Hisse Senedi">Hisse Senedi</option>
             <option value="Altın">Altın</option>
+            <option value="Kıymetli Maden">Kıymetli Maden</option>
             <option value="Döviz">Döviz</option>
-            <option value="Kripto Para">Kripto Para</option>
-            <option value="Yatırım Fonu">Yatırım Fonu</option>
-            <option value="Diğer">Diğer</option>
           </select>
         </div>
 
-        <!-- 3D Varlık Adı -->
-        <div>
+        <!-- Yatırım Fonu Seçiliyse Logolu 3D Alt Kategori Seçici -->
+        <div id="yatirim-fund-wrap" class="relative">
+          <label class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Alt Kategori</label>
+          <input id="yatirim-fund-value" type="hidden" value="KZL" />
+          <button
+            id="yatirim-fund-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="input-3d-field flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-800"
+          >
+            <span id="yatirim-fund-selected" class="flex min-w-0 items-center gap-2.5"></span>
+            <i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-slate-500"></i>
+          </button>
+          <div
+            id="yatirim-fund-dropdown"
+            role="listbox"
+            class="absolute left-0 right-0 z-50 mt-2 hidden max-h-60 overflow-y-auto rounded-2xl border border-sky-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5"
+          ></div>
+        </div>
+
+        <!-- Diğer Yatırım Türleri İçin 3D Varlık Adı -->
+        <div id="yatirim-asset-wrap" class="hidden">
           <label for="yatirim-asset" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Varlık Adı / Sembol</label>
-          <input id="yatirim-asset" type="text" required placeholder="Örn: THYAO, Gram Altın, USD..." class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          <input id="yatirim-asset" type="text" placeholder="Örn: THYAO, Gram Altın, Gümüş, USD..." class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
         </div>
 
         <!-- 3D Tarih (Sol) ve Tutar (Sağ) -->
@@ -2032,6 +2038,111 @@
         }
       }
 
+      const YATIRIM_FUNDS = [
+        { code: 'KZL', issuer: 'Kuveyt Türk Portföy', name: 'Altın Katılım Fonu', brand: 'ktp' },
+        { code: 'OJK', issuer: 'QNB Portföy', name: 'Altın Fonu', brand: 'qnb' },
+        { code: 'KCR', issuer: 'Ak Portföy', name: 'Külçe Altın Katılım Fonu', brand: 'ak' },
+        { code: 'FMG', issuer: 'QNB Portföy', name: 'Gümüş Serbest Fon', brand: 'qnb' },
+        { code: 'GMI', issuer: 'Ak Portföy', name: 'Gümüş Serbest Fon', brand: 'ak' },
+        { code: 'KMN', issuer: 'Yapı Kredi Portföy', name: 'Kıymetli Madenler Katılım Fonu', brand: 'ykp' },
+        { code: 'KNJ', issuer: 'Kuveyt Türk Portföy', name: 'Enerji Katılım Fonu', brand: 'ktp' },
+        { code: 'IKP', issuer: 'İş Portföy', name: 'Yenilenebilir Enerji Karma Fon', brand: 'is' },
+        { code: 'GZH', issuer: 'Garanti BBVA Portföy', name: 'Temiz Enerji Değişken Fon', brand: 'garanti' },
+        { code: 'ZTS', issuer: 'İş Portföy', name: 'Yapay Zeka Teknolojileri Değişken Fon', brand: 'is' },
+        { code: 'YZT', issuer: 'Ak Portföy', name: 'Yapay Zeka Teknolojileri Değişken Fon', brand: 'ak' },
+        { code: 'IJP', issuer: 'İş Portföy', name: 'Blockchain Teknolojileri Karma Fon', brand: 'is' },
+        { code: 'BGP', issuer: 'Ak Portföy', name: 'Üçüncü Para Piyasası (TL) Fonu', brand: 'ak' },
+        { code: 'ZBJ', issuer: 'Ziraat Portföy', name: 'Başak Para Piyasası (TL) Fonu', brand: 'ziraat' },
+        { code: 'AIS', issuer: 'Ak Portföy', name: 'Para Piyasası Katılım Fonu', brand: 'ak' }
+      ];
+
+      function getFundLogoSvg(brand) {
+        if (brand === 'ktp') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#006B54"/><path d="M9 24L18 9L27 24H22.2L18 16.5L13.8 24H9Z" fill="#D4AF37"/><circle cx="18" cy="24" r="2.6" fill="#FFFFFF"/></svg>';
+        }
+        if (brand === 'qnb') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#6E1D58"/><rect x="8" y="8" width="20" height="20" rx="5" stroke="#FFFFFF" stroke-width="2.4"/><path d="M18 11.5L24.5 18L18 24.5L11.5 18L18 11.5Z" fill="#38BDF8"/></svg>';
+        }
+        if (brand === 'ak') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#E30613"/><path d="M10.5 25L16.2 11H19.8L25.5 25H21.6L20.4 21.8H15.6L14.4 25H10.5ZM16.6 18.8H19.4L18 14.9L16.6 18.8Z" fill="#FFFFFF"/></svg>';
+        }
+        if (brand === 'ykp') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#004990"/><path d="M10 11L18 20L26 11" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20V26" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><circle cx="18" cy="11" r="2.4" fill="#FFFFFF"/></svg>';
+        }
+        if (brand === 'is') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#003B73"/><rect x="15.5" y="13.5" width="5" height="13.5" rx="2" fill="#FFFFFF"/><circle cx="18" cy="9.5" r="2.6" fill="#38BDF8"/><path d="M10.5 18.5C12.5 15 15 13.5 18 13.5C21 13.5 23.5 15 25.5 18.5" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/></svg>';
+        }
+        if (brand === 'garanti') {
+          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#008542"/><path d="M18 8C23.5 8 27 12.2 27 17.5C27 22.8 22.8 27 17.5 27C13 27 9.5 24 9.5 19.5C9.5 15.8 12.5 13 16 13C18.8 13 21 15 21 17.6C21 19.8 19.2 21.5 17 21.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="17.5" r="2.2" fill="#86EFAC"/></svg>';
+        }
+        return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#D71920"/><path d="M18 9V27M18 13L13 10.5M18 17.5L12.5 15M18 22L13 19.5M18 13L23 10.5M18 17.5L23.5 15M18 22L23 19.5" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      }
+
+      function getFundByCode(code) {
+        return YATIRIM_FUNDS.find(function (f) { return f.code === code; }) || YATIRIM_FUNDS[0];
+      }
+
+      function setSelectedFund(code) {
+        const fund = getFundByCode(code);
+        const hiddenInput = document.getElementById('yatirim-fund-value');
+        const selectedEl = document.getElementById('yatirim-fund-selected');
+        const dropdown = document.getElementById('yatirim-fund-dropdown');
+        const trigger = document.getElementById('yatirim-fund-trigger');
+        if (hiddenInput) hiddenInput.value = fund.code;
+        if (selectedEl) {
+          selectedEl.innerHTML =
+            getFundLogoSvg(fund.brand) +
+            '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(fund.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(fund.issuer) + '</span></span>';
+        }
+        if (dropdown) {
+          dropdown.querySelectorAll('[data-fund-option]').forEach(function (opt) {
+            const active = opt.getAttribute('data-fund-option') === fund.code;
+            opt.className = active
+              ? 'flex w-full items-center gap-2.5 rounded-xl bg-blue-50 px-3 py-2 text-left ring-1 ring-blue-200 transition'
+              : 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100';
+          });
+          dropdown.classList.add('hidden');
+        }
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function populateYatirimFundOptions() {
+        const dropdown = document.getElementById('yatirim-fund-dropdown');
+        if (!dropdown) return;
+        dropdown.innerHTML = YATIRIM_FUNDS.map(function (fund) {
+          return (
+            '<button type="button" role="option" data-fund-option="' + escapeHtml(fund.code) + '" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100">' +
+              getFundLogoSvg(fund.brand) +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="text-sm font-extrabold text-slate-900">' + escapeHtml(fund.code) + '</span>' +
+                  '<span class="truncate text-[11px] font-semibold text-blue-700">' + escapeHtml(fund.issuer) + '</span>' +
+                '</div>' +
+                '<p class="truncate text-[11px] text-slate-500">' + escapeHtml(fund.name) + '</p>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+        setSelectedFund('KZL');
+      }
+
+      function updateYatirimCategoryFields() {
+        const catSelect = document.getElementById('yatirim-category');
+        const fundWrap = document.getElementById('yatirim-fund-wrap');
+        const assetWrap = document.getElementById('yatirim-asset-wrap');
+        const dropdown = document.getElementById('yatirim-fund-dropdown');
+        if (!catSelect || !fundWrap || !assetWrap) return;
+
+        if (catSelect.value === 'Yatırım Fonu') {
+          fundWrap.classList.remove('hidden');
+          assetWrap.classList.add('hidden');
+        } else {
+          fundWrap.classList.add('hidden');
+          if (dropdown) dropdown.classList.add('hidden');
+          assetWrap.classList.remove('hidden');
+        }
+      }
+
       function renderYatirimRecords() {
         const container = document.getElementById('yatirim-records-container');
         const startInput = document.getElementById('yatirim-filter-start');
@@ -2073,20 +2184,21 @@
 
         container.classList.remove('hidden');
         container.innerHTML = filtered.map(function (rec) {
-          const isBuy = rec.action === 'alim';
-          const badgeCls = isBuy ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
-          const amountCls = isBuy ? 'text-emerald-700' : 'text-rose-600';
+          const fund = rec.subcategory ? YATIRIM_FUNDS.find(function (f) { return f.code === rec.subcategory; }) : null;
+          const logoHtml = fund ? getFundLogoSvg(fund.brand) : '';
+          const titleText = fund ? (fund.code + ' • ' + fund.issuer) : (rec.asset || rec.category);
+          const subText = fund ? (rec.category + ' • ' + fund.name + ' • ' + rec.date) : (rec.category + ' • ' + rec.date);
           return (
             '<div class="flex items-center justify-between gap-4 rounded-2xl border border-sky-200/80 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
-              '<div class="min-w-0">' +
-                '<div class="flex items-center gap-2">' +
-                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isBuy ? 'ALIM' : 'SATIM') + '</span>' +
-                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.asset) + '</span>' +
+              '<div class="flex min-w-0 items-center gap-3">' +
+                logoHtml +
+                '<div class="min-w-0">' +
+                  '<p class="truncate text-sm font-bold text-slate-800">' + escapeHtml(titleText) + '</p>' +
+                  '<p class="mt-0.5 truncate text-xs text-slate-500">' + escapeHtml(subText) + '</p>' +
                 '</div>' +
-                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.category) + ' • ' + escapeHtml(rec.date) + '</p>' +
               '</div>' +
               '<div class="flex shrink-0 items-center gap-3">' +
-                '<span class="text-sm font-bold ' + amountCls + '">' + formatCurrencyTr(rec.amount) + '</span>' +
+                '<span class="text-sm font-bold text-blue-700">' + formatCurrencyTr(rec.amount) + '</span>' +
                 '<button type="button" data-delete-yatirim="' + escapeHtml(rec.id) + '" aria-label="Yatırım kaydını sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
                   '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
                 '</button>' +
@@ -2101,14 +2213,14 @@
         e.preventDefault();
         setFormAlert('yatirim-form-alert', '');
 
-        const actionInput = document.querySelector('input[name="yatirimAction"]:checked');
-        const action = actionInput ? actionInput.value : 'alim';
         const category = document.getElementById('yatirim-category').value;
-        const asset = document.getElementById('yatirim-asset').value.trim();
+        const isFund = category === 'Yatırım Fonu';
+        const subcategory = isFund ? document.getElementById('yatirim-fund-value').value : '';
+        const asset = isFund ? subcategory : document.getElementById('yatirim-asset').value.trim();
         const date = document.getElementById('yatirim-date').value;
         const amount = parseFloat(document.getElementById('yatirim-amount').value);
 
-        if (!asset) {
+        if (!isFund && !asset) {
           setFormAlert('yatirim-form-alert', 'Lütfen varlık adını veya sembolünü girin.', 'error');
           return;
         }
@@ -2124,8 +2236,8 @@
         const records = loadYatirimRecords();
         records.unshift({
           id: 'yat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          action: action,
           category: category,
+          subcategory: subcategory,
           asset: asset,
           date: date,
           amount: amount
@@ -2133,6 +2245,8 @@
         saveYatirimRecords(records);
 
         document.getElementById('yatirim-record-form').reset();
+        setSelectedFund('KZL');
+        updateYatirimCategoryFields();
         closeModal('yatirim-record-modal');
         renderYatirimRecords();
         showToast('Yatırım kaydı başarıyla eklendi.', 'success');
@@ -2403,9 +2517,34 @@
           showToast('Kayıt silindi.', 'info');
         });
 
-        // YATIRIM KAYIT butonu, tarih filtresi ve modalı
+        // YATIRIM KAYIT butonu, tarih filtresi, logolu fon seçici ve modalı
+        populateYatirimFundOptions();
+        updateYatirimCategoryFields();
+        document.getElementById('yatirim-category').addEventListener('change', updateYatirimCategoryFields);
+        document.getElementById('yatirim-fund-trigger').addEventListener('click', function () {
+          const dd = document.getElementById('yatirim-fund-dropdown');
+          if (!dd) return;
+          const willOpen = dd.classList.contains('hidden');
+          dd.classList.toggle('hidden');
+          this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        document.getElementById('yatirim-fund-dropdown').addEventListener('click', function (e) {
+          const opt = e.target.closest('[data-fund-option]');
+          if (!opt) return;
+          setSelectedFund(opt.getAttribute('data-fund-option'));
+        });
+        document.addEventListener('click', function (e) {
+          const wrap = document.getElementById('yatirim-fund-wrap');
+          const dd = document.getElementById('yatirim-fund-dropdown');
+          const trigger = document.getElementById('yatirim-fund-trigger');
+          if (wrap && dd && !wrap.contains(e.target)) {
+            dd.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
         document.getElementById('yatirim-open-record-btn').addEventListener('click', function () {
           setFormAlert('yatirim-form-alert', '');
+          updateYatirimCategoryFields();
           const dateInput = document.getElementById('yatirim-date');
           if (dateInput && !dateInput.value) {
             dateInput.value = new Date().toISOString().slice(0, 10);

@@ -864,8 +864,17 @@
 
         <!-- Seçilen Kayıt Türüne Göre Dinamik Kategori Seçenekleri -->
         <div>
-          <label for="gg-category" class="mb-1.5 block text-xs font-semibold text-slate-700">Kategori Seçimi</label>
+          <label for="gg-category" class="mb-1.5 block text-xs font-semibold text-slate-700">Kategori</label>
           <select id="gg-category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"></select>
+        </div>
+
+        <!-- Yatırım Seçiliyse Görünecek Alt Kategori -->
+        <div id="gg-subcategory-wrap" class="hidden">
+          <label for="gg-subcategory" class="mb-1.5 block text-xs font-semibold text-slate-700">Alt Kategori</label>
+          <select id="gg-subcategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            <option value="Temettü">Temettü</option>
+            <option value="Satış Geliri">Satış Geliri</option>
+          </select>
         </div>
 
         <!-- Tarih (Sol) ve Tutar (Sağ) -->
@@ -1480,9 +1489,22 @@
       }
 
       const GG_CATEGORIES = {
-        gelir: ['Maaş', 'Yatırım', 'Knight Online', 'İddaa', 'Diğer'],
+        gelir: ['Maaş', 'Yatırım', 'Diğer'],
         gider: ['Ulaşım', 'Gıda', 'Fatura', 'Banka Ödemeleri', 'Diğer']
       };
+
+      function updateGgSubcategoryVisibility() {
+        const wrap = document.getElementById('gg-subcategory-wrap');
+        const catSelect = document.getElementById('gg-category');
+        const typeInput = document.querySelector('input[name="ggType"]:checked');
+        if (!wrap || !catSelect) return;
+        const isYatirimIncome = (!typeInput || typeInput.value === 'gelir') && catSelect.value === 'Yatırım';
+        if (isYatirimIncome) {
+          wrap.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+        }
+      }
 
       function updateGgCategoryOptions(type) {
         const select = document.getElementById('gg-category');
@@ -1491,6 +1513,7 @@
         select.innerHTML = list.map(function (item) {
           return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
         }).join('');
+        updateGgSubcategoryVisibility();
       }
 
       function renderGgRecords() {
@@ -1515,7 +1538,7 @@
               '<div class="min-w-0">' +
                 '<div class="flex items-center gap-2">' +
                   '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isIncome ? 'GELİR' : 'GİDER') + '</span>' +
-                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.category) + '</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.category + (rec.subcategory ? ' • ' + rec.subcategory : '')) + '</span>' +
                 '</div>' +
                 '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.date) + '</p>' +
               '</div>' +
@@ -1538,6 +1561,9 @@
         const typeInput = document.querySelector('input[name="ggType"]:checked');
         const type = typeInput ? typeInput.value : 'gelir';
         const category = document.getElementById('gg-category').value;
+        const subcategory = (type === 'gelir' && category === 'Yatırım')
+          ? document.getElementById('gg-subcategory').value
+          : '';
         const date = document.getElementById('gg-date').value;
         const amount = parseFloat(document.getElementById('gg-amount').value);
 
@@ -1559,6 +1585,7 @@
           id: 'gg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           type: type,
           category: category,
+          subcategory: subcategory,
           date: date,
           amount: amount
         });
@@ -1795,6 +1822,7 @@
             if (radio.checked) updateGgCategoryOptions(radio.value);
           });
         });
+        document.getElementById('gg-category').addEventListener('change', updateGgSubcategoryVisibility);
         document.getElementById('gg-open-record-btn').addEventListener('click', function () {
           setFormAlert('gg-form-alert', '');
           const checkedType = document.querySelector('input[name="ggType"]:checked');

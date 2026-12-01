@@ -986,6 +986,49 @@
                 </div>
               </div>
             </div>
+
+            <!-- YATIRIM PANEL İÇERİĞİ -->
+            <div id="finans-yatirim-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="yatirim-filter-start"
+                    type="date"
+                    aria-label="Yatırım başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="yatirim-filter-end"
+                    type="date"
+                    aria-label="Yatırım bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="yatirim-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <button
+                  id="yatirim-open-record-btn"
+                  type="button"
+                  class="btn-3d-logout inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                >
+                  <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                  <span>KAYIT</span>
+                </button>
+              </div>
+
+              <!-- Yatırım Kayıt Listesi -->
+              <div id="yatirim-records-container" class="hidden space-y-2.5"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1115,6 +1158,77 @@
         <!-- 3D Vazgeç / Kaydet Butonları -->
         <div class="flex justify-end gap-3 pt-3">
           <button id="cancel-gg-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
+          <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: YATIRIM 3 BOYUTLU KAYIT PENCERESİ -->
+  <div id="yatirim-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="yatirim-modal-title">
+    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
+            <i data-lucide="plus-circle" class="h-4 w-4 text-white"></i>
+          </div>
+          <h3 id="yatirim-modal-title" class="text-base font-extrabold tracking-wider text-white drop-shadow-xs">KAYIT</h3>
+        </div>
+        <button id="close-yatirim-modal-btn" type="button" aria-label="Kapat" class="rounded-xl bg-white/15 p-1.5 text-white ring-1 ring-white/25 transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="yatirim-record-form" class="space-y-4 p-6" novalidate>
+        <div id="yatirim-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <!-- 3D ALIM / SATIM Seçici -->
+        <div class="grid grid-cols-2 gap-3 pb-1">
+          <label class="gg-type-3d gg-type-3d-income flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-sm font-extrabold tracking-wide">
+            <input type="radio" name="yatirimAction" value="alim" checked class="sr-only" />
+            <i data-lucide="trending-up" class="h-4 w-4"></i>
+            <span>ALIM</span>
+          </label>
+          <label class="gg-type-3d gg-type-3d-expense flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-sm font-extrabold tracking-wide">
+            <input type="radio" name="yatirimAction" value="satim" class="sr-only" />
+            <i data-lucide="trending-down" class="h-4 w-4"></i>
+            <span>SATIM</span>
+          </label>
+        </div>
+
+        <!-- 3D Yatırım Türü -->
+        <div>
+          <label for="yatirim-category" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Yatırım Türü</label>
+          <select id="yatirim-category" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800">
+            <option value="Hisse Senedi">Hisse Senedi</option>
+            <option value="Altın">Altın</option>
+            <option value="Döviz">Döviz</option>
+            <option value="Kripto Para">Kripto Para</option>
+            <option value="Yatırım Fonu">Yatırım Fonu</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <!-- 3D Varlık Adı -->
+        <div>
+          <label for="yatirim-asset" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Varlık Adı / Sembol</label>
+          <input id="yatirim-asset" type="text" required placeholder="Örn: THYAO, Gram Altın, USD..." class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <!-- 3D Tarih (Sol) ve Tutar (Sağ) -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="yatirim-date" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tarih</label>
+            <input id="yatirim-date" type="date" required class="input-3d-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label for="yatirim-amount" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tutar (₺)</label>
+            <input id="yatirim-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+
+        <!-- 3D Vazgeç / Kaydet Butonları -->
+        <div class="flex justify-end gap-3 pt-3">
+          <button id="cancel-yatirim-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
           <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
         </div>
       </form>
@@ -1885,6 +1999,145 @@
         showToast((type === 'gelir' ? 'GELİR' : 'GİDER') + ' kaydı başarıyla eklendi.', 'success');
       }
 
+      const YATIRIM_STORAGE_PREFIX = 'tr_portal_yatirim_records_v1_';
+      let memoryYatirimRecords = {};
+
+      function getYatirimStorageKey() {
+        const user = getActiveUser();
+        return YATIRIM_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadYatirimRecords() {
+        const key = getYatirimStorageKey();
+        if (!persistentAvailable) return memoryYatirimRecords[key] ? [...memoryYatirimRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryYatirimRecords[key] ? [...memoryYatirimRecords[key]] : [];
+        }
+      }
+
+      function saveYatirimRecords(records) {
+        const key = getYatirimStorageKey();
+        memoryYatirimRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function renderYatirimRecords() {
+        const container = document.getElementById('yatirim-records-container');
+        const startInput = document.getElementById('yatirim-filter-start');
+        const endInput = document.getElementById('yatirim-filter-end');
+        const clearBtn = document.getElementById('yatirim-filter-clear-btn');
+        if (!container) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const allRecords = loadYatirimRecords();
+        const filtered = allRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          if (hasFilter && allRecords.length) {
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="rounded-2xl border border-sky-200/80 bg-white/85 px-5 py-8 text-center text-xs font-medium text-slate-400 backdrop-blur-sm">Seçili tarih aralığında yatırım kaydı bulunamadı.</div>';
+          } else {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = filtered.map(function (rec) {
+          const isBuy = rec.action === 'alim';
+          const badgeCls = isBuy ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
+          const amountCls = isBuy ? 'text-emerald-700' : 'text-rose-600';
+          return (
+            '<div class="flex items-center justify-between gap-4 rounded-2xl border border-sky-200/80 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isBuy ? 'ALIM' : 'SATIM') + '</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.asset) + '</span>' +
+                '</div>' +
+                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.category) + ' • ' + escapeHtml(rec.date) + '</p>' +
+              '</div>' +
+              '<div class="flex shrink-0 items-center gap-3">' +
+                '<span class="text-sm font-bold ' + amountCls + '">' + formatCurrencyTr(rec.amount) + '</span>' +
+                '<button type="button" data-delete-yatirim="' + escapeHtml(rec.id) + '" aria-label="Yatırım kaydını sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                  '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
+      }
+
+      function handleYatirimSubmit(e) {
+        e.preventDefault();
+        setFormAlert('yatirim-form-alert', '');
+
+        const actionInput = document.querySelector('input[name="yatirimAction"]:checked');
+        const action = actionInput ? actionInput.value : 'alim';
+        const category = document.getElementById('yatirim-category').value;
+        const asset = document.getElementById('yatirim-asset').value.trim();
+        const date = document.getElementById('yatirim-date').value;
+        const amount = parseFloat(document.getElementById('yatirim-amount').value);
+
+        if (!asset) {
+          setFormAlert('yatirim-form-alert', 'Lütfen varlık adını veya sembolünü girin.', 'error');
+          return;
+        }
+        if (!date) {
+          setFormAlert('yatirim-form-alert', 'Lütfen bir tarih seçin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          setFormAlert('yatirim-form-alert', 'Lütfen geçerli bir tutar girin.', 'error');
+          return;
+        }
+
+        const records = loadYatirimRecords();
+        records.unshift({
+          id: 'yat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          action: action,
+          category: category,
+          asset: asset,
+          date: date,
+          amount: amount
+        });
+        saveYatirimRecords(records);
+
+        document.getElementById('yatirim-record-form').reset();
+        closeModal('yatirim-record-modal');
+        renderYatirimRecords();
+        showToast('Yatırım kaydı başarıyla eklendi.', 'success');
+      }
+
       function selectFinansTab(tabKey) {
         if (!FINANS_SECTIONS[tabKey]) return;
 
@@ -1904,6 +2157,16 @@
             renderGgRecords();
           } else {
             ggPanel.classList.add('hidden');
+          }
+        }
+
+        const yatirimPanel = document.getElementById('finans-yatirim-panel');
+        if (yatirimPanel) {
+          if (tabKey === 'yatirim') {
+            yatirimPanel.classList.remove('hidden');
+            renderYatirimRecords();
+          } else {
+            yatirimPanel.classList.add('hidden');
           }
         }
 
@@ -2140,8 +2403,37 @@
           showToast('Kayıt silindi.', 'info');
         });
 
+        // YATIRIM KAYIT butonu, tarih filtresi ve modalı
+        document.getElementById('yatirim-open-record-btn').addEventListener('click', function () {
+          setFormAlert('yatirim-form-alert', '');
+          const dateInput = document.getElementById('yatirim-date');
+          if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+          }
+          openModal('yatirim-record-modal');
+        });
+        document.getElementById('close-yatirim-modal-btn').addEventListener('click', function () { closeModal('yatirim-record-modal'); });
+        document.getElementById('cancel-yatirim-modal-btn').addEventListener('click', function () { closeModal('yatirim-record-modal'); });
+        document.getElementById('yatirim-record-form').addEventListener('submit', handleYatirimSubmit);
+        document.getElementById('yatirim-filter-start').addEventListener('change', renderYatirimRecords);
+        document.getElementById('yatirim-filter-end').addEventListener('change', renderYatirimRecords);
+        document.getElementById('yatirim-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('yatirim-filter-start').value = '';
+          document.getElementById('yatirim-filter-end').value = '';
+          renderYatirimRecords();
+        });
+        document.getElementById('yatirim-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-yatirim]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-yatirim');
+          const next = loadYatirimRecords().filter(function (r) { return r.id !== id; });
+          saveYatirimRecords(next);
+          renderYatirimRecords();
+          showToast('Yatırım kaydı silindi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal', 'gg-record-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -2150,7 +2442,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal', 'gg-record-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal'].forEach(closeModal);
           }
         });
 

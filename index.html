@@ -1193,7 +1193,7 @@
           </select>
         </div>
 
-        <!-- Yatırım Fonu Seçiliyse Logolu 3D Alt Kategori Seçici -->
+        <!-- Yatırım Fonu / Hisse Senedi İçin Logolu 3D Alt Kategori Seçici -->
         <div id="yatirim-fund-wrap" class="relative">
           <label class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Alt Kategori</label>
           <input id="yatirim-fund-value" type="hidden" value="KZL" />
@@ -1209,9 +1209,18 @@
           </button>
           <div
             id="yatirim-fund-dropdown"
-            role="listbox"
-            class="absolute left-0 right-0 z-50 mt-2 hidden max-h-60 overflow-y-auto rounded-2xl border border-sky-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5"
-          ></div>
+            class="absolute left-0 right-0 z-50 mt-2 hidden overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-xl ring-1 ring-slate-900/5"
+          >
+            <div id="yatirim-sub-search-wrap" class="hidden border-b border-slate-100 bg-slate-50/80 p-2">
+              <input
+                id="yatirim-sub-search"
+                type="text"
+                placeholder="Hisse kodu veya şirket ara..."
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+            <div id="yatirim-fund-options" role="listbox" class="max-h-60 overflow-y-auto p-1.5"></div>
+          </div>
         </div>
 
         <!-- Diğer Yatırım Türleri İçin 3D Varlık Adı -->
@@ -2145,41 +2154,203 @@
         });
       }
 
+      const YATIRIM_STOCKS = [
+        { code: 'KRPLS', name: 'Koroplast Temizlik Ambalaj', domain: 'koroplast.com', color: '#E11D48' },
+        { code: 'EREGL', name: 'Ereğli Demir ve Çelik', domain: 'erdemir.com.tr', color: '#0369A1' },
+        { code: 'CEMTS', name: 'Çemtaş Çelik Makina', domain: 'cemtas.com.tr', color: '#1D4ED8' },
+        { code: 'BRSAN', name: 'Borusan Boru Sanayi', domain: 'borusanboru.com', color: '#EA580C' },
+        { code: 'ISMEN', name: 'İş Yatırım Menkul Değerler', domain: 'isyatirim.com.tr', color: '#003B73' },
+        { code: 'GARAN', name: 'Garanti BBVA', domain: 'garantibbva.com.tr', color: '#008542' },
+        { code: 'ISCTR', name: 'Türkiye İş Bankası', domain: 'isbank.com.tr', color: '#003B73' },
+        { code: 'TSKB', name: 'Türkiye Sınai Kalkınma Bankası', domain: 'tskb.com.tr', color: '#1E3A8A' },
+        { code: 'KONTR', name: 'Kontrolmatik Teknoloji', domain: 'kontrolmatik.com', color: '#0284C7' },
+        { code: 'INDES', name: 'İndeks Bilgisayar', domain: 'index.com.tr', color: '#B91C1C' },
+        { code: 'REEDR', name: 'Reeder Teknoloji', domain: 'reeder.com.tr', color: '#16A34A' },
+        { code: 'SISE', name: 'Türkiye Şişe ve Cam Fabrikaları', domain: 'sisecam.com.tr', color: '#0055A5' },
+        { code: 'QUAGR', name: 'QUA Granite', domain: 'quagranite.com', color: '#334155' },
+        { code: 'VESBE', name: 'Vestel Beyaz Eşya', domain: 'vestel.com.tr', color: '#DC2626' },
+        { code: 'PCILT', name: 'PC İletişim ve Medya', domain: 'pciletisim.com', color: '#2563EB' },
+        { code: 'DOCO', name: 'DO & CO', domain: 'doco.com', color: '#0F172A' },
+        { code: 'ANHYT', name: 'Anadolu Hayat Emeklilik', domain: 'anadoluhayat.com.tr', color: '#004A99' },
+        { code: 'ASTOR', name: 'Astor Enerji', domain: 'astorenerji.com.tr', color: '#1D4ED8' },
+        { code: 'ORGE', name: 'Orge Enerji Elektrik', domain: 'orge.com.tr', color: '#D97706' },
+        { code: 'NTGAZ', name: 'Naturelgaz', domain: 'naturelgaz.com', color: '#059669' },
+        { code: 'ENJSA', name: 'Enerjisa Enerji', domain: 'enerjisa.com.tr', color: '#F59E0B' },
+        { code: 'BASGZ', name: 'Başkent Doğalgaz', domain: 'baskentdogalgaz.com.tr', color: '#0284C7' },
+        { code: 'ULUFA', name: 'Ulusal Faktoring', domain: 'ulusalfaktoring.com', color: '#1E40AF' },
+        { code: 'VAKFN', name: 'Vakıf Finansal Kiralama', domain: 'vakifleasing.com.tr', color: '#CA8A04' },
+        { code: 'PAGYO', name: 'Panora GYO', domain: 'panora.com.tr', color: '#7C3AED' },
+        { code: 'TRGYO', name: 'Torunlar GYO', domain: 'torunlargyo.com.tr', color: '#9A3412' },
+        { code: 'MAVI', name: 'Mavi Giyim', domain: 'mavi.com', color: '#1D4ED8' },
+        { code: 'VAKKO', name: 'Vakko Tekstil', domain: 'vakko.com', color: '#0F172A' },
+        { code: 'BIMAS', name: 'BİM Birleşik Mağazalar', domain: 'bim.com.tr', color: '#DC2626' },
+        { code: 'MGROS', name: 'Migros Ticaret', domain: 'migros.com.tr', color: '#EA580C' },
+        { code: 'CCOLA', name: 'Coca-Cola İçecek', domain: 'cci.com.tr', color: '#DC2626' },
+        { code: 'AEFES', name: 'Anadolu Efes', domain: 'anadoluefes.com.tr', color: '#1E3A8A' },
+        { code: 'GOKNR', name: 'Göknur Gıda', domain: 'goknur.com.tr', color: '#15803D' },
+        { code: 'TCELL', name: 'Turkcell', domain: 'turkcell.com.tr', color: '#0284C7' },
+        { code: 'TTKOM', name: 'Türk Telekom', domain: 'turktelekom.com.tr', color: '#0369A1' },
+        { code: 'KCHOL', name: 'Koç Holding', domain: 'koc.com.tr', color: '#B91C1C' },
+        { code: 'SAHOL', name: 'Sabancı Holding', domain: 'sabanci.com', color: '#1E3A8A' },
+        { code: 'ALARK', name: 'Alarko Holding', domain: 'alarko.com.tr', color: '#DC2626' },
+        { code: 'BRYAT', name: 'Borusan Yatırım', domain: 'borusanyatirim.com', color: '#EA580C' },
+        { code: 'ECZYT', name: 'Eczacıbaşı Yatırım', domain: 'eczacibasi.com.tr', color: '#B91C1C' },
+        { code: 'ECILC', name: 'Eczacıbaşı İlaç', domain: 'eczacibasi.com.tr', color: '#B91C1C' },
+        { code: 'SELEC', name: 'Selçuk Ecza Deposu', domain: 'selcukecza.com.tr', color: '#047857' },
+        { code: 'LKMNH', name: 'Lokman Hekim Engürüsağ', domain: 'lokmanhekim.com.tr', color: '#059669' },
+        { code: 'ENKAI', name: 'Enka İnşaat ve Sanayi', domain: 'enka.com', color: '#1E40AF' },
+        { code: 'PNLSN', name: 'Panelsan Çatı Cephe', domain: 'panelsan.com', color: '#0369A1' },
+        { code: 'LILAK', name: 'Lila Kağıt Sanayi', domain: 'lilagroup.com.tr', color: '#7C3AED' },
+        { code: 'AKSA', name: 'Aksa Akrilik Kimya', domain: 'aksa.com', color: '#1D4ED8' },
+        { code: 'TUPRS', name: 'Tüpraş', domain: 'tupras.com.tr', color: '#B91C1C' },
+        { code: 'AYGAZ', name: 'Aygaz', domain: 'aygaz.com.tr', color: '#DC2626' },
+        { code: 'SARKY', name: 'Sarkuysan Elektrolitik Bakır', domain: 'sarkuysan.com', color: '#B45309' },
+        { code: 'ISYAT', name: 'İş Yatırım Ortaklığı', domain: 'isyatort.com.tr', color: '#003B73' },
+        { code: 'PRKAB', name: 'Türk Prysmian Kablo', domain: 'prysmian.com', color: '#0284C7' },
+        { code: 'GENTS', name: 'Gentaş Dekoratif Yüzeyler', domain: 'gentas.com.tr', color: '#0F766E' },
+        { code: 'FROTO', name: 'Ford Otosan', domain: 'fordotosan.com.tr', color: '#1E3A8A' },
+        { code: 'TOASO', name: 'Tofaş Türk Otomobil', domain: 'tofas.com.tr', color: '#B91C1C' },
+        { code: 'EGEEN', name: 'Ege Endüstri', domain: 'egeendustri.com.tr', color: '#0369A1' },
+        { code: 'BFREN', name: 'Bosch Fren Sistemleri', domain: 'bosch.com.tr', color: '#DC2626' },
+        { code: 'ASELS', name: 'Aselsan Elektronik', domain: 'aselsan.com', color: '#003B73' },
+        { code: 'OTKAR', name: 'Otokar Otomotiv', domain: 'otokar.com.tr', color: '#1D4ED8' },
+        { code: 'BEYAZ', name: 'Beyaz Filo Oto Kiralama', domain: 'beyazfilo.com', color: '#0284C7' },
+        { code: 'TURSG', name: 'Türkiye Sigorta', domain: 'turkiyesigorta.com.tr', color: '#004A99' },
+        { code: 'AKCNS', name: 'Akçansa Çimento', domain: 'akcansa.com.tr', color: '#B91C1C' },
+        { code: 'NUHCM', name: 'Nuh Çimento', domain: 'nuhcimento.com.tr', color: '#1E3A8A' },
+        { code: 'CLEBI', name: 'Çelebi Hava Servisi', domain: 'celebiaviation.com', color: '#0F172A' },
+        { code: 'THYAO', name: 'Türk Hava Yolları', domain: 'turkishairlines.com', color: '#C8102E' },
+        { code: 'PGSUS', name: 'Pegasus Hava Taşımacılığı', domain: 'flypgs.com', color: '#EAB308' },
+        { code: 'TAVHL', name: 'TAV Havalimanları', domain: 'tavhavalimanlari.com.tr', color: '#003B73' }
+      ];
+
+      function getStockLogoHtml(stock) {
+        const primary = 'https://www.google.com/s2/favicons?domain=' + stock.domain + '&sz=128';
+        const fallback = 'https://icons.duckduckgo.com/ip3/' + stock.domain + '.ico';
+        return (
+          '<span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-2xs ring-1 ring-slate-200/90">' +
+            '<img ' +
+              'src="' + escapeHtml(primary) + '" ' +
+              'data-fallback-src="' + escapeHtml(fallback) + '" ' +
+              'data-fallback-color="' + escapeHtml(stock.color) + '" ' +
+              'data-fallback-initials="' + escapeHtml(stock.code.slice(0, 3)) + '" ' +
+              'alt="' + escapeHtml(stock.name) + ' Logosu" ' +
+              'referrerpolicy="no-referrer" ' +
+              'loading="lazy" ' +
+              'class="fund-logo-img h-full w-full object-contain" ' +
+            '/>' +
+          '</span>'
+        );
+      }
+
       function getFundByCode(code) {
         return YATIRIM_FUNDS.find(function (f) { return f.code === code; }) || YATIRIM_FUNDS[0];
       }
 
-      function setSelectedFund(code) {
-        const fund = getFundByCode(code);
+      function getStockByCode(code) {
+        return YATIRIM_STOCKS.find(function (s) { return s.code === code; }) || YATIRIM_STOCKS[0];
+      }
+
+      function getActiveYatirimSubMode() {
+        const catSelect = document.getElementById('yatirim-category');
+        const val = catSelect ? catSelect.value : 'Yatırım Fonu';
+        if (val === 'Yatırım Fonu') return 'fund';
+        if (val === 'Hisse Senedi') return 'stock';
+        return 'none';
+      }
+
+      function setSelectedYatirimSub(code) {
+        const mode = getActiveYatirimSubMode();
         const hiddenInput = document.getElementById('yatirim-fund-value');
         const selectedEl = document.getElementById('yatirim-fund-selected');
         const dropdown = document.getElementById('yatirim-fund-dropdown');
+        const optionsBox = document.getElementById('yatirim-fund-options');
         const trigger = document.getElementById('yatirim-fund-trigger');
-        if (hiddenInput) hiddenInput.value = fund.code;
-        if (selectedEl) {
-          selectedEl.innerHTML =
-            getFundLogoSvg(fund.brand) +
-            '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(fund.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(fund.issuer) + '</span></span>';
-          attachFundLogoFallbacks(selectedEl);
+
+        let chosenCode = code;
+        if (mode === 'stock') {
+          const stock = getStockByCode(code);
+          chosenCode = stock.code;
+          if (hiddenInput) hiddenInput.value = stock.code;
+          if (selectedEl) {
+            selectedEl.innerHTML =
+              getStockLogoHtml(stock) +
+              '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(stock.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(stock.name) + '</span></span>';
+            attachFundLogoFallbacks(selectedEl);
+          }
+        } else {
+          const fund = getFundByCode(code);
+          chosenCode = fund.code;
+          if (hiddenInput) hiddenInput.value = fund.code;
+          if (selectedEl) {
+            selectedEl.innerHTML =
+              getFundLogoSvg(fund.brand) +
+              '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(fund.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(fund.issuer) + '</span></span>';
+            attachFundLogoFallbacks(selectedEl);
+          }
         }
-        if (dropdown) {
-          dropdown.querySelectorAll('[data-fund-option]').forEach(function (opt) {
-            const active = opt.getAttribute('data-fund-option') === fund.code;
+
+        if (optionsBox) {
+          optionsBox.querySelectorAll('[data-fund-option]').forEach(function (opt) {
+            const active = opt.getAttribute('data-fund-option') === chosenCode;
             opt.className = active
               ? 'flex w-full items-center gap-2.5 rounded-xl bg-blue-50 px-3 py-2 text-left ring-1 ring-blue-200 transition'
               : 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100';
           });
-          dropdown.classList.add('hidden');
         }
+        if (dropdown) dropdown.classList.add('hidden');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
       }
 
-      function populateYatirimFundOptions() {
-        const dropdown = document.getElementById('yatirim-fund-dropdown');
-        if (!dropdown) return;
-        dropdown.innerHTML = YATIRIM_FUNDS.map(function (fund) {
+      function renderYatirimSubOptions(filterText) {
+        const mode = getActiveYatirimSubMode();
+        const optionsBox = document.getElementById('yatirim-fund-options');
+        const searchWrap = document.getElementById('yatirim-sub-search-wrap');
+        const hiddenInput = document.getElementById('yatirim-fund-value');
+        if (!optionsBox) return;
+
+        const q = String(filterText || '').trim().toLowerCase();
+        const currentCode = hiddenInput ? hiddenInput.value : '';
+
+        if (mode === 'stock') {
+          if (searchWrap) searchWrap.classList.remove('hidden');
+          const list = YATIRIM_STOCKS.filter(function (s) {
+            if (!q) return true;
+            return s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q);
+          });
+          if (!list.length) {
+            optionsBox.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Eşleşen hisse bulunamadı.</p>';
+            return;
+          }
+          optionsBox.innerHTML = list.map(function (stock) {
+            const active = stock.code === currentCode;
+            const cls = active
+              ? 'flex w-full items-center gap-2.5 rounded-xl bg-blue-50 px-3 py-2 text-left ring-1 ring-blue-200 transition'
+              : 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100';
+            return (
+              '<button type="button" role="option" data-fund-option="' + escapeHtml(stock.code) + '" class="' + cls + '">' +
+                getStockLogoHtml(stock) +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="text-sm font-extrabold text-slate-900">' + escapeHtml(stock.code) + '</span>' +
+                  '</div>' +
+                  '<p class="truncate text-[11px] text-slate-500">' + escapeHtml(stock.name) + '</p>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+          attachFundLogoFallbacks(optionsBox);
+          return;
+        }
+
+        if (searchWrap) searchWrap.classList.add('hidden');
+        optionsBox.innerHTML = YATIRIM_FUNDS.map(function (fund) {
+          const active = fund.code === currentCode;
+          const cls = active
+            ? 'flex w-full items-center gap-2.5 rounded-xl bg-blue-50 px-3 py-2 text-left ring-1 ring-blue-200 transition'
+            : 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100';
           return (
-            '<button type="button" role="option" data-fund-option="' + escapeHtml(fund.code) + '" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition hover:bg-slate-100">' +
+            '<button type="button" role="option" data-fund-option="' + escapeHtml(fund.code) + '" class="' + cls + '">' +
               getFundLogoSvg(fund.brand) +
               '<div class="min-w-0 flex-1">' +
                 '<div class="flex items-center gap-1.5">' +
@@ -2191,20 +2362,24 @@
             '</button>'
           );
         }).join('');
-        attachFundLogoFallbacks(dropdown);
-        setSelectedFund('KZL');
+        attachFundLogoFallbacks(optionsBox);
       }
 
       function updateYatirimCategoryFields() {
-        const catSelect = document.getElementById('yatirim-category');
+        const mode = getActiveYatirimSubMode();
         const fundWrap = document.getElementById('yatirim-fund-wrap');
         const assetWrap = document.getElementById('yatirim-asset-wrap');
         const dropdown = document.getElementById('yatirim-fund-dropdown');
-        if (!catSelect || !fundWrap || !assetWrap) return;
+        const searchInput = document.getElementById('yatirim-sub-search');
+        if (!fundWrap || !assetWrap) return;
 
-        if (catSelect.value === 'Yatırım Fonu') {
+        if (searchInput) searchInput.value = '';
+        if (mode === 'fund' || mode === 'stock') {
           fundWrap.classList.remove('hidden');
           assetWrap.classList.add('hidden');
+          const defaultCode = mode === 'stock' ? YATIRIM_STOCKS[0].code : YATIRIM_FUNDS[0].code;
+          setSelectedYatirimSub(defaultCode);
+          renderYatirimSubOptions('');
         } else {
           fundWrap.classList.add('hidden');
           if (dropdown) dropdown.classList.add('hidden');
@@ -2253,10 +2428,19 @@
 
         container.classList.remove('hidden');
         container.innerHTML = filtered.map(function (rec) {
-          const fund = rec.subcategory ? YATIRIM_FUNDS.find(function (f) { return f.code === rec.subcategory; }) : null;
-          const logoHtml = fund ? getFundLogoSvg(fund.brand) : '';
-          const titleText = fund ? (fund.code + ' • ' + fund.issuer) : (rec.asset || rec.category);
-          const subText = fund ? (rec.category + ' • ' + fund.name + ' • ' + rec.date) : (rec.category + ' • ' + rec.date);
+          const fund = (rec.category === 'Yatırım Fonu' && rec.subcategory)
+            ? YATIRIM_FUNDS.find(function (f) { return f.code === rec.subcategory; })
+            : null;
+          const stock = (rec.category === 'Hisse Senedi' && rec.subcategory)
+            ? YATIRIM_STOCKS.find(function (s) { return s.code === rec.subcategory; })
+            : null;
+          const logoHtml = fund ? getFundLogoSvg(fund.brand) : (stock ? getStockLogoHtml(stock) : '');
+          const titleText = fund
+            ? (fund.code + ' • ' + fund.issuer)
+            : (stock ? (stock.code + ' • ' + stock.name) : (rec.asset || rec.category));
+          const subText = fund
+            ? (rec.category + ' • ' + fund.name + ' • ' + rec.date)
+            : (rec.category + ' • ' + rec.date);
           return (
             '<div class="flex items-center justify-between gap-4 rounded-2xl border border-sky-200/80 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
               '<div class="flex min-w-0 items-center gap-3">' +
@@ -2284,13 +2468,13 @@
         setFormAlert('yatirim-form-alert', '');
 
         const category = document.getElementById('yatirim-category').value;
-        const isFund = category === 'Yatırım Fonu';
-        const subcategory = isFund ? document.getElementById('yatirim-fund-value').value : '';
-        const asset = isFund ? subcategory : document.getElementById('yatirim-asset').value.trim();
+        const usesSubPicker = category === 'Yatırım Fonu' || category === 'Hisse Senedi';
+        const subcategory = usesSubPicker ? document.getElementById('yatirim-fund-value').value : '';
+        const asset = usesSubPicker ? subcategory : document.getElementById('yatirim-asset').value.trim();
         const date = document.getElementById('yatirim-date').value;
         const amount = parseFloat(document.getElementById('yatirim-amount').value);
 
-        if (!isFund && !asset) {
+        if (!usesSubPicker && !asset) {
           setFormAlert('yatirim-form-alert', 'Lütfen varlık adını veya sembolünü girin.', 'error');
           return;
         }
@@ -2315,7 +2499,6 @@
         saveYatirimRecords(records);
 
         document.getElementById('yatirim-record-form').reset();
-        setSelectedFund('KZL');
         updateYatirimCategoryFields();
         closeModal('yatirim-record-modal');
         renderYatirimRecords();
@@ -2587,21 +2770,27 @@
           showToast('Kayıt silindi.', 'info');
         });
 
-        // YATIRIM KAYIT butonu, tarih filtresi, logolu fon seçici ve modalı
-        populateYatirimFundOptions();
+        // YATIRIM KAYIT butonu, tarih filtresi, logolu fon/hisse seçici ve modalı
         updateYatirimCategoryFields();
         document.getElementById('yatirim-category').addEventListener('change', updateYatirimCategoryFields);
         document.getElementById('yatirim-fund-trigger').addEventListener('click', function () {
           const dd = document.getElementById('yatirim-fund-dropdown');
+          const searchInput = document.getElementById('yatirim-sub-search');
           if (!dd) return;
           const willOpen = dd.classList.contains('hidden');
           dd.classList.toggle('hidden');
           this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen && searchInput && getActiveYatirimSubMode() === 'stock') {
+            searchInput.focus();
+          }
         });
-        document.getElementById('yatirim-fund-dropdown').addEventListener('click', function (e) {
+        document.getElementById('yatirim-sub-search').addEventListener('input', function () {
+          renderYatirimSubOptions(this.value);
+        });
+        document.getElementById('yatirim-fund-options').addEventListener('click', function (e) {
           const opt = e.target.closest('[data-fund-option]');
           if (!opt) return;
-          setSelectedFund(opt.getAttribute('data-fund-option'));
+          setSelectedYatirimSub(opt.getAttribute('data-fund-option'));
         });
         document.addEventListener('click', function (e) {
           const wrap = document.getElementById('yatirim-fund-wrap');

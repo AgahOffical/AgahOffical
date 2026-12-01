@@ -868,12 +868,22 @@
           <select id="gg-category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"></select>
         </div>
 
-        <!-- Yatırım Seçiliyse Görünecek Alt Kategori -->
+        <!-- Seçili Kategoriye Göre Dinamik Alt Kategori -->
         <div id="gg-subcategory-wrap" class="hidden">
           <label for="gg-subcategory" class="mb-1.5 block text-xs font-semibold text-slate-700">Alt Kategori</label>
-          <select id="gg-subcategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
-            <option value="Temettü">Temettü</option>
-            <option value="Satış Geliri">Satış Geliri</option>
+          <select id="gg-subcategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"></select>
+        </div>
+
+        <!-- Banka Seçiliyse Görünecek Banka Alanı -->
+        <div id="gg-bank-wrap" class="hidden">
+          <label for="gg-bank" class="mb-1.5 block text-xs font-semibold text-slate-700">Banka</label>
+          <select id="gg-bank" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            <option value="Türkiye İş Bankası">Türkiye İş Bankası</option>
+            <option value="Vakıfbank">Vakıfbank</option>
+            <option value="Halk Bankası">Halk Bankası</option>
+            <option value="Garanti BBVA">Garanti BBVA</option>
+            <option value="Yapı ve Kredi Bankası">Yapı ve Kredi Bankası</option>
+            <option value="Ziraat Bankası">Ziraat Bankası</option>
           </select>
         </div>
 
@@ -1490,19 +1500,43 @@
 
       const GG_CATEGORIES = {
         gelir: ['Maaş', 'Yatırım', 'Diğer'],
-        gider: ['Ulaşım', 'Gıda', 'Fatura', 'Banka Ödemeleri', 'Diğer']
+        gider: ['Ulaşım', 'Gıda', 'Fatura', 'Banka', 'Diğer']
+      };
+
+      const GG_SUBCATEGORIES = {
+        'gelir:Yatırım': ['Temettü', 'Satış Geliri'],
+        'gider:Fatura': ['Cep Telefonu', 'İnternet', 'Diğer'],
+        'gider:Banka': ['Kredi Kartı', 'İhtiyaç Kredisi', 'Tüketici Kredisi', 'Konut Kredisi', 'Taşıt Kredisi', 'Kredili Mevduat Hesabı']
       };
 
       function updateGgSubcategoryVisibility() {
         const wrap = document.getElementById('gg-subcategory-wrap');
+        const subSelect = document.getElementById('gg-subcategory');
+        const bankWrap = document.getElementById('gg-bank-wrap');
         const catSelect = document.getElementById('gg-category');
         const typeInput = document.querySelector('input[name="ggType"]:checked');
-        if (!wrap || !catSelect) return;
-        const isYatirimIncome = (!typeInput || typeInput.value === 'gelir') && catSelect.value === 'Yatırım';
-        if (isYatirimIncome) {
+        if (!wrap || !subSelect || !catSelect) return;
+
+        const currentType = typeInput ? typeInput.value : 'gelir';
+        const key = currentType + ':' + catSelect.value;
+        const subList = GG_SUBCATEGORIES[key];
+
+        if (subList && subList.length) {
+          subSelect.innerHTML = subList.map(function (item) {
+            return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
+          }).join('');
           wrap.classList.remove('hidden');
         } else {
+          subSelect.innerHTML = '';
           wrap.classList.add('hidden');
+        }
+
+        if (bankWrap) {
+          if (currentType === 'gider' && catSelect.value === 'Banka') {
+            bankWrap.classList.remove('hidden');
+          } else {
+            bankWrap.classList.add('hidden');
+          }
         }
       }
 
@@ -1538,7 +1572,7 @@
               '<div class="min-w-0">' +
                 '<div class="flex items-center gap-2">' +
                   '<span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ' + badgeCls + '">' + (isIncome ? 'GELİR' : 'GİDER') + '</span>' +
-                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.category + (rec.subcategory ? ' • ' + rec.subcategory : '')) + '</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.category + (rec.subcategory ? ' • ' + rec.subcategory : '') + (rec.bank ? ' • ' + rec.bank : '')) + '</span>' +
                 '</div>' +
                 '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.date) + '</p>' +
               '</div>' +
@@ -1561,8 +1595,10 @@
         const typeInput = document.querySelector('input[name="ggType"]:checked');
         const type = typeInput ? typeInput.value : 'gelir';
         const category = document.getElementById('gg-category').value;
-        const subcategory = (type === 'gelir' && category === 'Yatırım')
-          ? document.getElementById('gg-subcategory').value
+        const hasSub = Boolean(GG_SUBCATEGORIES[type + ':' + category]);
+        const subcategory = hasSub ? document.getElementById('gg-subcategory').value : '';
+        const bank = (type === 'gider' && category === 'Banka')
+          ? document.getElementById('gg-bank').value
           : '';
         const date = document.getElementById('gg-date').value;
         const amount = parseFloat(document.getElementById('gg-amount').value);
@@ -1586,6 +1622,7 @@
           type: type,
           category: category,
           subcategory: subcategory,
+          bank: bank,
           date: date,
           amount: amount
         });

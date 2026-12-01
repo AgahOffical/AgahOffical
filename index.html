@@ -2056,26 +2056,93 @@
         { code: 'AIS', issuer: 'Ak Portföy', name: 'Para Piyasası Katılım Fonu', brand: 'ak' }
       ];
 
+      const FUND_BRAND_LOGOS = {
+        ktp: {
+          name: 'Kuveyt Türk Portföy',
+          primary: 'https://fvt.com.tr/icon/KTP.webp',
+          fallback: 'https://www.google.com/s2/favicons?domain=kuveytturkportfoy.com.tr&sz=128',
+          color: '#006B54',
+          initials: 'KT'
+        },
+        qnb: {
+          name: 'QNB Portföy',
+          primary: 'https://www.google.com/s2/favicons?domain=qnbportfoy.com.tr&sz=128',
+          fallback: 'https://www.google.com/s2/favicons?domain=qnb.com.tr&sz=128',
+          color: '#6E1D58',
+          initials: 'QNB'
+        },
+        ak: {
+          name: 'Ak Portföy',
+          primary: 'https://kap.org.tr/tr/api/member/logo/4028e4a240e8d16e0140e8f3623d0043',
+          fallback: 'https://www.google.com/s2/favicons?domain=akportfoy.com.tr&sz=128',
+          color: '#E30613',
+          initials: 'AK'
+        },
+        ykp: {
+          name: 'Yapı Kredi Portföy',
+          primary: 'https://fvt.com.tr/icon/KCP.webp',
+          fallback: 'https://www.google.com/s2/favicons?domain=yapikrediportfoy.com.tr&sz=128',
+          color: '#004990',
+          initials: 'YK'
+        },
+        is: {
+          name: 'İş Portföy',
+          primary: 'https://www.isportfoy.com.tr/_assets/images/favicon/logo-thumb.png',
+          fallback: 'https://www.google.com/s2/favicons?domain=isportfoy.com.tr&sz=128',
+          color: '#003B73',
+          initials: 'İŞ'
+        },
+        garanti: {
+          name: 'Garanti BBVA Portföy',
+          primary: 'https://fvt.com.tr/icon/GPY.webp',
+          fallback: 'https://www.google.com/s2/favicons?domain=garantibbvaportfoy.com.tr&sz=128',
+          color: '#008542',
+          initials: 'GB'
+        },
+        ziraat: {
+          name: 'Ziraat Portföy',
+          primary: 'https://www.google.com/s2/favicons?domain=ziraatportfoy.com.tr&sz=128',
+          fallback: 'https://www.google.com/s2/favicons?domain=ziraatbank.com.tr&sz=128',
+          color: '#D71920',
+          initials: 'ZP'
+        }
+      };
+
       function getFundLogoSvg(brand) {
-        if (brand === 'ktp') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#006B54"/><path d="M9 24L18 9L27 24H22.2L18 16.5L13.8 24H9Z" fill="#D4AF37"/><circle cx="18" cy="24" r="2.6" fill="#FFFFFF"/></svg>';
-        }
-        if (brand === 'qnb') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#6E1D58"/><rect x="8" y="8" width="20" height="20" rx="5" stroke="#FFFFFF" stroke-width="2.4"/><path d="M18 11.5L24.5 18L18 24.5L11.5 18L18 11.5Z" fill="#38BDF8"/></svg>';
-        }
-        if (brand === 'ak') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#E30613"/><path d="M10.5 25L16.2 11H19.8L25.5 25H21.6L20.4 21.8H15.6L14.4 25H10.5ZM16.6 18.8H19.4L18 14.9L16.6 18.8Z" fill="#FFFFFF"/></svg>';
-        }
-        if (brand === 'ykp') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#004990"/><path d="M10 11L18 20L26 11" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20V26" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><circle cx="18" cy="11" r="2.4" fill="#FFFFFF"/></svg>';
-        }
-        if (brand === 'is') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#003B73"/><rect x="15.5" y="13.5" width="5" height="13.5" rx="2" fill="#FFFFFF"/><circle cx="18" cy="9.5" r="2.6" fill="#38BDF8"/><path d="M10.5 18.5C12.5 15 15 13.5 18 13.5C21 13.5 23.5 15 25.5 18.5" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/></svg>';
-        }
-        if (brand === 'garanti') {
-          return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#008542"/><path d="M18 8C23.5 8 27 12.2 27 17.5C27 22.8 22.8 27 17.5 27C13 27 9.5 24 9.5 19.5C9.5 15.8 12.5 13 16 13C18.8 13 21 15 21 17.6C21 19.8 19.2 21.5 17 21.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="17.5" r="2.2" fill="#86EFAC"/></svg>';
-        }
-        return '<svg class="h-7 w-7 shrink-0 drop-shadow-2xs" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#D71920"/><path d="M18 9V27M18 13L13 10.5M18 17.5L12.5 15M18 22L13 19.5M18 13L23 10.5M18 17.5L23.5 15M18 22L23 19.5" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/></svg>';
+        const meta = FUND_BRAND_LOGOS[brand] || FUND_BRAND_LOGOS.ak;
+        return (
+          '<span class="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-2xs ring-1 ring-slate-200/90">' +
+            '<img ' +
+              'src="' + escapeHtml(meta.primary) + '" ' +
+              'data-fallback-src="' + escapeHtml(meta.fallback) + '" ' +
+              'data-fallback-color="' + escapeHtml(meta.color) + '" ' +
+              'data-fallback-initials="' + escapeHtml(meta.initials) + '" ' +
+              'alt="' + escapeHtml(meta.name) + ' Logosu" ' +
+              'referrerpolicy="no-referrer" ' +
+              'class="fund-logo-img h-full w-full object-contain" ' +
+            '/>' +
+          '</span>'
+        );
+      }
+
+      function attachFundLogoFallbacks(root) {
+        if (!root) return;
+        root.querySelectorAll('img.fund-logo-img').forEach(function (img) {
+          if (img.dataset.boundFallback) return;
+          img.dataset.boundFallback = '1';
+          img.addEventListener('error', function () {
+            if (!img.dataset.triedFallback && img.dataset.fallbackSrc) {
+              img.dataset.triedFallback = '1';
+              img.src = img.dataset.fallbackSrc;
+              return;
+            }
+            const wrap = img.parentElement;
+            if (wrap) {
+              wrap.style.backgroundColor = img.dataset.fallbackColor || '#1e40af';
+              wrap.innerHTML = '<span class="text-[10px] font-extrabold tracking-tight text-white">' + escapeHtml(img.dataset.fallbackInitials || 'FN') + '</span>';
+            }
+          });
+        });
       }
 
       function getFundByCode(code) {
@@ -2093,6 +2160,7 @@
           selectedEl.innerHTML =
             getFundLogoSvg(fund.brand) +
             '<span class="min-w-0 truncate"><strong class="font-extrabold text-slate-900">' + escapeHtml(fund.code) + '</strong> <span class="text-xs font-medium text-slate-500">• ' + escapeHtml(fund.issuer) + '</span></span>';
+          attachFundLogoFallbacks(selectedEl);
         }
         if (dropdown) {
           dropdown.querySelectorAll('[data-fund-option]').forEach(function (opt) {
@@ -2123,6 +2191,7 @@
             '</button>'
           );
         }).join('');
+        attachFundLogoFallbacks(dropdown);
         setSelectedFund('KZL');
       }
 
@@ -2206,6 +2275,7 @@
             '</div>'
           );
         }).join('');
+        attachFundLogoFallbacks(container);
         if (window.lucide) window.lucide.createIcons({ nodes: [container] });
       }
 

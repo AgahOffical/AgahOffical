@@ -335,22 +335,8 @@
     <!-- KULLANICI PANELİ (GİRİŞ YAPILDIĞINDA GÖRÜNÜR) -->
     <section id="dashboard-view" class="hidden space-y-6">
       <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-teal-600 px-6 py-7 text-white">
-          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div class="flex items-center gap-4">
-              <div id="dash-avatar" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-xl font-bold text-white ring-2 ring-white/30">
-                AY
-              </div>
-              <div>
-                <div class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-indigo-100">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
-                  <span>Oturum Açık</span>
-                </div>
-                <h2 id="dash-fullname" class="mt-1 text-xl font-bold sm:text-2xl">Kullanıcı Adı</h2>
-                <p id="dash-meta" class="text-sm text-indigo-100">@kullanici • ornek@eposta.com</p>
-              </div>
-            </div>
-
+        <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-teal-600 px-6 py-5 text-white">
+          <div class="flex items-center justify-end">
             <button
               id="dash-logout-btn"
               type="button"
@@ -361,120 +347,7 @@
             </button>
           </div>
         </div>
-
-        <!-- Özet Kartları -->
-        <div class="grid grid-cols-1 divide-y divide-slate-100 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div class="p-5">
-            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Kayıt Tarihi</p>
-            <p id="dash-created" class="mt-1 text-sm font-semibold text-slate-800">-</p>
-          </div>
-          <div class="p-5">
-            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Son Giriş</p>
-            <p id="dash-last-login" class="mt-1 text-sm font-semibold text-slate-800">-</p>
-          </div>
-          <div class="p-5">
-            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Toplam Giriş Sayısı</p>
-            <p id="dash-login-count" class="mt-1 text-sm font-semibold text-indigo-700">0</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <!-- Profil Güncelleme -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="mb-4 flex items-center gap-2.5">
-            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-              <i data-lucide="user-cog" class="h-5 w-5"></i>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Profil Bilgilerini Düzenle</h3>
-              <p class="text-xs text-slate-500">Değişiklikler kullanıcı kaydınıza anında kaydedilir.</p>
-            </div>
-          </div>
-
-          <form id="profile-form" class="space-y-4">
-            <div>
-              <label for="prof-fullname" class="mb-1.5 block text-sm font-medium text-slate-700">Ad Soyad</label>
-              <input
-                id="prof-fullname"
-                type="text"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                required
-              />
-            </div>
-            <div>
-              <label for="prof-bio" class="mb-1.5 block text-sm font-medium text-slate-700">Kısa Biyografi / Not</label>
-              <textarea
-                id="prof-bio"
-                rows="3"
-                placeholder="Kendiniz hakkında kısa bir not ekleyebilirsiniz..."
-                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-            >
-              <i data-lucide="save" class="h-4 w-4"></i>
-              <span>Değişiklikleri Kaydet</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Şifre Değiştirme -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="mb-4 flex items-center gap-2.5">
-            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <i data-lucide="key-round" class="h-5 w-5"></i>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Şifre Güncelle</h3>
-              <p class="text-xs text-slate-500">Yeni şifreniz şifrelenerek güvenle saklanır.</p>
-            </div>
-          </div>
-
-          <form id="change-password-form" class="space-y-4">
-            <div id="change-pw-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
-            <div>
-              <label for="cp-current" class="mb-1.5 block text-sm font-medium text-slate-700">Mevcut Şifre</label>
-              <input
-                id="cp-current"
-                type="password"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                required
-              />
-            </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label for="cp-new" class="mb-1.5 block text-sm font-medium text-slate-700">Yeni Şifre</label>
-                <input
-                  id="cp-new"
-                  type="password"
-                  placeholder="En az 6 karakter"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                  required
-                />
-              </div>
-              <div>
-                <label for="cp-confirm" class="mb-1.5 block text-sm font-medium text-slate-700">Yeni Şifre Tekrar</label>
-                <input
-                  id="cp-confirm"
-                  type="password"
-                  placeholder="Tekrar girin"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                  required
-                />
-              </div>
-            </div>
-            <button
-              type="submit"
-              class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
-            >
-              <i data-lucide="shield" class="h-4 w-4"></i>
-              <span>Şifreyi Güncelle</span>
-            </button>
-          </form>
-        </div>
+        <div class="min-h-[360px] bg-white p-6"></div>
       </div>
     </section>
   </main>
@@ -523,7 +396,7 @@
       <div class="space-y-3 p-5 text-sm text-slate-600">
         <p>Bu sitede oluşturduğunuz kullanıcı hesapları (ad soyad, kullanıcı adı, e-posta ve şifrelenmiş parola özeti) tarayıcınızın yerel depolama alanında (<strong>localStorage</strong>) saklanır.</p>
         <p>Şifreler hiçbir zaman düz metin olarak tutulmaz; her kullanıcı için benzersiz bir tuzlama (salt) değeri ile şifrelenerek kaydedilir.</p>
-        <p>Oturum açtıktan sonra kullanıcı panelinizden profil bilgilerinizi veya şifrenizi dilediğiniz zaman güncelleyebilirsiniz.</p>
+        <p>Kayıtlı hesabınızla giriş yaptıktan sonra oturumunuzu dilediğiniz zaman güvenle sonlandırabilirsiniz.</p>
       </div>
       <div class="flex justify-end border-t border-slate-100 px-5 py-3.5">
         <button id="accept-terms-btn" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700">Anladım ve Onaylıyorum</button>
@@ -1025,16 +898,6 @@
         if (activeUser) {
           authView.classList.add('hidden');
           dashView.classList.remove('hidden');
-
-          document.getElementById('dash-avatar').textContent = getInitials(activeUser.fullName);
-          document.getElementById('dash-fullname').textContent = activeUser.fullName;
-          document.getElementById('dash-meta').textContent = '@' + activeUser.username + ' • ' + activeUser.email;
-          document.getElementById('dash-created').textContent = formatDate(activeUser.createdAt);
-          document.getElementById('dash-last-login').textContent = formatDate(activeUser.lastLoginAt);
-          document.getElementById('dash-login-count').textContent = String(activeUser.loginCount || 1) + ' kez';
-
-          document.getElementById('prof-fullname').value = activeUser.fullName;
-          document.getElementById('prof-bio').value = activeUser.bio || '';
         } else {
           dashView.classList.add('hidden');
           authView.classList.remove('hidden');
@@ -1048,68 +911,6 @@
         showAuthCard('login');
         renderView();
         showToast('Oturumunuz güvenli şekilde kapatıldı.', 'info');
-      }
-
-      // ---------- PROFİL VE ŞİFRE GÜNCELLEME ----------
-      function handleProfileSave(e) {
-        e.preventDefault();
-        const activeUser = getActiveUser();
-        if (!activeUser) return;
-
-        const newName = document.getElementById('prof-fullname').value.trim();
-        const newBio = document.getElementById('prof-bio').value.trim();
-        if (newName.length < 2) {
-          showToast('Ad soyad en az 2 karakter olmalıdır.', 'error');
-          return;
-        }
-
-        const users = loadUsers();
-        const idx = users.findIndex(function (u) { return u.id === activeUser.id; });
-        if (idx !== -1) {
-          users[idx].fullName = newName;
-          users[idx].bio = newBio;
-          saveUsers(users);
-          renderView();
-          showToast('Profil bilgileriniz güncellendi.', 'success');
-        }
-      }
-
-      async function handleChangePassword(e) {
-        e.preventDefault();
-        setFormAlert('change-pw-alert', '');
-        const activeUser = getActiveUser();
-        if (!activeUser) return;
-
-        const currentPw = document.getElementById('cp-current').value;
-        const newPw = document.getElementById('cp-new').value;
-        const confirmPw = document.getElementById('cp-confirm').value;
-
-        const currentHash = await hashPassword(currentPw, activeUser.salt);
-        if (currentHash !== activeUser.passwordHash) {
-          setFormAlert('change-pw-alert', 'Mevcut şifreniz doğrulanamadı.', 'error');
-          return;
-        }
-        if (newPw.length < 6) {
-          setFormAlert('change-pw-alert', 'Yeni şifre en az 6 karakter olmalıdır.', 'error');
-          return;
-        }
-        if (newPw !== confirmPw) {
-          setFormAlert('change-pw-alert', 'Yeni şifreler birbiriyle eşleşmiyor.', 'error');
-          return;
-        }
-
-        const newSalt = generateSalt();
-        const newHash = await hashPassword(newPw, newSalt);
-        const users = loadUsers();
-        const idx = users.findIndex(function (u) { return u.id === activeUser.id; });
-        if (idx !== -1) {
-          users[idx].salt = newSalt;
-          users[idx].passwordHash = newHash;
-          saveUsers(users);
-          document.getElementById('change-password-form').reset();
-          setFormAlert('change-pw-alert', 'Şifreniz başarıyla güncellendi.', 'success');
-          showToast('Şifreniz güncellendi ve şifrelenerek saklandı.', 'success');
-        }
       }
 
       // ---------- ŞİFRE SIFIRLAMA ----------
@@ -1191,8 +992,6 @@
         // Form gönderimleri
         document.getElementById('register-form').addEventListener('submit', handleRegisterSubmit);
         document.getElementById('login-form').addEventListener('submit', handleLoginSubmit);
-        document.getElementById('profile-form').addEventListener('submit', handleProfileSave);
-        document.getElementById('change-password-form').addEventListener('submit', handleChangePassword);
         document.getElementById('reset-form').addEventListener('submit', handleResetSubmit);
 
         // Canlı doğrulama

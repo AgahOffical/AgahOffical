@@ -247,6 +247,28 @@
         0 3px 8px rgba(37, 99, 235, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+    .chart-3d-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 250, 255, 0.92) 100%);
+      border: 1px solid #cfe3f8;
+      box-shadow:
+        0 6px 0 #d5e6f7,
+        0 16px 32px rgba(30, 58, 138, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .pie3d-slice {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    .pie3d-slice:hover {
+      filter: brightness(1.07);
+    }
+    .bar-3d-fill {
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 3px rgba(15, 23, 42, 0.22),
+        0 2px 6px rgba(15, 23, 42, 0.14);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 <body class="flex min-h-screen flex-col justify-center bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -1024,6 +1046,53 @@
                   <i data-lucide="plus-circle" class="h-4 w-4"></i>
                   <span>KAYIT</span>
                 </button>
+              </div>
+
+              <!-- 3 BOYUTLU PORTFÖY DAĞILIMI & TÜR İÇİ DAĞILIM GRAFİK SİSTEMİ -->
+              <div id="yatirim-charts-grid" class="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2">
+                <!-- SOL KART: GENEL PORTFÖY DAĞILIMI (3D PASTA GRAFİK) -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-3.5">
+                    <div>
+                      <h3 class="text-sm font-extrabold tracking-wide text-slate-900">PORTFÖY DAĞILIMI</h3>
+                      <p class="mt-0.5 text-[11px] font-medium text-slate-500">Yatırım türlerine göre 3 boyutlu pasta grafik</p>
+                    </div>
+                    <div class="rounded-xl bg-blue-50 px-3 py-1.5 text-right ring-1 ring-blue-200/80">
+                      <span class="block text-[10px] font-bold uppercase tracking-wider text-blue-600">Toplam Portföy</span>
+                      <span id="yatirim-total-portfolio" class="text-sm font-extrabold text-slate-900">0,00 ₺</span>
+                    </div>
+                  </div>
+
+                  <div id="yatirim-main-chart-body" class="flex flex-1 flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
+                    <div id="yatirim-main-pie-wrap" class="relative flex w-full max-w-[270px] shrink-0 items-center justify-center"></div>
+                    <div id="yatirim-main-legend" class="w-full min-w-0 flex-1 space-y-2"></div>
+                  </div>
+                </div>
+
+                <!-- SAĞ KART: YATIRIM TÜRLERİNİN KENDİ İÇERİSİNDE 3D DAĞILIMI -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-3.5">
+                    <div>
+                      <h3 class="text-sm font-extrabold tracking-wide text-slate-900">TÜR İÇİ 3D DAĞILIM</h3>
+                      <p class="mt-0.5 text-[11px] font-medium text-slate-500">Seçili yatırım türündeki ürünlerin oransal dağılımı</p>
+                    </div>
+                    <span id="yatirim-sub-total" class="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 ring-1 ring-indigo-200/80">0,00 ₺</span>
+                  </div>
+
+                  <!-- 5 Yatırım Türü Sekme Seçicisi -->
+                  <div id="yatirim-sub-tabs" class="mt-3.5 flex flex-wrap gap-1.5">
+                    <button type="button" data-yatirim-chart-tab="Yatırım Fonu" class="yat-chart-tab rounded-xl px-3 py-1.5 text-xs font-bold transition">Yatırım Fonu</button>
+                    <button type="button" data-yatirim-chart-tab="Hisse Senedi" class="yat-chart-tab rounded-xl px-3 py-1.5 text-xs font-bold transition">Hisse Senedi</button>
+                    <button type="button" data-yatirim-chart-tab="Altın" class="yat-chart-tab rounded-xl px-3 py-1.5 text-xs font-bold transition">Altın</button>
+                    <button type="button" data-yatirim-chart-tab="Kıymetli Maden" class="yat-chart-tab rounded-xl px-3 py-1.5 text-xs font-bold transition">Kıymetli Maden</button>
+                    <button type="button" data-yatirim-chart-tab="Döviz" class="yat-chart-tab rounded-xl px-3 py-1.5 text-xs font-bold transition">Döviz</button>
+                  </div>
+
+                  <div id="yatirim-sub-chart-body" class="flex flex-1 flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
+                    <div id="yatirim-sub-pie-wrap" class="relative flex w-full max-w-[240px] shrink-0 items-center justify-center"></div>
+                    <div id="yatirim-sub-legend" class="max-h-60 w-full min-w-0 flex-1 space-y-2.5 overflow-y-auto pr-1"></div>
+                  </div>
+                </div>
               </div>
 
               <!-- Yatırım Kayıt Listesi -->
@@ -2570,6 +2639,338 @@
         }
       }
 
+      let activeYatirimChartTab = 'Yatırım Fonu';
+
+      const YATIRIM_CAT_COLORS = {
+        'Yatırım Fonu': { top: '#3b82f6', topHi: '#60a5fa', side: '#1d4ed8', dark: '#1e3a8a' },
+        'Hisse Senedi': { top: '#8b5cf6', topHi: '#a78bfa', side: '#6d28d9', dark: '#4c1d95' },
+        'Altın': { top: '#f59e0b', topHi: '#fcd34d', side: '#b45309', dark: '#78350f' },
+        'Kıymetli Maden': { top: '#06b6d4', topHi: '#67e8f9', side: '#0e7490', dark: '#164e63' },
+        'Döviz': { top: '#10b981', topHi: '#6ee7b7', side: '#047857', dark: '#064e3b' }
+      };
+
+      const SUB_PALETTE_3D = [
+        { top: '#3b82f6', topHi: '#93c5fd', side: '#1d4ed8', dark: '#1e3a8a' },
+        { top: '#10b981', topHi: '#6ee7b7', side: '#047857', dark: '#064e3b' },
+        { top: '#f59e0b', topHi: '#fde047', side: '#b45309', dark: '#78350f' },
+        { top: '#8b5cf6', topHi: '#c4b5fd', side: '#6d28d9', dark: '#4c1d95' },
+        { top: '#ec4899', topHi: '#f9a8d4', side: '#be185d', dark: '#831843' },
+        { top: '#06b6d4', topHi: '#67e8f9', side: '#0e7490', dark: '#164e63' },
+        { top: '#f97316', topHi: '#fdba74', side: '#c2410c', dark: '#7c2d12' },
+        { top: '#6366f1', topHi: '#a5b4fc', side: '#4338ca', dark: '#312e81' }
+      ];
+
+      function build3DPieSvg(items, uidPrefix, clickableAttr, centerLabel) {
+        const total = items.reduce(function (s, it) { return s + it.value; }, 0);
+        if (!items.length || total <= 0) {
+          return (
+            '<div class="flex h-48 w-48 flex-col items-center justify-center rounded-full border-2 border-dashed border-sky-200 bg-sky-50/50 p-4 text-center">' +
+              '<i data-lucide="pie-chart" class="mb-2 h-8 w-8 text-sky-400"></i>' +
+              '<span class="text-[11px] font-semibold text-slate-400">Kayıt eklendiğinde 3D grafik oluşur</span>' +
+            '</div>'
+          );
+        }
+
+        const cx = 140;
+        const cy = 104;
+        const rx = 106;
+        const ry = 66;
+        const depth = 26;
+        let startAngle = -Math.PI / 2;
+
+        const slices = items.map(function (it, idx) {
+          const share = it.value / total;
+          const sweep = Math.max(share * Math.PI * 2, 0.0001);
+          const endAngle = startAngle + sweep;
+          const midAngle = (startAngle + endAngle) / 2;
+          const sObj = {
+            item: it,
+            idx: idx,
+            start: startAngle,
+            end: endAngle,
+            mid: midAngle,
+            share: share,
+            palette: it.palette || SUB_PALETTE_3D[idx % SUB_PALETTE_3D.length]
+          };
+          startAngle = endAngle;
+          return sObj;
+        });
+
+        let defs = '<defs>';
+        slices.forEach(function (s, i) {
+          defs +=
+            '<linearGradient id="' + uidPrefix + '_top_' + i + '" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="' + s.palette.topHi + '"/>' +
+              '<stop offset="55%" stop-color="' + s.palette.top + '"/>' +
+              '<stop offset="100%" stop-color="' + s.palette.side + '"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + uidPrefix + '_side_' + i + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="' + s.palette.side + '"/>' +
+              '<stop offset="100%" stop-color="' + s.palette.dark + '"/>' +
+            '</linearGradient>';
+        });
+        defs +=
+          '<radialGradient id="' + uidPrefix + '_shadow" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0%" stop-color="rgba(15,23,42,0.26)"/>' +
+            '<stop offset="70%" stop-color="rgba(15,23,42,0.1)"/>' +
+            '<stop offset="100%" stop-color="rgba(15,23,42,0)"/>' +
+          '</radialGradient>' +
+        '</defs>';
+
+        let sidePaths = '';
+        let topPaths = '';
+        let labelNodes = '';
+
+        // Single-item 100% full 3D cylinder disk
+        if (slices.length === 1) {
+          const s = slices[0];
+          const attr = clickableAttr ? (' ' + clickableAttr + '="' + escapeHtml(s.item.key) + '"') : '';
+          sidePaths +=
+            '<path d="M ' + (cx - rx) + ' ' + cy +
+            ' A ' + rx + ' ' + ry + ' 0 1 0 ' + (cx + rx) + ' ' + cy +
+            ' L ' + (cx + rx) + ' ' + (cy + depth) +
+            ' A ' + rx + ' ' + ry + ' 0 1 1 ' + (cx - rx) + ' ' + (cy + depth) +
+            ' Z" fill="url(#' + uidPrefix + '_side_0)" />';
+          topPaths +=
+            '<ellipse class="pie3d-slice"' + attr + ' cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + uidPrefix + '_top_0)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5">' +
+              '<title>' + escapeHtml(s.item.label + ': ' + formatCurrencyTr(s.item.value) + ' (%100)') + '</title>' +
+            '</ellipse>';
+          labelNodes +=
+            '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" style="pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,0.45);">%100</text>';
+        } else {
+          // Helper to clip an angle range to front half [0, PI] for visible 3D outer rim
+          function addFrontRim(a0, a1, s) {
+            const norm = function (a) {
+              let v = a % (Math.PI * 2);
+              if (v < 0) v += Math.PI * 2;
+              return v;
+            };
+            // Subdivide if crossing 0 or 2PI
+            const segs = [];
+            let cur = a0;
+            while (cur < a1 - 1e-6) {
+              const nextBoundary = Math.floor(cur / Math.PI + 1) * Math.PI;
+              const segEnd = Math.min(a1, nextBoundary);
+              const midNorm = norm((cur + segEnd) / 2);
+              if (midNorm >= 0 && midNorm <= Math.PI) {
+                segs.push([cur, segEnd]);
+              }
+              cur = segEnd;
+            }
+            segs.forEach(function (pair) {
+              const x1 = cx + rx * Math.cos(pair[0]);
+              const y1 = cy + ry * Math.sin(pair[0]);
+              const x2 = cx + rx * Math.cos(pair[1]);
+              const y2 = cy + ry * Math.sin(pair[1]);
+              const largeArc = (pair[1] - pair[0]) > Math.PI ? 1 : 0;
+              sidePaths +=
+                '<path d="M ' + x1.toFixed(2) + ' ' + y1.toFixed(2) +
+                ' A ' + rx + ' ' + ry + ' 0 ' + largeArc + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) +
+                ' L ' + x2.toFixed(2) + ' ' + (y2 + depth).toFixed(2) +
+                ' A ' + rx + ' ' + ry + ' 0 ' + largeArc + ' 0 ' + x1.toFixed(2) + ' ' + (y1 + depth).toFixed(2) +
+                ' Z" fill="url(#' + uidPrefix + '_side_' + s.idx + ')" stroke="rgba(15,23,42,0.12)" stroke-width="0.6" />';
+            });
+          }
+
+          slices.forEach(function (s) {
+            addFrontRim(s.start, s.end, s);
+          });
+
+          slices.forEach(function (s) {
+            const x1 = cx + rx * Math.cos(s.start);
+            const y1 = cy + ry * Math.sin(s.start);
+            const x2 = cx + rx * Math.cos(s.end);
+            const y2 = cy + ry * Math.sin(s.end);
+            const largeArc = (s.end - s.start) > Math.PI ? 1 : 0;
+            const attr = clickableAttr ? (' ' + clickableAttr + '="' + escapeHtml(s.item.key) + '"') : '';
+            const pctText = '%' + (s.share * 100).toFixed(1).replace('.', ',');
+            topPaths +=
+              '<path class="pie3d-slice"' + attr +
+              ' d="M ' + cx + ' ' + cy +
+              ' L ' + x1.toFixed(2) + ' ' + y1.toFixed(2) +
+              ' A ' + rx + ' ' + ry + ' 0 ' + largeArc + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) +
+              ' Z" fill="url(#' + uidPrefix + '_top_' + s.idx + ')" stroke="rgba(255,255,255,0.72)" stroke-width="1.4">' +
+                '<title>' + escapeHtml(s.item.label + ': ' + formatCurrencyTr(s.item.value) + ' (' + pctText + ')') + '</title>' +
+              '</path>';
+
+            if (s.share >= 0.08) {
+              const lx = cx + rx * 0.62 * Math.cos(s.mid);
+              const ly = cy + ry * 0.62 * Math.sin(s.mid) + 4;
+              labelNodes +=
+                '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" style="pointer-events:none;text-shadow:0 1px 3px rgba(15,23,42,0.55);">' +
+                  '%' + Math.round(s.share * 100) +
+                '</text>';
+            }
+          });
+        }
+
+        // Specular top sheen overlay
+        const sheen = '<ellipse cx="' + (cx - 18) + '" cy="' + (cy - 24) + '" rx="' + (rx * 0.56) + '" ry="' + (ry * 0.34) + '" fill="rgba(255,255,255,0.16)" style="pointer-events:none;" />';
+
+        return (
+          '<svg viewBox="0 0 280 225" class="h-auto w-full max-w-[270px] overflow-visible" role="img" aria-label="' + escapeHtml(centerLabel || '3 Boyutlu Pasta Grafik') + '">' +
+            defs +
+            '<ellipse cx="' + cx + '" cy="' + (cy + depth + 16) + '" rx="' + (rx + 10) + '" ry="' + (ry * 0.72) + '" fill="url(#' + uidPrefix + '_shadow)" />' +
+            sidePaths +
+            topPaths +
+            sheen +
+            labelNodes +
+          '</svg>'
+        );
+      }
+
+      function renderYatirimCharts(filteredRecords) {
+        const totalEl = document.getElementById('yatirim-total-portfolio');
+        const mainPieWrap = document.getElementById('yatirim-main-pie-wrap');
+        const mainLegend = document.getElementById('yatirim-main-legend');
+        const subTotalEl = document.getElementById('yatirim-sub-total');
+        const subPieWrap = document.getElementById('yatirim-sub-pie-wrap');
+        const subLegend = document.getElementById('yatirim-sub-legend');
+        if (!mainPieWrap || !mainLegend || !subPieWrap || !subLegend) return;
+
+        // 1. Genel Portföy Dağılımı (5 Ana Yatırım Türü)
+        const orderedCats = ['Yatırım Fonu', 'Hisse Senedi', 'Altın', 'Kıymetli Maden', 'Döviz'];
+        const catSums = {};
+        orderedCats.forEach(function (c) { catSums[c] = 0; });
+        filteredRecords.forEach(function (rec) {
+          const c = orderedCats.includes(rec.category) ? rec.category : 'Yatırım Fonu';
+          catSums[c] = (catSums[c] || 0) + (Number(rec.amount) || 0);
+        });
+
+        const totalPortfolio = orderedCats.reduce(function (s, c) { return s + (catSums[c] || 0); }, 0);
+        if (totalEl) totalEl.textContent = formatCurrencyTr(totalPortfolio);
+
+        const mainItems = orderedCats
+          .filter(function (c) { return catSums[c] > 0; })
+          .map(function (c) {
+            return {
+              key: c,
+              label: c,
+              value: catSums[c],
+              palette: YATIRIM_CAT_COLORS[c]
+            };
+          });
+
+        mainPieWrap.innerHTML = build3DPieSvg(mainItems, 'main3d', 'data-yatirim-chart-tab', 'Portföy Dağılımı 3D Pasta Grafik');
+
+        if (!mainItems.length) {
+          mainLegend.innerHTML =
+            '<div class="rounded-2xl border border-dashed border-sky-200 bg-sky-50/50 p-4 text-center text-xs font-medium text-slate-500">' +
+              'Sağ üstteki <strong>KAYIT</strong> butonundan yatırım eklediğinizde 3 boyutlu portföy dağılımınız burada otomatik hesaplanır.' +
+            '</div>';
+        } else {
+          mainLegend.innerHTML = mainItems.map(function (it) {
+            const pct = totalPortfolio > 0 ? ((it.value / totalPortfolio) * 100) : 0;
+            const isSelected = it.key === activeYatirimChartTab;
+            const rowCls = isSelected
+              ? 'border-blue-300 bg-blue-50/80 ring-1 ring-blue-200'
+              : 'border-slate-200/80 bg-white/80 hover:border-sky-300 hover:bg-sky-50/60';
+            return (
+              '<button type="button" data-yatirim-chart-tab="' + escapeHtml(it.key) + '" class="flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition ' + rowCls + '">' +
+                '<div class="flex min-w-0 items-center gap-2">' +
+                  '<span class="h-3.5 w-3.5 shrink-0 rounded-md shadow-xs" style="background:linear-gradient(180deg,' + it.palette.topHi + ' 0%,' + it.palette.top + ' 60%,' + it.palette.side + ' 100%);"></span>' +
+                  '<span class="truncate text-xs font-bold text-slate-800">' + escapeHtml(it.label) + '</span>' +
+                '</div>' +
+                '<div class="shrink-0 text-right">' +
+                  '<span class="block text-xs font-extrabold text-slate-900">' + formatCurrencyTr(it.value) + '</span>' +
+                  '<span class="block text-[10px] font-bold text-blue-700">%' + pct.toFixed(1).replace('.', ',') + '</span>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        // Eğer aktif türde veri yoksa ama başka bir türde varsa otomatik ilk dolu türe geç
+        if (catSums[activeYatirimChartTab] <= 0 && mainItems.length) {
+          activeYatirimChartTab = mainItems[0].key;
+        }
+
+        // 2. Tür İçi 3D Dağılım Sekme Butonları
+        document.querySelectorAll('.yat-chart-tab').forEach(function (btn) {
+          const tabCat = btn.getAttribute('data-yatirim-chart-tab');
+          const isActive = tabCat === activeYatirimChartTab;
+          const hasData = (catSums[tabCat] || 0) > 0;
+          if (isActive) {
+            btn.className = 'yat-chart-tab rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm ring-1 ring-blue-500 transition';
+          } else if (hasData) {
+            btn.className = 'yat-chart-tab rounded-xl border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700';
+          } else {
+            btn.className = 'yat-chart-tab rounded-xl border border-slate-200/70 bg-slate-50/70 px-3 py-1.5 text-xs font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600';
+          }
+        });
+
+        // 3. Seçili Yatırım Türü İçindeki Ürünlerin Gruplanması
+        const subMap = {};
+        filteredRecords.forEach(function (rec) {
+          if (rec.category !== activeYatirimChartTab) return;
+          const itemKey = rec.subcategory || rec.asset || rec.category;
+          subMap[itemKey] = (subMap[itemKey] || 0) + (Number(rec.amount) || 0);
+        });
+
+        const subEntries = Object.keys(subMap)
+          .map(function (k) { return { key: k, label: k, value: subMap[k] }; })
+          .sort(function (a, b) { return b.value - a.value; })
+          .map(function (it, idx) {
+            it.palette = SUB_PALETTE_3D[idx % SUB_PALETTE_3D.length];
+            return it;
+          });
+
+        const subTotal = subEntries.reduce(function (s, it) { return s + it.value; }, 0);
+        if (subTotalEl) subTotalEl.textContent = formatCurrencyTr(subTotal);
+
+        subPieWrap.innerHTML = build3DPieSvg(subEntries, 'sub3d', '', activeYatirimChartTab + ' 3D Dağılım');
+
+        if (!subEntries.length) {
+          subLegend.innerHTML =
+            '<div class="rounded-2xl border border-dashed border-sky-200 bg-sky-50/50 p-4 text-center text-xs font-medium text-slate-500">' +
+              '<strong>' + escapeHtml(activeYatirimChartTab) + '</strong> kategorisinde henüz kayıt bulunmuyor.' +
+            '</div>';
+        } else {
+          subLegend.innerHTML = subEntries.map(function (it) {
+            const pct = subTotal > 0 ? ((it.value / subTotal) * 100) : 0;
+            let miniLogo = '';
+            if (activeYatirimChartTab === 'Yatırım Fonu') {
+              const f = YATIRIM_FUNDS.find(function (x) { return x.code === it.key; });
+              if (f) miniLogo = getFundLogoSvg(f.brand);
+            } else if (activeYatirimChartTab === 'Hisse Senedi') {
+              const s = YATIRIM_STOCKS.find(function (x) { return x.code === it.key; });
+              if (s) miniLogo = getStockLogoHtml(s);
+            } else if (activeYatirimChartTab === 'Altın') {
+              const g = YATIRIM_GOLD.find(function (x) { return x.code === it.key; });
+              if (g) miniLogo = getGoldLogoHtml(g);
+            } else if (activeYatirimChartTab === 'Kıymetli Maden') {
+              const m = YATIRIM_METALS.find(function (x) { return x.code === it.key; });
+              if (m) miniLogo = getMetalLogoHtml(m);
+            } else if (activeYatirimChartTab === 'Döviz') {
+              const fx = YATIRIM_FX.find(function (x) { return x.code === it.key; });
+              if (fx) miniLogo = getFxLogoHtml(fx);
+            }
+            return (
+              '<div class="rounded-xl border border-slate-200/80 bg-white/85 p-2.5 shadow-2xs">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="flex min-w-0 items-center gap-2">' +
+                    miniLogo +
+                    '<span class="truncate text-xs font-extrabold text-slate-800">' + escapeHtml(it.label) + '</span>' +
+                  '</div>' +
+                  '<div class="shrink-0 text-right">' +
+                    '<span class="text-xs font-extrabold text-slate-900">' + formatCurrencyTr(it.value) + '</span>' +
+                    '<span class="ml-1.5 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">%' + pct.toFixed(1).replace('.', ',') + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                  '<div class="bar-3d-fill h-full rounded-full" style="width:' + Math.max(4, pct).toFixed(1) + '%;background:linear-gradient(180deg,' + it.palette.topHi + ' 0%,' + it.palette.top + ' 55%,' + it.palette.side + ' 100%);"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+          attachFundLogoFallbacks(subLegend);
+        }
+
+        if (window.lucide) {
+          window.lucide.createIcons({ nodes: [mainPieWrap, subPieWrap] });
+        }
+      }
+
       function renderYatirimRecords() {
         const container = document.getElementById('yatirim-records-container');
         const startInput = document.getElementById('yatirim-filter-start');
@@ -2597,6 +2998,8 @@
           if (endDate && rec.date > endDate) return false;
           return true;
         });
+
+        renderYatirimCharts(filtered);
 
         if (!filtered.length) {
           if (hasFilter && allRecords.length) {
@@ -2692,6 +3095,7 @@
         });
         saveYatirimRecords(records);
 
+        activeYatirimChartTab = category;
         document.getElementById('yatirim-record-form').reset();
         updateYatirimCategoryFields();
         closeModal('yatirim-record-modal');
@@ -3012,6 +3416,12 @@
         document.getElementById('yatirim-filter-clear-btn').addEventListener('click', function () {
           document.getElementById('yatirim-filter-start').value = '';
           document.getElementById('yatirim-filter-end').value = '';
+          renderYatirimRecords();
+        });
+        document.getElementById('yatirim-charts-grid').addEventListener('click', function (e) {
+          const tabBtn = e.target.closest('[data-yatirim-chart-tab]');
+          if (!tabBtn) return;
+          activeYatirimChartTab = tabBtn.getAttribute('data-yatirim-chart-tab');
           renderYatirimRecords();
         });
         document.getElementById('yatirim-records-container').addEventListener('click', function (e) {

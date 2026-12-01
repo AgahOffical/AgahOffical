@@ -54,28 +54,29 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
     .btn-3d-home {
-      background: linear-gradient(180deg, #10b981 0%, #059669 55%, #047857 100%);
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #0ea5e9 100%);
       box-shadow:
-        0 6px 0 #064e3b,
-        0 10px 16px rgba(6, 78, 59, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        0 6px 0 #0369a1,
+        0 10px 16px rgba(3, 105, 161, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 1px rgba(3, 105, 161, 0.35);
       transform: translateY(0);
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
     .btn-3d-home:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.05);
       transform: translateY(-1px);
       box-shadow:
-        0 7px 0 #064e3b,
-        0 13px 20px rgba(6, 78, 59, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        0 7px 0 #0369a1,
+        0 13px 20px rgba(3, 105, 161, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
     .btn-3d-home:active {
       transform: translateY(5px);
       box-shadow:
-        0 1px 0 #064e3b,
-        0 3px 8px rgba(6, 78, 59, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        0 1px 0 #0369a1,
+        0 3px 8px rgba(3, 105, 161, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
     .finans-panel-3d {
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
@@ -759,7 +760,7 @@
             <button
               id="finans-back-btn"
               type="button"
-              class="btn-3d-home flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+              class="btn-3d-home flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2"
             >
               <i data-lucide="home" class="h-4 w-4"></i>
               <span>ANASAYFA</span>
@@ -767,11 +768,9 @@
           </div>
         </aside>
 
-        <!-- Sağ İçerik Alanı (Tablo kutusu olmadan temiz çalışma alanı) -->
+        <!-- Sağ İçerik Alanı (Temiz çalışma alanı) -->
         <div id="finans-main-area" class="fixed inset-0 overflow-y-auto bg-slate-50 pt-20 md:pl-64 md:pt-8">
-          <div class="mx-auto max-w-5xl px-6 pb-12 sm:px-10">
-            <h2 id="finans-section-title" class="text-2xl font-bold tracking-tight text-slate-900">ÖZET</h2>
-          </div>
+          <div class="mx-auto max-w-5xl px-6 pb-12 sm:px-10"></div>
         </div>
       </div>
     </section>
@@ -1380,10 +1379,7 @@
       }
 
       function selectFinansTab(tabKey) {
-        const title = FINANS_SECTIONS[tabKey];
-        if (!title) return;
-        const titleEl = document.getElementById('finans-section-title');
-        if (titleEl) titleEl.textContent = title;
+        if (!FINANS_SECTIONS[tabKey]) return;
 
         document.querySelectorAll('.finans-nav-btn').forEach(function (btn) {
           const isActive = btn.getAttribute('data-finans-tab') === tabKey;
@@ -1401,14 +1397,18 @@
         const gridView = document.getElementById('sites-grid-view');
         const detailView = document.getElementById('site-detail-view');
         const finansView = document.getElementById('finans-view');
+        const logoutBtn = document.getElementById('dash-logout-btn');
 
         if (siteKey === 'finans') {
           gridView.classList.add('hidden');
           detailView.classList.add('hidden');
           finansView.classList.remove('hidden');
+          if (logoutBtn) logoutBtn.classList.add('hidden');
           selectFinansTab('ozet');
           return;
         }
+
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
 
         const cfg = SITES_CONFIG[siteKey];
         if (!cfg) return;
@@ -1438,7 +1438,9 @@
         const gridView = document.getElementById('sites-grid-view');
         const detailView = document.getElementById('site-detail-view');
         const finansView = document.getElementById('finans-view');
+        const logoutBtn = document.getElementById('dash-logout-btn');
         toggleFinansSidebar(false);
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
         if (detailView) detailView.classList.add('hidden');
         if (finansView) finansView.classList.add('hidden');
         if (gridView) gridView.classList.remove('hidden');

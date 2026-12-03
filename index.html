@@ -1463,6 +1463,36 @@
               <span>KİTAPLIK</span>
             </button>
 
+            <!-- OKUMA KAYDI -->
+            <button
+              type="button"
+              data-kutuphane-tab="okuma-kaydi"
+              class="kutuphane-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
+            >
+              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="kLogPad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="55%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#0369a1"/>
+                  </linearGradient>
+                  <linearGradient id="kLogPen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                </defs>
+                <!-- 3D Defter Gövdesi -->
+                <rect x="9" y="8" width="26" height="33" rx="5" fill="#0c4a6e" transform="translate(2 2.2)"/>
+                <rect x="9" y="8" width="26" height="33" rx="5" fill="url(#kLogPad)" stroke="#bae6fd" stroke-width="1.1"/>
+                <rect x="13" y="13" width="18" height="23" rx="2.5" fill="#f8fafc"/>
+                <path d="M16 18H28M16 23H26M16 28H23" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+                <!-- 3D Kalem -->
+                <path d="M31 27L40 18C41.1 16.9 42.9 16.9 44 18C45.1 19.1 45.1 20.9 44 22L35 31L29 33L31 27Z" fill="#7c2d12" transform="translate(0 1.8)"/>
+                <path d="M31 27L40 18C41.1 16.9 42.9 16.9 44 18C45.1 19.1 45.1 20.9 44 22L35 31L29 33L31 27Z" fill="url(#kLogPen)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round"/>
+              </svg>
+              <span>OKUMA KAYDI</span>
+            </button>
+
             <!-- OKUDUKLARIM -->
             <button
               type="button"
@@ -1615,6 +1645,49 @@
 
               <!-- Kitaplık Kayıt Listesi -->
               <div id="kitaplik-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
+            </div>
+
+            <!-- OKUMA KAYDI PANEL İÇERİĞİ -->
+            <div id="kutuphane-okuma-kaydi-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="okuma-filter-start"
+                    type="date"
+                    aria-label="Okuma kaydı başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="okuma-filter-end"
+                    type="date"
+                    aria-label="Okuma kaydı bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="okuma-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <button
+                  id="okuma-open-record-btn"
+                  type="button"
+                  class="btn-3d-logout inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                >
+                  <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                  <span>KAYIT</span>
+                </button>
+              </div>
+
+              <!-- Okuma Kayıtları Listesi -->
+              <div id="okuma-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
             </div>
           </div>
         </div>
@@ -2070,6 +2143,58 @@
 
         <div class="flex justify-end gap-3 border-t border-sky-100 pt-4">
           <button id="cancel-kitaplik-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
+          <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 8: OKUMA KAYDI 3 BOYUTLU KAYIT PENCERESİ -->
+  <div id="okuma-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="okuma-modal-title">
+    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
+            <i data-lucide="bookmark-check" class="h-4 w-4 text-white"></i>
+          </div>
+          <h3 id="okuma-modal-title" class="text-base font-extrabold tracking-wider text-white drop-shadow-xs">OKUMA KAYDI</h3>
+        </div>
+        <button id="close-okuma-modal-btn" type="button" aria-label="Kapat" class="rounded-xl bg-white/15 p-1.5 text-white ring-1 ring-white/25 transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="okuma-record-form" class="space-y-4 p-6" novalidate>
+        <div id="okuma-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <div>
+          <label for="okuma-book-select" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Okunan Kitap</label>
+          <select id="okuma-book-select" required class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800"></select>
+          <p id="okuma-book-meta" class="mt-1 hidden text-[11px] font-semibold text-slate-500"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="okuma-last-page" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Son Okunan Sayfa</label>
+            <input id="okuma-last-page" type="number" readonly class="input-3d-field w-full cursor-not-allowed rounded-xl bg-slate-100/90 px-3.5 py-2.5 text-sm font-bold text-slate-600" />
+          </div>
+          <div>
+            <label for="okuma-pages-read" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Okunan Sayfa</label>
+            <input id="okuma-pages-read" type="number" min="1" required placeholder="Örn: 25" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+
+        <div id="okuma-live-preview" class="hidden items-center justify-between rounded-xl border border-sky-200/80 bg-sky-50/75 px-3.5 py-2 text-xs font-bold text-blue-800">
+          <span>Güncel Sayfa Durumu</span>
+          <span id="okuma-live-preview-val">0 / 0</span>
+        </div>
+
+        <div>
+          <label for="okuma-date" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Okuma Tarihi</label>
+          <input id="okuma-date" type="date" required class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <div class="flex justify-end gap-3 border-t border-sky-100 pt-4">
+          <button id="cancel-okuma-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
           <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
         </div>
       </form>
@@ -4943,6 +5068,299 @@
         showToast('Kitap kaydı başarıyla eklendi.', 'success');
       }
 
+      const OKUMA_STORAGE_PREFIX = 'tr_portal_okuma_kaydi_records_v1_';
+      let memoryOkumaRecords = {};
+
+      function getOkumaStorageKey() {
+        const user = getActiveUser();
+        return OKUMA_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadOkumaRecords() {
+        const key = getOkumaStorageKey();
+        if (!persistentAvailable) return memoryOkumaRecords[key] ? [...memoryOkumaRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryOkumaRecords[key] ? [...memoryOkumaRecords[key]] : [];
+        }
+      }
+
+      function saveOkumaRecords(records) {
+        const key = getOkumaStorageKey();
+        memoryOkumaRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function getLatestOngoingBook(books) {
+        if (!books || !books.length) return null;
+        // 1. Öncelik: Bitiş tarihi girilmemiş ve okunması devam eden en son kayıtlı kitap
+        const ongoingNoEnd = books.find(function (b) {
+          const total = Number(b.totalPages || b.pages || 0);
+          const read = Number(b.readPages || 0);
+          return !b.endDate && (total === 0 || read < total);
+        });
+        if (ongoingNoEnd) return ongoingNoEnd;
+        // 2. Öncelik: Sayfa olarak tamamlanmamış en son kayıtlı kitap
+        const unfinished = books.find(function (b) {
+          const total = Number(b.totalPages || b.pages || 0);
+          const read = Number(b.readPages || 0);
+          return total > 0 && read < total;
+        });
+        if (unfinished) return unfinished;
+        // 3. Yedek: En son kayıtlı kitap
+        return books[0];
+      }
+
+      function syncOkumaBookDetails() {
+        const selectEl = document.getElementById('okuma-book-select');
+        const lastPageInput = document.getElementById('okuma-last-page');
+        const pagesReadInput = document.getElementById('okuma-pages-read');
+        const metaEl = document.getElementById('okuma-book-meta');
+        if (!selectEl || !lastPageInput) return;
+
+        const books = loadKitaplikRecords();
+        const selectedBook = books.find(function (b) { return b.id === selectEl.value; });
+        if (!selectedBook) {
+          lastPageInput.value = '';
+          if (metaEl) {
+            metaEl.textContent = '';
+            metaEl.classList.add('hidden');
+          }
+          updateOkumaLivePreview();
+          return;
+        }
+
+        const total = Number(selectedBook.totalPages || selectedBook.pages || 0);
+        const read = Number(selectedBook.readPages || 0);
+        const remaining = Math.max(0, total - read);
+        lastPageInput.value = String(read);
+        if (pagesReadInput) {
+          pagesReadInput.max = remaining > 0 ? String(remaining) : '';
+        }
+        if (metaEl) {
+          metaEl.textContent = 'Yazar: ' + (selectedBook.author || '-') + ' • Toplam: ' + total + ' sayfa • Kalan: ' + remaining + ' sayfa';
+          metaEl.classList.remove('hidden');
+        }
+        updateOkumaLivePreview();
+      }
+
+      function updateOkumaLivePreview() {
+        const selectEl = document.getElementById('okuma-book-select');
+        const lastPageInput = document.getElementById('okuma-last-page');
+        const pagesReadInput = document.getElementById('okuma-pages-read');
+        const previewBox = document.getElementById('okuma-live-preview');
+        const previewVal = document.getElementById('okuma-live-preview-val');
+        if (!previewBox || !previewVal || !selectEl) return;
+
+        const books = loadKitaplikRecords();
+        const selectedBook = books.find(function (b) { return b.id === selectEl.value; });
+        if (!selectedBook) {
+          previewBox.classList.add('hidden');
+          previewBox.classList.remove('flex');
+          return;
+        }
+
+        const total = Number(selectedBook.totalPages || selectedBook.pages || 0);
+        const lastPage = parseInt(lastPageInput.value, 10) || 0;
+        const added = parseInt(pagesReadInput.value, 10) || 0;
+        const nextTotal = lastPage + added;
+
+        previewBox.classList.remove('hidden');
+        previewBox.classList.add('flex');
+        if (total > 0 && nextTotal > total) {
+          previewBox.className = 'flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700';
+          previewVal.textContent = nextTotal + ' / ' + total + ' (Toplam sayfayı aşıyor)';
+        } else {
+          previewBox.className = 'flex items-center justify-between rounded-xl border border-sky-200/80 bg-sky-50/75 px-3.5 py-2 text-xs font-bold text-blue-800';
+          const pct = total > 0 ? Math.min(100, Math.round((nextTotal / total) * 100)) : 0;
+          previewVal.textContent = lastPage + ' + ' + added + ' = ' + nextTotal + ' / ' + total + ' (%' + pct + ')';
+        }
+      }
+
+      function populateOkumaModal() {
+        setFormAlert('okuma-form-alert', '');
+        const selectEl = document.getElementById('okuma-book-select');
+        const pagesReadInput = document.getElementById('okuma-pages-read');
+        const dateInput = document.getElementById('okuma-date');
+        const books = loadKitaplikRecords();
+
+        if (!books.length) {
+          selectEl.innerHTML = '<option value="">Önce KİTAPLIK panelinden kitap ekleyin</option>';
+          setFormAlert('okuma-form-alert', 'Okuma kaydı ekleyebilmek için önce KİTAPLIK panelinden bir kitap kaydetmelisiniz.', 'error');
+        } else {
+          const defaultBook = getLatestOngoingBook(books);
+          selectEl.innerHTML = books.map(function (b) {
+            const total = Number(b.totalPages || b.pages || 0);
+            const read = Number(b.readPages || 0);
+            const isDone = total > 0 && read >= total;
+            const suffix = isDone ? ' (Tamamlandı)' : (' (' + read + '/' + total + ' syf)');
+            return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.title) + escapeHtml(suffix) + '</option>';
+          }).join('');
+          if (defaultBook) {
+            selectEl.value = defaultBook.id;
+          }
+        }
+
+        if (pagesReadInput) pagesReadInput.value = '';
+        if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+        syncOkumaBookDetails();
+      }
+
+      function renderOkumaRecords() {
+        const container = document.getElementById('okuma-records-container');
+        const startInput = document.getElementById('okuma-filter-start');
+        const endInput = document.getElementById('okuma-filter-end');
+        const clearBtn = document.getElementById('okuma-filter-clear-btn');
+        if (!container) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const allRecords = loadOkumaRecords();
+        const filtered = allRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          if (hasFilter && allRecords.length) {
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="col-span-full rounded-2xl border border-sky-200/80 bg-white/85 px-5 py-8 text-center text-xs font-medium text-slate-400 backdrop-blur-sm">Seçili tarih aralığında okuma kaydı bulunamadı.</div>';
+          } else {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = filtered.map(function (rec) {
+          const pct = rec.totalPages > 0 ? Math.min(100, Math.round((rec.newPage / rec.totalPages) * 100)) : 0;
+          const coverHtml = rec.bookCover
+            ? '<img src="' + escapeHtml(rec.bookCover) + '" alt="' + escapeHtml(rec.bookTitle) + '" class="h-24 w-16 shrink-0 rounded-xl object-cover shadow-md ring-1 ring-slate-200/80" />'
+            : '<div class="flex h-24 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/15 via-sky-100 to-blue-100 text-blue-600 shadow-inner ring-1 ring-sky-200/80"><i data-lucide="book-open" class="h-5 w-5"></i></div>';
+
+          return (
+            '<div class="chart-3d-card flex gap-3.5 rounded-2xl p-4 backdrop-blur-sm">' +
+              coverHtml +
+              '<div class="flex min-w-0 flex-1 flex-col justify-between gap-2">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700">+' + escapeHtml(String(rec.pagesRead)) + ' SAYFA</span>' +
+                    '<h4 class="mt-1 truncate text-sm font-extrabold text-slate-900">' + escapeHtml(rec.bookTitle) + '</h4>' +
+                    '<p class="truncate text-[11px] font-semibold text-slate-500">' + escapeHtml(rec.bookAuthor || '') + '</p>' +
+                  '</div>' +
+                  '<button type="button" data-delete-okuma="' + escapeHtml(rec.id) + '" aria-label="Okuma kaydını sil" class="rounded-lg p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                    '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                  '</button>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-600">' +
+                    '<span>' + escapeHtml(String(rec.lastPage)) + ' → ' + escapeHtml(String(rec.newPage)) + ' / ' + escapeHtml(String(rec.totalPages)) + ' syf</span>' +
+                    '<span class="text-blue-600">%' + escapeHtml(String(pct)) + '</span>' +
+                  '</div>' +
+                  '<div class="h-1.5 w-full overflow-hidden rounded-full bg-sky-100">' +
+                    '<div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400" style="width:' + pct + '%"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center justify-between border-t border-sky-100 pt-1.5 text-[10px] font-semibold text-slate-500">' +
+                  '<span>Okuma Tarihi</span>' +
+                  '<span class="font-bold text-slate-700">' + escapeHtml(rec.date) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
+      }
+
+      function handleOkumaSubmit(e) {
+        e.preventDefault();
+        setFormAlert('okuma-form-alert', '');
+
+        const bookId = document.getElementById('okuma-book-select').value;
+        const pagesReadRaw = document.getElementById('okuma-pages-read').value.trim();
+        const date = document.getElementById('okuma-date').value;
+        const pagesRead = pagesReadRaw ? parseInt(pagesReadRaw, 10) : 0;
+
+        const books = loadKitaplikRecords();
+        const bookIdx = books.findIndex(function (b) { return b.id === bookId; });
+
+        if (bookIdx === -1) {
+          setFormAlert('okuma-form-alert', 'Lütfen geçerli bir kitap seçin.', 'error');
+          return;
+        }
+        if (!pagesRead || pagesRead < 1) {
+          setFormAlert('okuma-form-alert', 'Lütfen bugün okuduğunuz sayfa sayısını girin.', 'error');
+          return;
+        }
+        if (!date) {
+          setFormAlert('okuma-form-alert', 'Lütfen okuma tarihini seçin.', 'error');
+          return;
+        }
+
+        const book = books[bookIdx];
+        const totalPages = Number(book.totalPages || book.pages || 0);
+        const lastPage = Number(book.readPages || 0);
+        const newPage = lastPage + pagesRead;
+
+        if (totalPages > 0 && newPage > totalPages) {
+          setFormAlert('okuma-form-alert', 'Toplam okunan sayfa (' + newPage + '), kitabın toplam sayfa sayısını (' + totalPages + ') aşamaz.', 'error');
+          return;
+        }
+
+        // KİTAPLIK kaydındaki ilgili kitabın okunan sayfa sayısını güncelle
+        books[bookIdx] = Object.assign({}, book, {
+          readPages: newPage,
+          endDate: (totalPages > 0 && newPage >= totalPages && !book.endDate) ? date : book.endDate
+        });
+        saveKitaplikRecords(books);
+
+        // OKUMA KAYDI geçmişine ekle
+        const okumaRecords = loadOkumaRecords();
+        okumaRecords.unshift({
+          id: 'okm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          bookId: book.id,
+          bookTitle: book.title,
+          bookAuthor: book.author || '',
+          bookCover: book.cover || '',
+          lastPage: lastPage,
+          pagesRead: pagesRead,
+          newPage: newPage,
+          totalPages: totalPages,
+          date: date
+        });
+        saveOkumaRecords(okumaRecords);
+
+        document.getElementById('okuma-record-form').reset();
+        closeModal('okuma-record-modal');
+        renderOkumaRecords();
+        renderKitaplikRecords();
+        showToast('Okuma kaydı eklendi ve KİTAPLIK güncellendi.', 'success');
+      }
+
       function selectKutuphaneTab(tabKey) {
         document.querySelectorAll('.kutuphane-nav-btn').forEach(function (btn) {
           const isActive = btn.getAttribute('data-kutuphane-tab') === tabKey;
@@ -4960,6 +5378,16 @@
             renderKitaplikRecords();
           } else {
             kitaplikPanel.classList.add('hidden');
+          }
+        }
+
+        const okumaPanel = document.getElementById('kutuphane-okuma-kaydi-panel');
+        if (okumaPanel) {
+          if (tabKey === 'okuma-kaydi') {
+            okumaPanel.classList.remove('hidden');
+            renderOkumaRecords();
+          } else {
+            okumaPanel.classList.add('hidden');
           }
         }
 
@@ -5414,8 +5842,46 @@
           showToast('Kitap kaydı silindi.', 'info');
         });
 
+        // OKUMA KAYDI butonu, tarih filtresi ve modalı
+        document.getElementById('okuma-open-record-btn').addEventListener('click', function () {
+          populateOkumaModal();
+          openModal('okuma-record-modal');
+        });
+        document.getElementById('close-okuma-modal-btn').addEventListener('click', function () { closeModal('okuma-record-modal'); });
+        document.getElementById('cancel-okuma-modal-btn').addEventListener('click', function () { closeModal('okuma-record-modal'); });
+        document.getElementById('okuma-book-select').addEventListener('change', syncOkumaBookDetails);
+        document.getElementById('okuma-pages-read').addEventListener('input', updateOkumaLivePreview);
+        document.getElementById('okuma-record-form').addEventListener('submit', handleOkumaSubmit);
+        document.getElementById('okuma-filter-start').addEventListener('change', renderOkumaRecords);
+        document.getElementById('okuma-filter-end').addEventListener('change', renderOkumaRecords);
+        document.getElementById('okuma-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('okuma-filter-start').value = '';
+          document.getElementById('okuma-filter-end').value = '';
+          renderOkumaRecords();
+        });
+        document.getElementById('okuma-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-okuma]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-okuma');
+          const allOkuma = loadOkumaRecords();
+          const target = allOkuma.find(function (r) { return r.id === id; });
+          const nextOkuma = allOkuma.filter(function (r) { return r.id !== id; });
+          saveOkumaRecords(nextOkuma);
+          if (target && target.bookId && target.pagesRead) {
+            const books = loadKitaplikRecords();
+            const bIdx = books.findIndex(function (b) { return b.id === target.bookId; });
+            if (bIdx !== -1) {
+              books[bIdx].readPages = Math.max(0, Number(books[bIdx].readPages || 0) - Number(target.pagesRead || 0));
+              saveKitaplikRecords(books);
+              renderKitaplikRecords();
+            }
+          }
+          renderOkumaRecords();
+          showToast('Okuma kaydı silindi ve kitap sayfa sayısı güncellendi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal', 'okuma-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -5424,7 +5890,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal', 'okuma-record-modal'].forEach(closeModal);
           }
         });
 

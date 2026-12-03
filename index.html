@@ -1181,18 +1181,31 @@
 
               <!-- İki Ayrı Hedef Sistemi: Sol = YATIRIM HEDEFİ | Sağ = BORÇ HEDEFİ -->
               <div id="hedef-records-container" class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
-                <!-- SOL SÜTUN: YATIRIM HEDEFİ -->
-                <div class="chart-3d-card flex min-h-[460px] flex-col overflow-hidden rounded-3xl backdrop-blur-sm">
-                  <div class="flex items-center justify-between gap-3 border-b border-emerald-200/70 bg-gradient-to-r from-emerald-50/90 via-teal-50/80 to-sky-50/80 px-5 py-4">
-                    <div class="flex items-center gap-2.5">
-                      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-sm">
-                        <i data-lucide="trending-up" class="h-5 w-5"></i>
+                <!-- SOL SÜTUN: YATIRIM HEDEFİ (18 Aşamalı Portföy Yolculuğu - YATIRIM Paneli ile Canlı Entegre) -->
+                <div class="chart-3d-card flex min-h-[520px] flex-col overflow-hidden rounded-3xl backdrop-blur-sm">
+                  <div class="border-b border-emerald-200/70 bg-gradient-to-r from-emerald-50/95 via-teal-50/85 to-sky-50/85 px-5 py-4">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-2.5">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-sm">
+                          <i data-lucide="trending-up" class="h-5 w-5"></i>
+                        </div>
+                        <div>
+                          <h3 class="text-sm font-extrabold tracking-wide text-emerald-900">YATIRIM HEDEFİ</h3>
+                          <span id="hedef-yatirim-badge" class="text-[11px] font-bold text-emerald-700">0 / 18 Hedef Tamamlandı</span>
+                        </div>
                       </div>
-                      <h3 class="text-sm font-extrabold tracking-wide text-emerald-900">YATIRIM HEDEFİ</h3>
+                      <div class="text-right">
+                        <span id="hedef-yatirim-total" class="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-900 shadow-2xs">0,00 ₺</span>
+                        <div class="mt-1.5 flex items-center justify-end gap-1.5">
+                          <div class="h-1.5 w-20 overflow-hidden rounded-full bg-emerald-200/80 shadow-inner">
+                            <div id="hedef-yatirim-pct-bar" class="bar-3d-fill h-full rounded-full" style="width:0%;background:linear-gradient(180deg,#34d399 0%,#10b981 55%,#059669 100%);"></div>
+                          </div>
+                          <span id="hedef-yatirim-pct-text" class="text-[11px] font-extrabold text-emerald-800">%0,0</span>
+                        </div>
+                      </div>
                     </div>
-                    <span id="hedef-yatirim-total" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">0,00 ₺</span>
                   </div>
-                  <div id="hedef-yatirim-list" class="flex-1 space-y-3 p-4 sm:p-5"></div>
+                  <div id="hedef-yatirim-list" class="max-h-[560px] flex-1 space-y-2.5 overflow-y-auto p-4 sm:p-5"></div>
                 </div>
 
                 <!-- SAĞ SÜTUN: BORÇ HEDEFİ -->
@@ -3607,10 +3620,34 @@
         );
       }
 
+      const YATIRIM_MILESTONES = [
+        { step: 1, icon: '👣', name: 'İlk Adım', target: 1000, label: '1.000 TL' },
+        { step: 2, icon: '🌰', name: 'Tohum', target: 5000, label: '5.000 TL' },
+        { step: 3, icon: '🌱', name: 'Filiz', target: 10000, label: '10.000 TL' },
+        { step: 4, icon: '🪴', name: 'Köklenme', target: 25000, label: '25.000 TL' },
+        { step: 5, icon: '🌿', name: 'Fidan', target: 50000, label: '50.000 TL' },
+        { step: 6, icon: '📈', name: 'Büyüme', target: 100000, label: '100.000 TL' },
+        { step: 7, icon: '🚀', name: 'İvme', target: 250000, label: '250.000 TL' },
+        { step: 8, icon: '🛡️', name: 'Güçlenme', target: 500000, label: '500.000 TL' },
+        { step: 9, icon: '🪙', name: 'İlk Milyon', target: 1000000, label: '1.000.000 TL' },
+        { step: 10, icon: '🏛️', name: 'Sağlam Sermaye', target: 2500000, label: '2.500.000 TL' },
+        { step: 11, icon: '💰', name: 'Güçlü Sermaye', target: 5000000, label: '5.000.000 TL' },
+        { step: 12, icon: '🧭', name: 'Yeni Ufuk', target: 10000000, label: '10.000.000 TL' },
+        { step: 13, icon: '🏗️', name: 'Sermaye İnşası', target: 15000000, label: '15.000.000 TL' },
+        { step: 14, icon: '🌳', name: 'Köklü Portföy', target: 25000000, label: '25.000.000 TL' },
+        { step: 15, icon: '💎', name: 'Büyük Sermaye', target: 40000000, label: '40.000.000 TL' },
+        { step: 16, icon: '🏔️', name: 'Zirveye Doğru', target: 60000000, label: '60.000.000 TL' },
+        { step: 17, icon: '🌟', name: 'Zirve Eşiği', target: 80000000, label: '80.000.000 TL' },
+        { step: 18, icon: '👑', name: 'Sermaye Zirvesi', target: 100000000, label: '100.000.000 TL' }
+      ];
+
       function renderHedefRecords() {
         const yatList = document.getElementById('hedef-yatirim-list');
         const borcList = document.getElementById('hedef-borc-list');
         const yatTotalEl = document.getElementById('hedef-yatirim-total');
+        const yatBadgeEl = document.getElementById('hedef-yatirim-badge');
+        const yatPctBar = document.getElementById('hedef-yatirim-pct-bar');
+        const yatPctText = document.getElementById('hedef-yatirim-pct-text');
         const borcTotalEl = document.getElementById('hedef-borc-total');
         const startInput = document.getElementById('hedef-filter-start');
         const endInput = document.getElementById('hedef-filter-end');
@@ -3631,6 +3668,85 @@
           }
         }
 
+        // YATIRIM panelindeki kayıtlarla canlı entegrasyon
+        const allYatirimRecords = loadYatirimRecords();
+        const filteredYatirim = allYatirimRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+        const totalYatirim = filteredYatirim.reduce(function (acc, r) {
+          return acc + (Number(r.amount) || 0);
+        }, 0);
+
+        const maxMilestone = YATIRIM_MILESTONES[YATIRIM_MILESTONES.length - 1].target;
+        const completedCount = YATIRIM_MILESTONES.filter(function (m) { return totalYatirim >= m.target; }).length;
+        const nextMilestone = YATIRIM_MILESTONES.find(function (m) { return totalYatirim < m.target; }) || null;
+        const overallPct = maxMilestone > 0 ? Math.min(100, (totalYatirim / maxMilestone) * 100) : 0;
+
+        if (yatTotalEl) yatTotalEl.textContent = formatCurrencyTr(totalYatirim);
+        if (yatBadgeEl) yatBadgeEl.textContent = completedCount + ' / ' + YATIRIM_MILESTONES.length + ' Hedef Tamamlandı';
+        if (yatPctBar) yatPctBar.style.width = overallPct.toFixed(2) + '%';
+        if (yatPctText) {
+          const formattedPct = overallPct >= 10
+            ? overallPct.toFixed(1).replace('.', ',')
+            : overallPct.toFixed(2).replace('.', ',');
+          yatPctText.textContent = '%' + formattedPct;
+        }
+
+        yatList.innerHTML = YATIRIM_MILESTONES.map(function (m) {
+          const isDone = totalYatirim >= m.target;
+          const isCurrent = nextMilestone && nextMilestone.step === m.step;
+          const pct = Math.min(100, (totalYatirim / m.target) * 100);
+          const remaining = Math.max(0, m.target - totalYatirim);
+
+          const cardCls = isDone
+            ? 'border-emerald-300/90 bg-emerald-50/75 ring-1 ring-emerald-200/70'
+            : (isCurrent
+              ? 'border-blue-300 bg-white ring-2 ring-blue-400/35 shadow-sm'
+              : 'border-slate-200/80 bg-white/80');
+
+          const barGrad = isDone
+            ? 'linear-gradient(180deg,#34d399 0%,#10b981 55%,#059669 100%)'
+            : (isCurrent
+              ? 'linear-gradient(180deg,#60a5fa 0%,#3b82f6 55%,#2563eb 100%)'
+              : 'linear-gradient(180deg,#94a3b8 0%,#64748b 100%)');
+
+          const statusBadge = isDone
+            ? '<span class="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white">Tamamlandı</span>'
+            : (isCurrent
+              ? '<span class="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-extrabold text-white">Sıradaki Hedef</span>'
+              : '<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">#' + m.step + '</span>');
+
+          const pctLabel = pct >= 100
+            ? '%100'
+            : ('%' + (pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)).replace('.', ','));
+
+          return (
+            '<div class="rounded-2xl border px-4 py-3 transition ' + cardCls + '">' +
+              '<div class="flex items-center justify-between gap-3">' +
+                '<div class="flex min-w-0 items-center gap-3">' +
+                  '<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-xs ring-1 ring-slate-200/80">' + m.icon + '</div>' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex flex-wrap items-center gap-1.5">' +
+                      '<span class="text-sm font-extrabold text-slate-900">' + m.step + '. ' + escapeHtml(m.name) + '</span>' +
+                      statusBadge +
+                    '</div>' +
+                    '<p class="mt-0.5 text-xs font-bold text-slate-600">' + escapeHtml(m.label) +
+                      (isDone ? ' • <span class="text-emerald-700">Hedefe ulaşıldı</span>' : ' • <span class="font-medium text-slate-500">Kalan: ' + formatCurrencyTr(remaining) + '</span>') +
+                    '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="shrink-0 text-xs font-extrabold ' + (isDone ? 'text-emerald-700' : (isCurrent ? 'text-blue-700' : 'text-slate-500')) + '">' + pctLabel + '</span>' +
+              '</div>' +
+              '<div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/75 shadow-inner">' +
+                '<div class="bar-3d-fill h-full rounded-full" style="width:' + pct.toFixed(2) + '%;background:' + barGrad + ';"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // BORÇ HEDEFİ
         const allRecords = loadHedefRecords();
         const filtered = allRecords.filter(function (rec) {
           if (startDate && rec.date < startDate) return false;
@@ -3638,25 +3754,16 @@
           return true;
         });
 
-        const yatGoals = filtered.filter(function (r) { return r.type === 'yatirim'; });
         const borcGoals = filtered.filter(function (r) { return r.type === 'borc'; });
-
-        const yatSum = yatGoals.reduce(function (acc, r) { return acc + (Number(r.targetAmount) || 0); }, 0);
         const borcSum = borcGoals.reduce(function (acc, r) { return acc + (Number(r.targetAmount) || 0); }, 0);
-
-        if (yatTotalEl) yatTotalEl.textContent = formatCurrencyTr(yatSum);
         if (borcTotalEl) borcTotalEl.textContent = formatCurrencyTr(borcSum);
-
-        yatList.innerHTML = yatGoals.length
-          ? yatGoals.map(function (r) { return renderHedefCard(r, true); }).join('')
-          : '<p class="py-10 text-center text-xs font-medium text-slate-400">' + (hasFilter ? 'Seçili tarih aralığında yatırım hedefi bulunamadı.' : 'Henüz yatırım hedefi bulunmuyor.') + '</p>';
 
         borcList.innerHTML = borcGoals.length
           ? borcGoals.map(function (r) { return renderHedefCard(r, false); }).join('')
           : '<p class="py-10 text-center text-xs font-medium text-slate-400">' + (hasFilter ? 'Seçili tarih aralığında borç hedefi bulunamadı.' : 'Henüz borç hedefi bulunmuyor.') + '</p>';
 
         if (window.lucide) {
-          window.lucide.createIcons({ nodes: [yatList, borcList] });
+          window.lucide.createIcons({ nodes: [borcList] });
         }
       }
 

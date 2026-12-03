@@ -900,6 +900,137 @@
             <circle cx="1070" cy="80" r="175" stroke="#cfe3f9" stroke-width="34" stroke-opacity="0.48" />
           </svg>
           <div class="relative z-10 w-full px-4 pb-8 sm:px-5">
+            <!-- ÖZET İSTATİSTİK PANELİ (TÜM PANELLERLE CANLI ENTEGRE) -->
+            <div id="finans-ozet-panel" class="space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi + Canlı Özet Rozeti -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="ozet-filter-start"
+                    type="date"
+                    aria-label="Özet başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="ozet-filter-end"
+                    type="date"
+                    aria-label="Özet bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="ozet-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <div class="inline-flex items-center gap-2 rounded-2xl border border-sky-200/90 bg-white/90 px-4 py-2 text-xs font-bold text-slate-700 shadow-xs backdrop-blur-sm">
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                  <span id="ozet-record-count">0 Toplam İşlem</span>
+                </div>
+              </div>
+
+              <!-- 4'lü İstatistik KPI Kartları -->
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div class="chart-3d-card rounded-2xl p-4 backdrop-blur-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">NET DURUM</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                      <i data-lucide="wallet" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <p id="ozet-kpi-net" class="mt-2 text-xl font-extrabold text-slate-900">0,00 ₺</p>
+                  <p id="ozet-kpi-net-sub" class="mt-1 text-[11px] font-semibold text-slate-500">Yatırım + Nakit − Kalan Borç</p>
+                </div>
+
+                <div class="chart-3d-card rounded-2xl p-4 backdrop-blur-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">GELİR / GİDER</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                      <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <p id="ozet-kpi-cashflow" class="mt-2 text-xl font-extrabold text-emerald-700">0,00 ₺</p>
+                  <p id="ozet-kpi-cashflow-sub" class="mt-1 text-[11px] font-semibold text-slate-500">Tasarruf Oranı: %0</p>
+                </div>
+
+                <div class="chart-3d-card rounded-2xl p-4 backdrop-blur-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">PORTFÖY</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                      <i data-lucide="trending-up" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <p id="ozet-kpi-yatirim" class="mt-2 text-xl font-extrabold text-slate-900">0,00 ₺</p>
+                  <p id="ozet-kpi-yatirim-sub" class="mt-1 text-[11px] font-semibold text-slate-500">0 / 18 Yatırım Hedefi</p>
+                </div>
+
+                <div class="chart-3d-card rounded-2xl p-4 backdrop-blur-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">KALAN BORÇ</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-700">
+                      <i data-lucide="credit-card" class="h-4 w-4"></i>
+                    </span>
+                  </div>
+                  <p id="ozet-kpi-borc" class="mt-2 text-xl font-extrabold text-rose-600">0,00 ₺</p>
+                  <p id="ozet-kpi-borc-sub" class="mt-1 text-[11px] font-semibold text-slate-500">Ödeme Oranı: %0</p>
+                </div>
+              </div>
+
+              <!-- 1. SATIR GRAFİKLER: 3D ÇUBUK GRAFİK (GENEL KARŞILAŞTIRMA) + 3D PASTA GRAFİK (PORTFÖY DAĞILIMI) -->
+              <div class="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2">
+                <!-- ÇUBUK GRAFİK: GELİR, GİDER, YATIRIM, BORÇ KARŞILAŞTIRMASI -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-3">
+                    <h3 class="text-sm font-extrabold tracking-wide text-slate-900">FİNANSAL KARŞILAŞTIRMA</h3>
+                    <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-sky-800">Çubuk Grafik</span>
+                  </div>
+                  <div id="ozet-bar-overview" class="flex flex-1 items-center justify-center pt-4"></div>
+                </div>
+
+                <!-- PASTA GRAFİK: PORTFÖY DAĞILIMI -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-3">
+                    <h3 class="text-sm font-extrabold tracking-wide text-slate-900">YATIRIM PORTFÖY DAĞILIMI</h3>
+                    <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-indigo-800">Pasta Grafik</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
+                    <div id="ozet-pie-yatirim" class="flex w-full max-w-[240px] shrink-0 items-center justify-center"></div>
+                    <div id="ozet-pie-yatirim-legend" class="w-full min-w-0 flex-1 space-y-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. SATIR GRAFİKLER: 3D PASTA GRAFİK (GELİR & GİDER ORANI) + 3D ÇUBUK GRAFİK (KATEGORİ & HEDEF İSTATİSTİKLERİ) -->
+              <div class="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2">
+                <!-- PASTA GRAFİK: GELİR / GİDER DAĞILIMI -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-3">
+                    <h3 class="text-sm font-extrabold tracking-wide text-slate-900">GELİR &amp; GİDER ORANI</h3>
+                    <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800">Pasta Grafik</span>
+                  </div>
+                  <div class="flex flex-1 flex-col items-center justify-center gap-4 pt-4 sm:flex-row">
+                    <div id="ozet-pie-cashflow" class="flex w-full max-w-[240px] shrink-0 items-center justify-center"></div>
+                    <div id="ozet-pie-cashflow-legend" class="w-full min-w-0 flex-1 space-y-2.5"></div>
+                  </div>
+                </div>
+
+                <!-- ÇUBUK GRAFİK: HARCAMA KATEGORİLERİ & HEDEF İLERLEMESİ -->
+                <div class="chart-3d-card flex flex-col rounded-3xl p-5 backdrop-blur-sm sm:p-6">
+                  <div class="flex items-center justify-between gap-2 border-b border-sky-100 pb-3">
+                    <h3 class="text-sm font-extrabold tracking-wide text-slate-900">KATEGORİ &amp; HEDEF İSTATİSTİKLERİ</h3>
+                    <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">Çubuk Grafik</span>
+                  </div>
+                  <div id="ozet-bar-details" class="flex-1 space-y-3 pt-4"></div>
+                </div>
+              </div>
+            </div>
+
             <!-- GELİR & GİDER PANEL İÇERİĞİ -->
             <div id="finans-gelir-gider-panel" class="hidden space-y-5">
               <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
@@ -4032,6 +4163,328 @@
         showToast((type === 'yatirim' ? 'Yatırım hedefi' : 'Borç hedefi') + ' başarıyla eklendi.', 'success');
       }
 
+      function build3DVerticalBarSvg(bars, uidPrefix) {
+        const maxVal = bars.reduce(function (m, b) { return Math.max(m, b.value); }, 0);
+        if (maxVal <= 0) {
+          return (
+            '<div class="flex h-52 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sky-200 bg-sky-50/50 p-6 text-center">' +
+              '<i data-lucide="bar-chart-3" class="mb-2 h-8 w-8 text-sky-400"></i>' +
+              '<p class="text-xs font-semibold text-slate-400">Panellere kayıt eklendikçe 3D çubuk grafik burada otomatik oluşur.</p>' +
+            '</div>'
+          );
+        }
+
+        const svgW = 460;
+        const svgH = 235;
+        const baseLineY = 188;
+        const topPad = 34;
+        const maxBarH = baseLineY - topPad;
+        const colW = svgW / bars.length;
+        const barW = 46;
+        const dx = 12;
+        const dy = 9;
+
+        let defs = '<defs>';
+        bars.forEach(function (b, i) {
+          defs +=
+            '<linearGradient id="' + uidPrefix + '_f_' + i + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="' + b.topHi + '"/>' +
+              '<stop offset="100%" stop-color="' + b.top + '"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + uidPrefix + '_s_' + i + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="' + b.side + '"/>' +
+              '<stop offset="100%" stop-color="' + b.dark + '"/>' +
+            '</linearGradient>';
+        });
+        defs += '</defs>';
+
+        // Grid lines
+        let grid = '';
+        for (let g = 0; g <= 3; g++) {
+          const gy = topPad + (maxBarH / 3) * g;
+          grid += '<line x1="18" y1="' + gy.toFixed(1) + '" x2="' + (svgW - 14) + '" y2="' + gy.toFixed(1) + '" stroke="#cbd5e1" stroke-opacity="0.45" stroke-dasharray="4 4" />';
+        }
+        grid += '<line x1="18" y1="' + baseLineY + '" x2="' + (svgW - 14) + '" y2="' + baseLineY + '" stroke="#94a3b8" stroke-width="1.4" />';
+
+        let shapes = '';
+        bars.forEach(function (b, i) {
+          const x = (colW * i) + (colW - barW) / 2 - dx / 2;
+          const h = b.value > 0 ? Math.max(12, (b.value / maxVal) * maxBarH) : 4;
+          const y = baseLineY - h;
+
+          // 3D Top Parallelogram
+          const topPoly =
+            x.toFixed(1) + ',' + y.toFixed(1) + ' ' +
+            (x + dx).toFixed(1) + ',' + (y - dy).toFixed(1) + ' ' +
+            (x + barW + dx).toFixed(1) + ',' + (y - dy).toFixed(1) + ' ' +
+            (x + barW).toFixed(1) + ',' + y.toFixed(1);
+
+          // 3D Right Side Face
+          const sidePoly =
+            (x + barW).toFixed(1) + ',' + y.toFixed(1) + ' ' +
+            (x + barW + dx).toFixed(1) + ',' + (y - dy).toFixed(1) + ' ' +
+            (x + barW + dx).toFixed(1) + ',' + (baseLineY - dy).toFixed(1) + ' ' +
+            (x + barW).toFixed(1) + ',' + baseLineY.toFixed(1);
+
+          const compactVal = b.value >= 1000000
+            ? (b.value / 1000000).toFixed(1).replace('.', ',') + 'M ₺'
+            : (b.value >= 1000 ? (b.value / 1000).toFixed(1).replace('.', ',') + 'B ₺' : Math.round(b.value) + ' ₺');
+
+          shapes +=
+            '<g>' +
+              '<title>' + escapeHtml(b.label + ': ' + formatCurrencyTr(b.value)) + '</title>' +
+              '<polygon points="' + sidePoly + '" fill="url(#' + uidPrefix + '_s_' + i + ')" />' +
+              '<polygon points="' + topPoly + '" fill="' + b.topHi + '" stroke="rgba(255,255,255,0.65)" stroke-width="0.8" />' +
+              '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="2" fill="url(#' + uidPrefix + '_f_' + i + ')" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />' +
+              '<text x="' + (x + barW / 2 + dx / 2).toFixed(1) + '" y="' + (y - dy - 7).toFixed(1) + '" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">' + escapeHtml(compactVal) + '</text>' +
+              '<text x="' + (x + barW / 2 + dx / 3).toFixed(1) + '" y="' + (baseLineY + 19).toFixed(1) + '" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">' + escapeHtml(b.label) + '</text>' +
+            '</g>';
+        });
+
+        return '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" class="h-auto w-full max-w-[480px] overflow-visible" role="img" aria-label="Finansal Karşılaştırma 3D Çubuk Grafik">' + defs + grid + shapes + '</svg>';
+      }
+
+      function renderOzetDashboard() {
+        const startInput = document.getElementById('ozet-filter-start');
+        const endInput = document.getElementById('ozet-filter-end');
+        const clearBtn = document.getElementById('ozet-filter-clear-btn');
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const inRange = function (rec) {
+          if (startDate && rec.date && rec.date < startDate) return false;
+          if (endDate && rec.date && rec.date > endDate) return false;
+          return true;
+        };
+
+        const ggList = loadGgRecords().filter(inRange);
+        const yatList = loadYatirimRecords().filter(inRange);
+        const borcList = loadBorcRecords().filter(inRange);
+        const hedefList = loadHedefRecords().filter(inRange);
+
+        const totalIncome = ggList.filter(function (r) { return r.type === 'gelir'; }).reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+        const totalExpense = ggList.filter(function (r) { return r.type === 'gider'; }).reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+        const netCash = totalIncome - totalExpense;
+        const savingsRate = totalIncome > 0 ? ((netCash / totalIncome) * 100) : 0;
+
+        const totalYatirim = yatList.reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+        const totalDebt = borcList.reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+        const totalPaidDebt = borcList.reduce(function (s, r) { return s + (Number(r.paidAmount) || 0); }, 0);
+        const remainingDebt = Math.max(0, totalDebt - totalPaidDebt);
+        const debtPayRate = totalDebt > 0 ? Math.min(100, (totalPaidDebt / totalDebt) * 100) : 0;
+
+        const netWorth = totalYatirim + netCash - remainingDebt;
+        const completedMilestones = YATIRIM_MILESTONES.filter(function (m) { return totalYatirim >= m.target; }).length;
+        const totalCount = ggList.length + yatList.length + borcList.length + hedefList.length;
+
+        // KPI Güncellemeleri
+        const countEl = document.getElementById('ozet-record-count');
+        if (countEl) countEl.textContent = totalCount + ' Toplam İşlem';
+
+        const kpiNet = document.getElementById('ozet-kpi-net');
+        if (kpiNet) {
+          kpiNet.textContent = formatCurrencyTr(netWorth);
+          kpiNet.className = 'mt-2 text-xl font-extrabold ' + (netWorth >= 0 ? 'text-slate-900' : 'text-rose-600');
+        }
+
+        const kpiCash = document.getElementById('ozet-kpi-cashflow');
+        const kpiCashSub = document.getElementById('ozet-kpi-cashflow-sub');
+        if (kpiCash) {
+          kpiCash.textContent = (netCash >= 0 ? '+' : '') + formatCurrencyTr(netCash);
+          kpiCash.className = 'mt-2 text-xl font-extrabold ' + (netCash >= 0 ? 'text-emerald-700' : 'text-rose-600');
+        }
+        if (kpiCashSub) kpiCashSub.textContent = 'Tasarruf Oranı: %' + savingsRate.toFixed(1).replace('.', ',');
+
+        const kpiYat = document.getElementById('ozet-kpi-yatirim');
+        const kpiYatSub = document.getElementById('ozet-kpi-yatirim-sub');
+        if (kpiYat) kpiYat.textContent = formatCurrencyTr(totalYatirim);
+        if (kpiYatSub) kpiYatSub.textContent = completedMilestones + ' / ' + YATIRIM_MILESTONES.length + ' Yatırım Hedefi';
+
+        const kpiBorc = document.getElementById('ozet-kpi-borc');
+        const kpiBorcSub = document.getElementById('ozet-kpi-borc-sub');
+        if (kpiBorc) kpiBorc.textContent = formatCurrencyTr(remainingDebt);
+        if (kpiBorcSub) kpiBorcSub.textContent = 'Ödeme Oranı: %' + debtPayRate.toFixed(0);
+
+        // 1. 3D Çubuk Grafik: Genel Finansal Karşılaştırma
+        const barWrap = document.getElementById('ozet-bar-overview');
+        if (barWrap) {
+          barWrap.innerHTML = build3DVerticalBarSvg([
+            { label: 'GELİR', value: totalIncome, topHi: '#6ee7b7', top: '#10b981', side: '#059669', dark: '#064e3b' },
+            { label: 'GİDER', value: totalExpense, topHi: '#fda4af', top: '#f43f5e', side: '#e11d48', dark: '#881337' },
+            { label: 'YATIRIM', value: totalYatirim, topHi: '#60a5fa', top: '#3b82f6', side: '#2563eb', dark: '#1e3a8a' },
+            { label: 'BORÇ', value: remainingDebt, topHi: '#fcd34d', top: '#f59e0b', side: '#d97706', dark: '#78350f' }
+          ], 'ozetbar');
+        }
+
+        // 2. 3D Pasta Grafik: Yatırım Portföy Dağılımı
+        const yatPieWrap = document.getElementById('ozet-pie-yatirim');
+        const yatPieLegend = document.getElementById('ozet-pie-yatirim-legend');
+        const orderedCats = ['Yatırım Fonu', 'Hisse Senedi', 'Altın', 'Kıymetli Maden', 'Döviz'];
+        const catSums = {};
+        orderedCats.forEach(function (c) { catSums[c] = 0; });
+        yatList.forEach(function (r) {
+          const c = orderedCats.includes(r.category) ? r.category : 'Yatırım Fonu';
+          catSums[c] += Number(r.amount) || 0;
+        });
+        const yatItems = orderedCats
+          .filter(function (c) { return catSums[c] > 0; })
+          .map(function (c) {
+            return { key: c, label: c, value: catSums[c], palette: YATIRIM_CAT_COLORS[c] };
+          });
+
+        if (yatPieWrap) yatPieWrap.innerHTML = build3DPieSvg(yatItems, 'ozetyat', '', 'Özet Yatırım Dağılımı');
+        if (yatPieLegend) {
+          yatPieLegend.innerHTML = yatItems.length
+            ? yatItems.map(function (it) {
+                const pct = totalYatirim > 0 ? (it.value / totalYatirim) * 100 : 0;
+                return (
+                  '<div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/85 px-3 py-2">' +
+                    '<div class="flex min-w-0 items-center gap-2">' +
+                      '<span class="h-3 w-3 shrink-0 rounded-sm" style="background:' + it.palette.top + ';"></span>' +
+                      '<span class="truncate text-xs font-bold text-slate-800">' + escapeHtml(it.label) + '</span>' +
+                    '</div>' +
+                    '<div class="shrink-0 text-right">' +
+                      '<span class="text-xs font-extrabold text-slate-900">' + formatCurrencyTr(it.value) + '</span>' +
+                      '<span class="ml-1.5 text-[10px] font-bold text-blue-700">%' + pct.toFixed(1).replace('.', ',') + '</span>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('')
+            : '<p class="rounded-2xl border border-dashed border-sky-200 bg-sky-50/50 p-4 text-center text-xs font-medium text-slate-400">Henüz yatırım kaydı bulunmuyor.</p>';
+        }
+
+        // 3. 3D Pasta Grafik: Gelir & Gider Oranı
+        const cfPieWrap = document.getElementById('ozet-pie-cashflow');
+        const cfPieLegend = document.getElementById('ozet-pie-cashflow-legend');
+        const cfItems = [];
+        if (totalIncome > 0) {
+          cfItems.push({ key: 'gelir', label: 'Toplam Gelir', value: totalIncome, palette: { topHi: '#6ee7b7', top: '#10b981', side: '#059669', dark: '#064e3b' } });
+        }
+        if (totalExpense > 0) {
+          cfItems.push({ key: 'gider', label: 'Toplam Gider', value: totalExpense, palette: { topHi: '#fda4af', top: '#f43f5e', side: '#e11d48', dark: '#881337' } });
+        }
+        const cfTotal = totalIncome + totalExpense;
+
+        if (cfPieWrap) cfPieWrap.innerHTML = build3DPieSvg(cfItems, 'ozetcf', '', 'Gelir ve Gider Oranı');
+        if (cfPieLegend) {
+          cfPieLegend.innerHTML = cfItems.length
+            ? cfItems.map(function (it) {
+                const pct = cfTotal > 0 ? (it.value / cfTotal) * 100 : 0;
+                return (
+                  '<div class="rounded-xl border border-slate-200/80 bg-white/85 px-3.5 py-2.5">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                      '<div class="flex items-center gap-2">' +
+                        '<span class="h-3 w-3 rounded-sm" style="background:' + it.palette.top + ';"></span>' +
+                        '<span class="text-xs font-bold text-slate-800">' + escapeHtml(it.label) + '</span>' +
+                      '</div>' +
+                      '<span class="text-xs font-extrabold text-slate-900">%' + pct.toFixed(1).replace('.', ',') + '</span>' +
+                    '</div>' +
+                    '<p class="mt-1 text-sm font-extrabold ' + (it.key === 'gelir' ? 'text-emerald-700' : 'text-rose-600') + '">' + formatCurrencyTr(it.value) + '</p>' +
+                  '</div>'
+                );
+              }).join('')
+            : '<p class="rounded-2xl border border-dashed border-sky-200 bg-sky-50/50 p-4 text-center text-xs font-medium text-slate-400">Henüz gelir veya gider kaydı bulunmuyor.</p>';
+        }
+
+        // 4. 3D Yatay Çubuk İstatistikleri: Gider Kategorileri + Borç & Hedef İlerlemesi
+        const detailsWrap = document.getElementById('ozet-bar-details');
+        if (detailsWrap) {
+          const expMap = {};
+          ggList.filter(function (r) { return r.type === 'gider'; }).forEach(function (r) {
+            expMap[r.category] = (expMap[r.category] || 0) + (Number(r.amount) || 0);
+          });
+          const expBars = Object.keys(expMap)
+            .map(function (k) { return { label: k, value: expMap[k] }; })
+            .sort(function (a, b) { return b.value - a.value; })
+            .slice(0, 4);
+
+          const nextMs = YATIRIM_MILESTONES.find(function (m) { return totalYatirim < m.target; }) || YATIRIM_MILESTONES[YATIRIM_MILESTONES.length - 1];
+          const nextMsPct = Math.min(100, (totalYatirim / nextMs.target) * 100);
+
+          const borcGoals = hedefList.filter(function (h) { return h.type === 'borc'; });
+          const borcGoalTarget = borcGoals.reduce(function (s, h) { return s + (Number(h.targetAmount) || 0); }, 0);
+          const borcGoalCur = borcGoals.reduce(function (s, h) { return s + (Number(h.currentAmount) || 0); }, 0);
+          const borcGoalPct = borcGoalTarget > 0 ? Math.min(100, (borcGoalCur / borcGoalTarget) * 100) : 0;
+
+          let detailHtml = '';
+
+          // Sıradaki Yatırım Hedefi Çubuğu
+          detailHtml +=
+            '<div class="rounded-2xl border border-emerald-200/80 bg-white/90 p-3.5">' +
+              '<div class="flex items-center justify-between gap-2 text-xs">' +
+                '<span class="font-extrabold text-slate-800">' + nextMs.icon + ' Sıradaki Yatırım Hedefi: ' + escapeHtml(nextMs.name) + ' (' + escapeHtml(nextMs.label) + ')</span>' +
+                '<span class="font-extrabold text-emerald-700">%' + nextMsPct.toFixed(1).replace('.', ',') + '</span>' +
+              '</div>' +
+              '<div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                '<div class="bar-3d-fill h-full rounded-full" style="width:' + nextMsPct.toFixed(1) + '%;background:linear-gradient(180deg,#34d399 0%,#10b981 55%,#059669 100%);"></div>' +
+              '</div>' +
+            '</div>';
+
+          // Borç Ödeme İlerlemesi Çubuğu
+          detailHtml +=
+            '<div class="rounded-2xl border border-rose-200/80 bg-white/90 p-3.5">' +
+              '<div class="flex items-center justify-between gap-2 text-xs">' +
+                '<span class="font-extrabold text-slate-800">Borç Ödeme İlerlemesi (' + formatCurrencyTr(totalPaidDebt) + ' / ' + formatCurrencyTr(totalDebt) + ')</span>' +
+                '<span class="font-extrabold text-rose-700">%' + debtPayRate.toFixed(1).replace('.', ',') + '</span>' +
+              '</div>' +
+              '<div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                '<div class="bar-3d-fill h-full rounded-full" style="width:' + debtPayRate.toFixed(1) + '%;background:linear-gradient(180deg,#60a5fa 0%,#3b82f6 55%,#2563eb 100%);"></div>' +
+              '</div>' +
+            '</div>';
+
+          // Borç Hedefi İlerlemesi Çubuğu (varsa)
+          if (borcGoals.length) {
+            detailHtml +=
+              '<div class="rounded-2xl border border-amber-200/80 bg-white/90 p-3.5">' +
+                '<div class="flex items-center justify-between gap-2 text-xs">' +
+                  '<span class="font-extrabold text-slate-800">Borç Hedefleri (' + borcGoals.length + ' Hedef)</span>' +
+                  '<span class="font-extrabold text-amber-700">%' + borcGoalPct.toFixed(1).replace('.', ',') + '</span>' +
+                '</div>' +
+                '<div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                  '<div class="bar-3d-fill h-full rounded-full" style="width:' + borcGoalPct.toFixed(1) + '%;background:linear-gradient(180deg,#fcd34d 0%,#f59e0b 55%,#d97706 100%);"></div>' +
+                '</div>' +
+              '</div>';
+          }
+
+          // En Yüksek Gider Kategorileri Yatay Çubukları
+          if (expBars.length) {
+            detailHtml += '<div class="space-y-2 rounded-2xl border border-slate-200/80 bg-white/90 p-3.5"><p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">En Yüksek Gider Kategorileri</p>';
+            expBars.forEach(function (eb, idx) {
+              const pct = totalExpense > 0 ? (eb.value / totalExpense) * 100 : 0;
+              const pal = SUB_PALETTE_3D[idx % SUB_PALETTE_3D.length];
+              detailHtml +=
+                '<div>' +
+                  '<div class="flex items-center justify-between text-xs">' +
+                    '<span class="font-bold text-slate-700">' + escapeHtml(eb.label) + '</span>' +
+                    '<span class="font-extrabold text-slate-900">' + formatCurrencyTr(eb.value) + ' <span class="text-[10px] text-slate-500">(%' + pct.toFixed(0) + ')</span></span>' +
+                  '</div>' +
+                  '<div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                    '<div class="bar-3d-fill h-full rounded-full" style="width:' + Math.max(4, pct).toFixed(1) + '%;background:linear-gradient(180deg,' + pal.topHi + ' 0%,' + pal.top + ' 55%,' + pal.side + ' 100%);"></div>' +
+                  '</div>' +
+                '</div>';
+            });
+            detailHtml += '</div>';
+          }
+
+          detailsWrap.innerHTML = detailHtml;
+        }
+
+        if (window.lucide) {
+          window.lucide.createIcons({ nodes: [document.getElementById('finans-ozet-panel')] });
+        }
+      }
+
       function selectFinansTab(tabKey) {
         if (!FINANS_SECTIONS[tabKey]) return;
 
@@ -4043,6 +4496,16 @@
             btn.className = 'finans-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide';
           }
         });
+
+        const ozetPanel = document.getElementById('finans-ozet-panel');
+        if (ozetPanel) {
+          if (tabKey === 'ozet') {
+            ozetPanel.classList.remove('hidden');
+            renderOzetDashboard();
+          } else {
+            ozetPanel.classList.add('hidden');
+          }
+        }
 
         const ggPanel = document.getElementById('finans-gelir-gider-panel');
         if (ggPanel) {
@@ -4333,6 +4796,15 @@
         document.getElementById('accept-terms-btn').addEventListener('click', function () {
           document.getElementById('reg-terms').checked = true;
           closeModal('terms-modal');
+        });
+
+        // ÖZET tarih filtresi dinleyicileri
+        document.getElementById('ozet-filter-start').addEventListener('change', renderOzetDashboard);
+        document.getElementById('ozet-filter-end').addEventListener('change', renderOzetDashboard);
+        document.getElementById('ozet-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('ozet-filter-start').value = '';
+          document.getElementById('ozet-filter-end').value = '';
+          renderOzetDashboard();
         });
 
         // GELİR & GİDER KAYIT butonu ve modalı

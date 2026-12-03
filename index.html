@@ -1139,6 +1139,77 @@
               <!-- Borç Kayıt Listesi -->
               <div id="borc-records-container" class="hidden space-y-2.5"></div>
             </div>
+
+            <!-- HEDEF PANEL İÇERİĞİ -->
+            <div id="finans-hedef-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="hedef-filter-start"
+                    type="date"
+                    aria-label="Hedef başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="hedef-filter-end"
+                    type="date"
+                    aria-label="Hedef bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="hedef-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <button
+                  id="hedef-open-record-btn"
+                  type="button"
+                  class="btn-3d-logout inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                >
+                  <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                  <span>KAYIT</span>
+                </button>
+              </div>
+
+              <!-- İki Ayrı Hedef Sistemi: Sol = YATIRIM HEDEFİ | Sağ = BORÇ HEDEFİ -->
+              <div id="hedef-records-container" class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
+                <!-- SOL SÜTUN: YATIRIM HEDEFİ -->
+                <div class="chart-3d-card flex min-h-[460px] flex-col overflow-hidden rounded-3xl backdrop-blur-sm">
+                  <div class="flex items-center justify-between gap-3 border-b border-emerald-200/70 bg-gradient-to-r from-emerald-50/90 via-teal-50/80 to-sky-50/80 px-5 py-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-sm">
+                        <i data-lucide="trending-up" class="h-5 w-5"></i>
+                      </div>
+                      <h3 class="text-sm font-extrabold tracking-wide text-emerald-900">YATIRIM HEDEFİ</h3>
+                    </div>
+                    <span id="hedef-yatirim-total" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">0,00 ₺</span>
+                  </div>
+                  <div id="hedef-yatirim-list" class="flex-1 space-y-3 p-4 sm:p-5"></div>
+                </div>
+
+                <!-- SAĞ SÜTUN: BORÇ HEDEFİ -->
+                <div class="chart-3d-card flex min-h-[460px] flex-col overflow-hidden rounded-3xl backdrop-blur-sm">
+                  <div class="flex items-center justify-between gap-3 border-b border-rose-200/70 bg-gradient-to-r from-rose-50/90 via-orange-50/75 to-rose-50/80 px-5 py-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-rose-400 to-rose-600 text-white shadow-sm">
+                        <i data-lucide="credit-card" class="h-5 w-5"></i>
+                      </div>
+                      <h3 class="text-sm font-extrabold tracking-wide text-rose-900">BORÇ HEDEFİ</h3>
+                    </div>
+                    <span id="hedef-borc-total" class="rounded-full bg-rose-100 px-3 py-1 text-xs font-extrabold text-rose-800">0,00 ₺</span>
+                  </div>
+                  <div id="hedef-borc-list" class="flex-1 space-y-3 p-4 sm:p-5"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1432,6 +1503,70 @@
         <!-- 3D Vazgeç / Kaydet Butonları -->
         <div class="flex justify-end gap-3 pt-3">
           <button id="cancel-borc-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
+          <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: HEDEF 3 BOYUTLU KAYIT PENCERESİ -->
+  <div id="hedef-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="hedef-modal-title">
+    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
+            <i data-lucide="target" class="h-4 w-4 text-white"></i>
+          </div>
+          <h3 id="hedef-modal-title" class="text-base font-extrabold tracking-wider text-white drop-shadow-xs">KAYIT</h3>
+        </div>
+        <button id="close-hedef-modal-btn" type="button" aria-label="Kapat" class="rounded-xl bg-white/15 p-1.5 text-white ring-1 ring-white/25 transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="hedef-record-form" class="space-y-4 p-6" novalidate>
+        <div id="hedef-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <!-- 3D YATIRIM HEDEFİ / BORÇ HEDEFİ Seçici -->
+        <div class="grid grid-cols-2 gap-3 pb-1">
+          <label class="gg-type-3d gg-type-3d-income flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-xs font-extrabold tracking-wide">
+            <input type="radio" name="hedefType" value="yatirim" checked class="sr-only" />
+            <i data-lucide="trending-up" class="h-4 w-4 shrink-0"></i>
+            <span>YATIRIM HEDEFİ</span>
+          </label>
+          <label class="gg-type-3d gg-type-3d-expense flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-xs font-extrabold tracking-wide">
+            <input type="radio" name="hedefType" value="borc" class="sr-only" />
+            <i data-lucide="credit-card" class="h-4 w-4 shrink-0"></i>
+            <span>BORÇ HEDEFİ</span>
+          </label>
+        </div>
+
+        <!-- 3D Hedef Başlığı -->
+        <div>
+          <label for="hedef-title" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Hedef Adı</label>
+          <input id="hedef-title" type="text" required placeholder="Örn: 100.000 ₺ Portföy, Kredi Kartı Kapatma..." class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <!-- 3D Hedef Tarihi -->
+        <div>
+          <label for="hedef-date" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Hedef Tarihi</label>
+          <input id="hedef-date" type="date" required class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <!-- 3D Hedef Tutar (₺) ve Mevcut Tutar (₺) -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="hedef-target" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Hedef Tutar (₺)</label>
+            <input id="hedef-target" type="number" step="0.01" min="0.01" required placeholder="0.00" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label for="hedef-current" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Mevcut Tutar (₺)</label>
+            <input id="hedef-current" type="number" step="0.01" min="0" value="0" placeholder="0.00" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+
+        <!-- 3D Vazgeç / Kaydet Butonları -->
+        <div class="flex justify-end gap-3 pt-3">
+          <button id="cancel-hedef-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
           <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
         </div>
       </form>
@@ -3403,6 +3538,174 @@
         showToast('Borç kaydı başarıyla eklendi.', 'success');
       }
 
+      const HEDEF_STORAGE_PREFIX = 'tr_portal_hedef_records_v1_';
+      let memoryHedefRecords = {};
+
+      function getHedefStorageKey() {
+        const user = getActiveUser();
+        return HEDEF_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadHedefRecords() {
+        const key = getHedefStorageKey();
+        if (!persistentAvailable) return memoryHedefRecords[key] ? [...memoryHedefRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryHedefRecords[key] ? [...memoryHedefRecords[key]] : [];
+        }
+      }
+
+      function saveHedefRecords(records) {
+        const key = getHedefStorageKey();
+        memoryHedefRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function renderHedefCard(rec, isYatirim) {
+        const target = Number(rec.targetAmount) || 0;
+        const current = Number(rec.currentAmount) || 0;
+        const remaining = Math.max(0, target - current);
+        const pct = target > 0 ? Math.min(100, (current / target) * 100) : 0;
+        const borderCls = isYatirim ? 'border-emerald-100 hover:border-emerald-200' : 'border-rose-100 hover:border-rose-200';
+        const barGrad = isYatirim
+          ? 'linear-gradient(180deg,#34d399 0%,#10b981 55%,#059669 100%)'
+          : 'linear-gradient(180deg,#fb7185 0%,#f43f5e 55%,#e11d48 100%)';
+        const pctCls = isYatirim ? 'text-emerald-700' : 'text-rose-700';
+
+        return (
+          '<div class="rounded-2xl border ' + borderCls + ' bg-white px-4 py-3.5 shadow-2xs transition">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="min-w-0">' +
+                '<p class="truncate text-sm font-extrabold text-slate-800">' + escapeHtml(rec.title) + '</p>' +
+                '<p class="mt-0.5 text-xs text-slate-500">Hedef Tarihi: <strong class="font-semibold text-slate-700">' + escapeHtml(rec.date) + '</strong></p>' +
+              '</div>' +
+              '<button type="button" data-delete-hedef="' + escapeHtml(rec.id) + '" aria-label="Hedefi sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+              '</button>' +
+            '</div>' +
+            '<div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">' +
+              '<span class="font-medium text-slate-600">Mevcut: <strong class="text-slate-900">' + formatCurrencyTr(current) + '</strong> / <strong class="text-slate-900">' + formatCurrencyTr(target) + '</strong></span>' +
+              '<span class="font-bold ' + pctCls + '">Kalan: ' + formatCurrencyTr(remaining) + '</span>' +
+            '</div>' +
+            '<div class="mt-2 flex items-center gap-2.5">' +
+              '<div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100 shadow-inner">' +
+                '<div class="bar-3d-fill h-full rounded-full" style="width:' + pct.toFixed(1) + '%;background:' + barGrad + ';"></div>' +
+              '</div>' +
+              '<span class="shrink-0 text-[11px] font-extrabold ' + pctCls + '">%' + pct.toFixed(0) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderHedefRecords() {
+        const yatList = document.getElementById('hedef-yatirim-list');
+        const borcList = document.getElementById('hedef-borc-list');
+        const yatTotalEl = document.getElementById('hedef-yatirim-total');
+        const borcTotalEl = document.getElementById('hedef-borc-total');
+        const startInput = document.getElementById('hedef-filter-start');
+        const endInput = document.getElementById('hedef-filter-end');
+        const clearBtn = document.getElementById('hedef-filter-clear-btn');
+        if (!yatList || !borcList) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const allRecords = loadHedefRecords();
+        const filtered = allRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+
+        const yatGoals = filtered.filter(function (r) { return r.type === 'yatirim'; });
+        const borcGoals = filtered.filter(function (r) { return r.type === 'borc'; });
+
+        const yatSum = yatGoals.reduce(function (acc, r) { return acc + (Number(r.targetAmount) || 0); }, 0);
+        const borcSum = borcGoals.reduce(function (acc, r) { return acc + (Number(r.targetAmount) || 0); }, 0);
+
+        if (yatTotalEl) yatTotalEl.textContent = formatCurrencyTr(yatSum);
+        if (borcTotalEl) borcTotalEl.textContent = formatCurrencyTr(borcSum);
+
+        yatList.innerHTML = yatGoals.length
+          ? yatGoals.map(function (r) { return renderHedefCard(r, true); }).join('')
+          : '<p class="py-10 text-center text-xs font-medium text-slate-400">' + (hasFilter ? 'Seçili tarih aralığında yatırım hedefi bulunamadı.' : 'Henüz yatırım hedefi bulunmuyor.') + '</p>';
+
+        borcList.innerHTML = borcGoals.length
+          ? borcGoals.map(function (r) { return renderHedefCard(r, false); }).join('')
+          : '<p class="py-10 text-center text-xs font-medium text-slate-400">' + (hasFilter ? 'Seçili tarih aralığında borç hedefi bulunamadı.' : 'Henüz borç hedefi bulunmuyor.') + '</p>';
+
+        if (window.lucide) {
+          window.lucide.createIcons({ nodes: [yatList, borcList] });
+        }
+      }
+
+      function handleHedefSubmit(e) {
+        e.preventDefault();
+        setFormAlert('hedef-form-alert', '');
+
+        const typeInput = document.querySelector('input[name="hedefType"]:checked');
+        const type = typeInput ? typeInput.value : 'yatirim';
+        const title = document.getElementById('hedef-title').value.trim();
+        const date = document.getElementById('hedef-date').value;
+        const targetAmount = parseFloat(document.getElementById('hedef-target').value);
+        const curRaw = document.getElementById('hedef-current').value;
+        const currentAmount = curRaw === '' ? 0 : parseFloat(curRaw);
+
+        if (!title) {
+          setFormAlert('hedef-form-alert', 'Lütfen bir hedef adı girin.', 'error');
+          return;
+        }
+        if (!date) {
+          setFormAlert('hedef-form-alert', 'Lütfen hedef tarihini seçin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(targetAmount) || targetAmount <= 0) {
+          setFormAlert('hedef-form-alert', 'Lütfen geçerli bir hedef tutarı girin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(currentAmount) || currentAmount < 0) {
+          setFormAlert('hedef-form-alert', 'Lütfen geçerli bir mevcut tutar girin.', 'error');
+          return;
+        }
+
+        const records = loadHedefRecords();
+        records.unshift({
+          id: 'hdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: type,
+          title: title,
+          date: date,
+          targetAmount: targetAmount,
+          currentAmount: currentAmount
+        });
+        saveHedefRecords(records);
+
+        document.getElementById('hedef-record-form').reset();
+        closeModal('hedef-record-modal');
+        renderHedefRecords();
+        showToast((type === 'yatirim' ? 'Yatırım hedefi' : 'Borç hedefi') + ' başarıyla eklendi.', 'success');
+      }
+
       function selectFinansTab(tabKey) {
         if (!FINANS_SECTIONS[tabKey]) return;
 
@@ -3442,6 +3745,16 @@
             renderBorcRecords();
           } else {
             borcPanel.classList.add('hidden');
+          }
+        }
+
+        const hedefPanel = document.getElementById('finans-hedef-panel');
+        if (hedefPanel) {
+          if (tabKey === 'hedef') {
+            hedefPanel.classList.remove('hidden');
+            renderHedefRecords();
+          } else {
+            hedefPanel.classList.add('hidden');
           }
         }
 
@@ -3776,8 +4089,37 @@
           showToast('Borç kaydı silindi.', 'info');
         });
 
+        // HEDEF KAYIT butonu, tarih filtresi ve modalı
+        document.getElementById('hedef-open-record-btn').addEventListener('click', function () {
+          setFormAlert('hedef-form-alert', '');
+          const dateInput = document.getElementById('hedef-date');
+          if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+          }
+          openModal('hedef-record-modal');
+        });
+        document.getElementById('close-hedef-modal-btn').addEventListener('click', function () { closeModal('hedef-record-modal'); });
+        document.getElementById('cancel-hedef-modal-btn').addEventListener('click', function () { closeModal('hedef-record-modal'); });
+        document.getElementById('hedef-record-form').addEventListener('submit', handleHedefSubmit);
+        document.getElementById('hedef-filter-start').addEventListener('change', renderHedefRecords);
+        document.getElementById('hedef-filter-end').addEventListener('change', renderHedefRecords);
+        document.getElementById('hedef-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('hedef-filter-start').value = '';
+          document.getElementById('hedef-filter-end').value = '';
+          renderHedefRecords();
+        });
+        document.getElementById('hedef-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-hedef]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-hedef');
+          const next = loadHedefRecords().filter(function (r) { return r.id !== id; });
+          saveHedefRecords(next);
+          renderHedefRecords();
+          showToast('Hedef kaydı silindi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -3786,7 +4128,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal'].forEach(closeModal);
           }
         });
 

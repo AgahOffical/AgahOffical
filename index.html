@@ -1096,6 +1096,49 @@
               <!-- Yatırım Kayıt Listesi -->
               <div id="yatirim-records-container" class="hidden space-y-2.5"></div>
             </div>
+
+            <!-- BORÇ PANEL İÇERİĞİ -->
+            <div id="finans-borc-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="borc-filter-start"
+                    type="date"
+                    aria-label="Borç başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="borc-filter-end"
+                    type="date"
+                    aria-label="Borç bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="borc-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <button
+                  id="borc-open-record-btn"
+                  type="button"
+                  class="btn-3d-logout inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                >
+                  <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                  <span>KAYIT</span>
+                </button>
+              </div>
+
+              <!-- Borç Kayıt Listesi -->
+              <div id="borc-records-container" class="hidden space-y-2.5"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1311,6 +1354,72 @@
         <!-- 3D Vazgeç / Kaydet Butonları -->
         <div class="flex justify-end gap-3 pt-3">
           <button id="cancel-yatirim-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
+          <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: BORÇ 3 BOYUTLU KAYIT PENCERESİ -->
+  <div id="borc-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="borc-modal-title">
+    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
+            <i data-lucide="plus-circle" class="h-4 w-4 text-white"></i>
+          </div>
+          <h3 id="borc-modal-title" class="text-base font-extrabold tracking-wider text-white drop-shadow-xs">KAYIT</h3>
+        </div>
+        <button id="close-borc-modal-btn" type="button" aria-label="Kapat" class="rounded-xl bg-white/15 p-1.5 text-white ring-1 ring-white/25 transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="borc-record-form" class="space-y-4 p-6" novalidate>
+        <div id="borc-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <!-- 3D Borç Türü -->
+        <div>
+          <label for="borc-type" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Borç Türü</label>
+          <select id="borc-type" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800">
+            <option value="Kredi Kartı">Kredi Kartı</option>
+            <option value="İhtiyaç Kredisi">İhtiyaç Kredisi</option>
+            <option value="Tüketici Kredisi">Tüketici Kredisi</option>
+            <option value="Konut Kredisi">Konut Kredisi</option>
+            <option value="Taşıt Kredisi">Taşıt Kredisi</option>
+            <option value="Kredili Mevduat Hesabı">Kredili Mevduat Hesabı</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <!-- 3D Banka -->
+        <div>
+          <label for="borc-bank" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Banka</label>
+          <select id="borc-bank" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800">
+            <option value="Türkiye İş Bankası">Türkiye İş Bankası</option>
+            <option value="Vakıfbank">Vakıfbank</option>
+            <option value="Halk Bankası">Halk Bankası</option>
+            <option value="Garanti BBVA">Garanti BBVA</option>
+            <option value="Yapı ve Kredi Bankası">Yapı ve Kredi Bankası</option>
+            <option value="Ziraat Bankası">Ziraat Bankası</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <!-- 3D Tarih (Sol) ve Tutar (Sağ) -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="borc-date" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tarih</label>
+            <input id="borc-date" type="date" required class="input-3d-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label for="borc-amount" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tutar (₺)</label>
+            <input id="borc-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+
+        <!-- 3D Vazgeç / Kaydet Butonları -->
+        <div class="flex justify-end gap-3 pt-3">
+          <button id="cancel-borc-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
           <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
         </div>
       </form>
@@ -3101,6 +3210,135 @@
         showToast('Yatırım kaydı başarıyla eklendi.', 'success');
       }
 
+      const BORC_STORAGE_PREFIX = 'tr_portal_borc_records_v1_';
+      let memoryBorcRecords = {};
+
+      function getBorcStorageKey() {
+        const user = getActiveUser();
+        return BORC_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadBorcRecords() {
+        const key = getBorcStorageKey();
+        if (!persistentAvailable) return memoryBorcRecords[key] ? [...memoryBorcRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryBorcRecords[key] ? [...memoryBorcRecords[key]] : [];
+        }
+      }
+
+      function saveBorcRecords(records) {
+        const key = getBorcStorageKey();
+        memoryBorcRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function renderBorcRecords() {
+        const container = document.getElementById('borc-records-container');
+        const startInput = document.getElementById('borc-filter-start');
+        const endInput = document.getElementById('borc-filter-end');
+        const clearBtn = document.getElementById('borc-filter-clear-btn');
+        if (!container) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const allRecords = loadBorcRecords();
+        const filtered = allRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          if (hasFilter && allRecords.length) {
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="rounded-2xl border border-sky-200/80 bg-white/85 px-5 py-8 text-center text-xs font-medium text-slate-400 backdrop-blur-sm">Seçili tarih aralığında borç kaydı bulunamadı.</div>';
+          } else {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = filtered.map(function (rec) {
+          return (
+            '<div class="flex items-center justify-between gap-4 rounded-2xl border border-rose-200/70 bg-white/90 px-5 py-3.5 shadow-xs backdrop-blur-xs">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-rose-700">BORÇ</span>' +
+                  '<span class="truncate text-sm font-bold text-slate-800">' + escapeHtml(rec.type + (rec.bank ? ' • ' + rec.bank : '')) + '</span>' +
+                '</div>' +
+                '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(rec.date) + '</p>' +
+              '</div>' +
+              '<div class="flex shrink-0 items-center gap-3">' +
+                '<span class="text-sm font-bold text-rose-600">' + formatCurrencyTr(rec.amount) + '</span>' +
+                '<button type="button" data-delete-borc="' + escapeHtml(rec.id) + '" aria-label="Borç kaydını sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                  '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
+      }
+
+      function handleBorcSubmit(e) {
+        e.preventDefault();
+        setFormAlert('borc-form-alert', '');
+
+        const type = document.getElementById('borc-type').value;
+        const bank = document.getElementById('borc-bank').value;
+        const date = document.getElementById('borc-date').value;
+        const amount = parseFloat(document.getElementById('borc-amount').value);
+
+        if (!date) {
+          setFormAlert('borc-form-alert', 'Lütfen bir tarih seçin.', 'error');
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          setFormAlert('borc-form-alert', 'Lütfen geçerli bir tutar girin.', 'error');
+          return;
+        }
+
+        const records = loadBorcRecords();
+        records.unshift({
+          id: 'brc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: type,
+          bank: bank,
+          date: date,
+          amount: amount
+        });
+        saveBorcRecords(records);
+
+        document.getElementById('borc-record-form').reset();
+        closeModal('borc-record-modal');
+        renderBorcRecords();
+        showToast('Borç kaydı başarıyla eklendi.', 'success');
+      }
+
       function selectFinansTab(tabKey) {
         if (!FINANS_SECTIONS[tabKey]) return;
 
@@ -3130,6 +3368,16 @@
             renderYatirimRecords();
           } else {
             yatirimPanel.classList.add('hidden');
+          }
+        }
+
+        const borcPanel = document.getElementById('finans-borc-panel');
+        if (borcPanel) {
+          if (tabKey === 'borc') {
+            borcPanel.classList.remove('hidden');
+            renderBorcRecords();
+          } else {
+            borcPanel.classList.add('hidden');
           }
         }
 
@@ -3432,8 +3680,37 @@
           showToast('Yatırım kaydı silindi.', 'info');
         });
 
+        // BORÇ KAYIT butonu, tarih filtresi ve modalı
+        document.getElementById('borc-open-record-btn').addEventListener('click', function () {
+          setFormAlert('borc-form-alert', '');
+          const dateInput = document.getElementById('borc-date');
+          if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+          }
+          openModal('borc-record-modal');
+        });
+        document.getElementById('close-borc-modal-btn').addEventListener('click', function () { closeModal('borc-record-modal'); });
+        document.getElementById('cancel-borc-modal-btn').addEventListener('click', function () { closeModal('borc-record-modal'); });
+        document.getElementById('borc-record-form').addEventListener('submit', handleBorcSubmit);
+        document.getElementById('borc-filter-start').addEventListener('change', renderBorcRecords);
+        document.getElementById('borc-filter-end').addEventListener('change', renderBorcRecords);
+        document.getElementById('borc-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('borc-filter-start').value = '';
+          document.getElementById('borc-filter-end').value = '';
+          renderBorcRecords();
+        });
+        document.getElementById('borc-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-borc]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-borc');
+          const next = loadBorcRecords().filter(function (r) { return r.id !== id; });
+          saveBorcRecords(next);
+          renderBorcRecords();
+          showToast('Borç kaydı silindi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -3442,7 +3719,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal'].forEach(closeModal);
           }
         });
 

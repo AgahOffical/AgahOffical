@@ -1536,37 +1536,6 @@
               <span>OKUYACAKLARIM</span>
             </button>
 
-            <!-- HEDEF -->
-            <button
-              type="button"
-              data-kutuphane-tab="hedef"
-              class="kutuphane-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide"
-            >
-              <svg class="h-8 w-8 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <defs>
-                  <radialGradient id="kTargetRed" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#fb7185"/>
-                    <stop offset="60%" stop-color="#e11d48"/>
-                    <stop offset="100%" stop-color="#9f1239"/>
-                  </radialGradient>
-                  <linearGradient id="kDartShaft" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#38bdf8"/>
-                    <stop offset="100%" stop-color="#1d4ed8"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="23.5" cy="27.5" r="17" fill="#881337"/>
-                <circle cx="22" cy="25" r="17" fill="url(#kTargetRed)" stroke="#fecdd3" stroke-width="1"/>
-                <circle cx="22" cy="25" r="12" fill="#f8fafc"/>
-                <circle cx="22" cy="25" r="7.5" fill="url(#kTargetRed)"/>
-                <circle cx="22" cy="25" r="3" fill="#fef08a"/>
-                <path d="M23 26L40 12" stroke="#0f172a" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round" transform="translate(0 3)"/>
-                <path d="M22.5 24.5L38 9" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M31 16L38.5 8.5" stroke="url(#kDartShaft)" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M34 13L35 5L40 7L37 10Z" fill="#0284c7"/>
-                <path d="M34 13L42 12L40 7L37 10Z" fill="#38bdf8"/>
-              </svg>
-              <span>HEDEF</span>
-            </button>
           </nav>
 
           <!-- Sol Alt 3D ANASAYFA Butonu -->
@@ -1688,6 +1657,40 @@
 
               <!-- Okuma Kayıtları Listesi -->
               <div id="okuma-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
+            </div>
+
+            <!-- OKUDUKLARIM PANEL İÇERİĞİ -->
+            <div id="kutuphane-okuduklarim-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-emerald-600"></i>
+                  <input
+                    id="okuduklarim-filter-start"
+                    type="date"
+                    aria-label="Okuduklarım başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="okuduklarim-filter-end"
+                    type="date"
+                    aria-label="Okuduklarım bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="okuduklarim-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tamamlanan Kitaplar Listesi -->
+              <div id="okuduklarim-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
             </div>
           </div>
         </div>
@@ -4925,6 +4928,13 @@
         reader.readAsDataURL(file);
       }
 
+      function isBookCompleted(rec) {
+        if (!rec) return false;
+        const total = Number(rec.totalPages || rec.pages || 0);
+        const read = Number(rec.readPages || 0);
+        return total > 0 && read >= total;
+      }
+
       function renderKitaplikRecords() {
         const container = document.getElementById('kitaplik-records-container');
         const startInput = document.getElementById('kitaplik-filter-start');
@@ -4946,7 +4956,9 @@
           }
         }
 
-        const allRecords = loadKitaplikRecords();
+        const allRecords = loadKitaplikRecords().filter(function (rec) {
+          return !isBookCompleted(rec);
+        });
         const filtered = allRecords.filter(function (rec) {
           const recDate = rec.startDate || rec.date || '';
           if (startDate && recDate < startDate) return false;
@@ -5048,6 +5060,9 @@
           return;
         }
 
+        const completed = totalPages > 0 && readPages >= totalPages;
+        const finalEndDate = completed && !endDate ? new Date().toISOString().slice(0, 10) : endDate;
+
         const records = loadKitaplikRecords();
         records.unshift({
           id: 'ktp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -5057,7 +5072,7 @@
           totalPages: totalPages,
           readPages: readPages,
           startDate: startDate,
-          endDate: endDate
+          endDate: finalEndDate
         });
         saveKitaplikRecords(records);
 
@@ -5065,7 +5080,12 @@
         updateKitaplikCoverPreview('');
         closeModal('kitaplik-record-modal');
         renderKitaplikRecords();
-        showToast('Kitap kaydı başarıyla eklendi.', 'success');
+        renderOkuduklarimRecords();
+        if (completed) {
+          showToast('Kitap tüm sayfaları okunduğu için OKUDUKLARIM paneline taşındı.', 'success');
+        } else {
+          showToast('Kitap kaydı başarıyla eklendi.', 'success');
+        }
       }
 
       const OKUMA_STORAGE_PREFIX = 'tr_portal_okuma_kaydi_records_v1_';
@@ -5192,18 +5212,21 @@
         const selectEl = document.getElementById('okuma-book-select');
         const pagesReadInput = document.getElementById('okuma-pages-read');
         const dateInput = document.getElementById('okuma-date');
-        const books = loadKitaplikRecords();
+        const allBooks = loadKitaplikRecords();
+        const ongoingBooks = allBooks.filter(function (b) { return !isBookCompleted(b); });
 
-        if (!books.length) {
+        if (!allBooks.length) {
           selectEl.innerHTML = '<option value="">Önce KİTAPLIK panelinden kitap ekleyin</option>';
           setFormAlert('okuma-form-alert', 'Okuma kaydı ekleyebilmek için önce KİTAPLIK panelinden bir kitap kaydetmelisiniz.', 'error');
+        } else if (!ongoingBooks.length) {
+          selectEl.innerHTML = '<option value="">Okunmaya devam eden kitap bulunmuyor</option>';
+          setFormAlert('okuma-form-alert', 'Tüm kayıtlı kitaplarınız tamamlanarak OKUDUKLARIM paneline taşındı. Yeni kitap ekleyebilirsiniz.', 'info');
         } else {
-          const defaultBook = getLatestOngoingBook(books);
-          selectEl.innerHTML = books.map(function (b) {
+          const defaultBook = getLatestOngoingBook(ongoingBooks);
+          selectEl.innerHTML = ongoingBooks.map(function (b) {
             const total = Number(b.totalPages || b.pages || 0);
             const read = Number(b.readPages || 0);
-            const isDone = total > 0 && read >= total;
-            const suffix = isDone ? ' (Tamamlandı)' : (' (' + read + '/' + total + ' syf)');
+            const suffix = ' (' + read + '/' + total + ' syf)';
             return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.title) + escapeHtml(suffix) + '</option>';
           }).join('');
           if (defaultBook) {
@@ -5354,11 +5377,17 @@
         });
         saveOkumaRecords(okumaRecords);
 
+        const justCompleted = totalPages > 0 && newPage >= totalPages;
         document.getElementById('okuma-record-form').reset();
         closeModal('okuma-record-modal');
         renderOkumaRecords();
         renderKitaplikRecords();
-        showToast('Okuma kaydı eklendi ve KİTAPLIK güncellendi.', 'success');
+        renderOkuduklarimRecords();
+        if (justCompleted) {
+          showToast('Kitap tamamlandı ve otomatik olarak OKUDUKLARIM paneline taşındı.', 'success');
+        } else {
+          showToast('Okuma kaydı eklendi ve KİTAPLIK güncellendi.', 'success');
+        }
       }
 
       function selectKutuphaneTab(tabKey) {
@@ -5391,7 +5420,100 @@
           }
         }
 
+        const okuduklarimPanel = document.getElementById('kutuphane-okuduklarim-panel');
+        if (okuduklarimPanel) {
+          if (tabKey === 'okuduklarim') {
+            okuduklarimPanel.classList.remove('hidden');
+            renderOkuduklarimRecords();
+          } else {
+            okuduklarimPanel.classList.add('hidden');
+          }
+        }
+
         toggleKutuphaneSidebar(false);
+      }
+
+      function renderOkuduklarimRecords() {
+        const container = document.getElementById('okuduklarim-records-container');
+        const startInput = document.getElementById('okuduklarim-filter-start');
+        const endInput = document.getElementById('okuduklarim-filter-end');
+        const clearBtn = document.getElementById('okuduklarim-filter-clear-btn');
+        if (!container) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const completedBooks = loadKitaplikRecords().filter(isBookCompleted);
+        const filtered = completedBooks.filter(function (rec) {
+          const recDate = rec.endDate || rec.startDate || rec.date || '';
+          if (startDate && recDate < startDate) return false;
+          if (endDate && recDate > endDate) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          if (hasFilter && completedBooks.length) {
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="col-span-full rounded-2xl border border-sky-200/80 bg-white/85 px-5 py-8 text-center text-xs font-medium text-slate-400 backdrop-blur-sm">Seçili tarih aralığında tamamlanmış kitap bulunamadı.</div>';
+          } else {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = filtered.map(function (rec) {
+          const totalPages = Number(rec.totalPages || rec.pages || 0);
+          const recStart = rec.startDate || rec.date || '-';
+          const recEnd = rec.endDate || '-';
+          const coverHtml = rec.cover
+            ? '<img src="' + escapeHtml(rec.cover) + '" alt="' + escapeHtml(rec.title) + '" class="h-28 w-20 shrink-0 rounded-xl object-cover shadow-md ring-1 ring-emerald-200/90" />'
+            : '<div class="flex h-28 w-20 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/15 via-emerald-50 to-teal-100 text-emerald-600 shadow-inner ring-1 ring-emerald-200/80"><i data-lucide="book-check" class="h-6 w-6"></i></div>';
+
+          return (
+            '<div class="chart-3d-card flex gap-3.5 rounded-2xl p-4 backdrop-blur-sm">' +
+              coverHtml +
+              '<div class="flex min-w-0 flex-1 flex-col justify-between gap-2">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700">TAMAMLANDI</span>' +
+                    '<h4 class="mt-1 truncate text-sm font-extrabold text-slate-900">' + escapeHtml(rec.title) + '</h4>' +
+                    '<p class="truncate text-xs font-semibold text-slate-500">' + escapeHtml(rec.author) + '</p>' +
+                  '</div>' +
+                  '<button type="button" data-delete-okuduklarim="' + escapeHtml(rec.id) + '" aria-label="Kitabı sil" class="rounded-lg p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                    '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                  '</button>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-600">' +
+                    '<span>' + escapeHtml(String(totalPages)) + ' / ' + escapeHtml(String(totalPages)) + ' sayfa</span>' +
+                    '<span class="text-emerald-600">%100</span>' +
+                  '</div>' +
+                  '<div class="h-1.5 w-full overflow-hidden rounded-full bg-emerald-100">' +
+                    '<div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" style="width:100%"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center justify-between gap-1 border-t border-sky-100 pt-2 text-[10px] font-semibold text-slate-500">' +
+                  '<span>Başlangıç: ' + escapeHtml(recStart) + '</span>' +
+                  '<span>Bitiş: ' + escapeHtml(recEnd) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
       }
 
       function openSite(siteKey) {
@@ -5871,13 +5993,38 @@
             const books = loadKitaplikRecords();
             const bIdx = books.findIndex(function (b) { return b.id === target.bookId; });
             if (bIdx !== -1) {
-              books[bIdx].readPages = Math.max(0, Number(books[bIdx].readPages || 0) - Number(target.pagesRead || 0));
+              const updatedRead = Math.max(0, Number(books[bIdx].readPages || 0) - Number(target.pagesRead || 0));
+              const totalP = Number(books[bIdx].totalPages || books[bIdx].pages || 0);
+              books[bIdx].readPages = updatedRead;
+              if (totalP > 0 && updatedRead < totalP && books[bIdx].endDate === target.date) {
+                books[bIdx].endDate = '';
+              }
               saveKitaplikRecords(books);
               renderKitaplikRecords();
+              renderOkuduklarimRecords();
             }
           }
           renderOkumaRecords();
           showToast('Okuma kaydı silindi ve kitap sayfa sayısı güncellendi.', 'info');
+        });
+
+        // OKUDUKLARIM tarih filtresi ve silme dinleyicileri
+        document.getElementById('okuduklarim-filter-start').addEventListener('change', renderOkuduklarimRecords);
+        document.getElementById('okuduklarim-filter-end').addEventListener('change', renderOkuduklarimRecords);
+        document.getElementById('okuduklarim-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('okuduklarim-filter-start').value = '';
+          document.getElementById('okuduklarim-filter-end').value = '';
+          renderOkuduklarimRecords();
+        });
+        document.getElementById('okuduklarim-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-okuduklarim]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-okuduklarim');
+          const next = loadKitaplikRecords().filter(function (r) { return r.id !== id; });
+          saveKitaplikRecords(next);
+          renderOkuduklarimRecords();
+          renderKitaplikRecords();
+          showToast('Kitap kaydı silindi.', 'info');
         });
 
         // Modal arka planına tıklayınca kapatma

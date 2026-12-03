@@ -1692,6 +1692,11 @@
               <!-- Tamamlanan Kitaplar Listesi -->
               <div id="okuduklarim-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
             </div>
+
+            <!-- OKUYACAKLARIM PANEL İÇERİĞİ -->
+            <div id="kutuphane-okuyacaklarim-panel" class="hidden space-y-4">
+              <div id="okuyacaklarim-records-container" class="grid grid-cols-1 gap-3.5 md:grid-cols-2"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -5430,7 +5435,54 @@
           }
         }
 
+        const okuyacaklarimPanel = document.getElementById('kutuphane-okuyacaklarim-panel');
+        if (okuyacaklarimPanel) {
+          if (tabKey === 'okuyacaklarim') {
+            okuyacaklarimPanel.classList.remove('hidden');
+            renderOkuyacaklarimRecords();
+          } else {
+            okuyacaklarimPanel.classList.add('hidden');
+          }
+        }
+
         toggleKutuphaneSidebar(false);
+      }
+
+      const OKUYACAKLARIM_BOOKS = [
+        { author: 'Robert T. Kiyosaki', title: 'Zengin Baba Yoksul Baba' },
+        { author: 'Napoleon Hill', title: 'Düşün ve Zengin Ol' },
+        { author: 'Enes Olgun', title: 'Zenginlik ve Refah Zihniyeti' },
+        { author: 'Grant Cardone', title: '10X Kuralı' },
+        { author: 'Morgan Housel', title: 'Paranın Psikolojisi' },
+        { author: 'Mert Başaran', title: 'Para Bağırır Servet Fısıldar' },
+        { author: 'Cihat E. Çiçek', title: 'Dikkat Zengin Yapabilir' },
+        { author: 'Cihat E. Çiçek', title: 'Sen Uyurken Paran Senin İçin Çalışsın' },
+        { author: 'Giray Kömürcü', title: 'Paranı Nasıl Yönetirsin?' },
+        { author: 'Alfred Mill', title: 'Para Yönetimi 101' }
+      ];
+
+      function renderOkuyacaklarimRecords() {
+        const container = document.getElementById('okuyacaklarim-records-container');
+        if (!container) return;
+
+        container.innerHTML = OKUYACAKLARIM_BOOKS.map(function (book, idx) {
+          return (
+            '<div class="chart-3d-card flex items-center gap-3.5 rounded-2xl p-4 backdrop-blur-sm">' +
+              '<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-600 to-indigo-600 text-sm font-extrabold text-white shadow-[0_6px_14px_-4px_rgba(124,58,237,0.55),inset_0_1px_0_rgba(255,255,255,0.45)]">' +
+                escapeHtml(String(idx + 1)) +
+              '</div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<h4 class="truncate text-sm font-extrabold text-slate-900">' + escapeHtml(book.title) + '</h4>' +
+                '<p class="mt-0.5 truncate text-xs font-semibold text-slate-500">' + escapeHtml(book.author) + '</p>' +
+              '</div>' +
+              '<button type="button" data-start-reading-idx="' + idx + '" title="Kitaplığa Ekle" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-sky-200/90 bg-sky-50/90 px-3 py-1.5 text-[11px] font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white">' +
+                '<i data-lucide="book-plus" class="h-3.5 w-3.5"></i>' +
+                '<span>Kitaplığa Ekle</span>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
       }
 
       function renderOkuduklarimRecords() {
@@ -6025,6 +6077,22 @@
           renderOkuduklarimRecords();
           renderKitaplikRecords();
           showToast('Kitap kaydı silindi.', 'info');
+        });
+
+        // OKUYACAKLARIM listesinden hızlıca KİTAPLIK kayıt modalına aktarım
+        document.getElementById('okuyacaklarim-records-container').addEventListener('click', function (e) {
+          const addBtn = e.target.closest('[data-start-reading-idx]');
+          if (!addBtn) return;
+          const idx = parseInt(addBtn.getAttribute('data-start-reading-idx'), 10);
+          const book = OKUYACAKLARIM_BOOKS[idx];
+          if (!book) return;
+          setFormAlert('kitaplik-form-alert', '');
+          document.getElementById('kitaplik-record-form').reset();
+          updateKitaplikCoverPreview('');
+          document.getElementById('kitaplik-title').value = book.title;
+          document.getElementById('kitaplik-author').value = book.author;
+          document.getElementById('kitaplik-start-date').value = new Date().toISOString().slice(0, 10);
+          openModal('kitaplik-record-modal');
         });
 
         // Modal arka planına tıklayınca kapatma

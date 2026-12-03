@@ -1573,7 +1573,50 @@
             </g>
             <circle cx="1070" cy="80" r="175" stroke="#cfe3f9" stroke-width="34" stroke-opacity="0.48" />
           </svg>
-          <div class="relative z-10 w-full px-4 pb-8 sm:px-5"></div>
+          <div class="relative z-10 w-full px-4 pb-8 sm:px-5">
+            <!-- KİTAPLIK PANEL İÇERİĞİ -->
+            <div id="kutuphane-kitaplik-panel" class="hidden space-y-5">
+              <!-- Üst Araç Çubuğu: Sol Üste Yaslı Tarih Filtresi | Sağ Üste Yaslı KAYIT Butonu -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/90 bg-white/92 px-3 py-2 shadow-xs backdrop-blur-sm">
+                  <i data-lucide="calendar" class="h-4 w-4 shrink-0 text-blue-600"></i>
+                  <input
+                    id="kitaplik-filter-start"
+                    type="date"
+                    aria-label="Kitaplık başlangıç tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <span class="text-xs font-semibold text-slate-400">–</span>
+                  <input
+                    id="kitaplik-filter-end"
+                    type="date"
+                    aria-label="Kitaplık bitiş tarihi"
+                    class="rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  />
+                  <button
+                    id="kitaplik-filter-clear-btn"
+                    type="button"
+                    class="hidden items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                    <span>Temizle</span>
+                  </button>
+                </div>
+
+                <button
+                  id="kitaplik-open-record-btn"
+                  type="button"
+                  class="btn-3d-logout inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                >
+                  <i data-lucide="plus-circle" class="h-4 w-4"></i>
+                  <span>KAYIT</span>
+                </button>
+              </div>
+
+              <!-- Kitaplık Kayıt Listesi -->
+              <div id="kitaplik-records-container" class="hidden grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1930,6 +1973,75 @@
         <!-- 3D Vazgeç / Kaydet Butonları -->
         <div class="flex justify-end gap-3 pt-3">
           <button id="cancel-hedef-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
+          <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: KİTAPLIK 3 BOYUTLU KAYIT PENCERESİ -->
+  <div id="kitaplik-record-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="kitaplik-modal-title">
+    <div class="modal-3d-shell w-full max-w-md overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between border-b border-blue-400/40 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-5 py-4 text-white shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 shadow-inner ring-1 ring-white/30">
+            <i data-lucide="book-open" class="h-4 w-4 text-white"></i>
+          </div>
+          <h3 id="kitaplik-modal-title" class="text-base font-extrabold tracking-wider text-white drop-shadow-xs">KAYIT</h3>
+        </div>
+        <button id="close-kitaplik-modal-btn" type="button" aria-label="Kapat" class="rounded-xl bg-white/15 p-1.5 text-white ring-1 ring-white/25 transition hover:bg-white/25">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="kitaplik-record-form" class="space-y-4 p-6" novalidate>
+        <div id="kitaplik-form-alert" class="hidden rounded-xl border px-3.5 py-2.5 text-xs"></div>
+
+        <div>
+          <label for="kitaplik-title" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Kitap Adı</label>
+          <input id="kitaplik-title" type="text" required placeholder="Örn: Suç ve Ceza" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <div>
+          <label for="kitaplik-author" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Yazar</label>
+          <input id="kitaplik-author" type="text" required placeholder="Örn: Fyodor Dostoyevski" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="kitaplik-genre" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tür</label>
+            <select id="kitaplik-genre" class="input-3d-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800">
+              <option value="Roman">Roman</option>
+              <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+              <option value="Finans &amp; Ekonomi">Finans &amp; Ekonomi</option>
+              <option value="Tarih">Tarih</option>
+              <option value="Bilim &amp; Felsefe">Bilim &amp; Felsefe</option>
+              <option value="Biyografi">Biyografi</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </div>
+          <div>
+            <label for="kitaplik-status" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Durum</label>
+            <select id="kitaplik-status" class="input-3d-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800">
+              <option value="Okuyacağım">Okuyacağım</option>
+              <option value="Okuyorum">Okuyorum</option>
+              <option value="Okudum">Okudum</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="kitaplik-date" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Tarih</label>
+            <input id="kitaplik-date" type="date" required class="input-3d-field w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label for="kitaplik-pages" class="mb-1.5 block text-xs font-bold tracking-wide text-slate-700">Sayfa Sayısı</label>
+            <input id="kitaplik-pages" type="number" min="1" placeholder="Örn: 320" class="input-3d-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3">
+          <button id="cancel-kitaplik-modal-btn" type="button" class="btn-3d-cancel rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Vazgeç</button>
           <button type="submit" class="btn-3d-save rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide">Kaydet</button>
         </div>
       </form>
@@ -4563,6 +4675,147 @@
         }
       }
 
+      const KITAPLIK_STORAGE_PREFIX = 'tr_portal_kitaplik_records_v1_';
+      let memoryKitaplikRecords = {};
+
+      function getKitaplikStorageKey() {
+        const user = getActiveUser();
+        return KITAPLIK_STORAGE_PREFIX + (user ? user.id : 'guest');
+      }
+
+      function loadKitaplikRecords() {
+        const key = getKitaplikStorageKey();
+        if (!persistentAvailable) return memoryKitaplikRecords[key] ? [...memoryKitaplikRecords[key]] : [];
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryKitaplikRecords[key] ? [...memoryKitaplikRecords[key]] : [];
+        }
+      }
+
+      function saveKitaplikRecords(records) {
+        const key = getKitaplikStorageKey();
+        memoryKitaplikRecords[key] = [...records];
+        if (persistentAvailable) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(records));
+          } catch (err) {
+            persistentAvailable = false;
+          }
+        }
+      }
+
+      function renderKitaplikRecords() {
+        const container = document.getElementById('kitaplik-records-container');
+        const startInput = document.getElementById('kitaplik-filter-start');
+        const endInput = document.getElementById('kitaplik-filter-end');
+        const clearBtn = document.getElementById('kitaplik-filter-clear-btn');
+        if (!container) return;
+
+        const startDate = startInput ? startInput.value : '';
+        const endDate = endInput ? endInput.value : '';
+        const hasFilter = Boolean(startDate || endDate);
+
+        if (clearBtn) {
+          if (hasFilter) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('inline-flex');
+          } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('inline-flex');
+          }
+        }
+
+        const allRecords = loadKitaplikRecords();
+        const filtered = allRecords.filter(function (rec) {
+          if (startDate && rec.date < startDate) return false;
+          if (endDate && rec.date > endDate) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          if (hasFilter && allRecords.length) {
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="col-span-full rounded-2xl border border-sky-200/80 bg-white/85 px-5 py-8 text-center text-xs font-medium text-slate-400 backdrop-blur-sm">Seçili tarih aralığında kitap kaydı bulunamadı.</div>';
+          } else {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          return;
+        }
+
+        container.classList.remove('hidden');
+        container.innerHTML = filtered.map(function (rec) {
+          const statusCls = rec.status === 'Okudum'
+            ? 'bg-emerald-100 text-emerald-700'
+            : (rec.status === 'Okuyorum' ? 'bg-blue-100 text-blue-700' : 'bg-violet-100 text-violet-700');
+          return (
+            '<div class="chart-3d-card flex flex-col justify-between gap-3 rounded-2xl p-4 backdrop-blur-sm">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<span class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ' + statusCls + '">' + escapeHtml(rec.status) + '</span>' +
+                  '<h4 class="mt-1.5 truncate text-sm font-extrabold text-slate-900">' + escapeHtml(rec.title) + '</h4>' +
+                  '<p class="truncate text-xs font-semibold text-slate-500">' + escapeHtml(rec.author) + '</p>' +
+                '</div>' +
+                '<button type="button" data-delete-kitaplik="' + escapeHtml(rec.id) + '" aria-label="Kitabı sil" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600">' +
+                  '<i data-lucide="trash-2" class="h-4 w-4"></i>' +
+                '</button>' +
+              '</div>' +
+              '<div class="flex items-center justify-between border-t border-sky-100 pt-2.5 text-[11px] font-semibold text-slate-500">' +
+                '<span>' + escapeHtml(rec.genre) + (rec.pages ? (' • ' + escapeHtml(rec.pages) + ' syf') : '') + '</span>' +
+                '<span>' + escapeHtml(rec.date) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.lucide) window.lucide.createIcons({ nodes: [container] });
+      }
+
+      function handleKitaplikSubmit(e) {
+        e.preventDefault();
+        setFormAlert('kitaplik-form-alert', '');
+
+        const title = document.getElementById('kitaplik-title').value.trim();
+        const author = document.getElementById('kitaplik-author').value.trim();
+        const genre = document.getElementById('kitaplik-genre').value;
+        const status = document.getElementById('kitaplik-status').value;
+        const date = document.getElementById('kitaplik-date').value;
+        const pages = document.getElementById('kitaplik-pages').value.trim();
+
+        if (!title) {
+          setFormAlert('kitaplik-form-alert', 'Lütfen kitap adını girin.', 'error');
+          return;
+        }
+        if (!author) {
+          setFormAlert('kitaplik-form-alert', 'Lütfen yazar adını girin.', 'error');
+          return;
+        }
+        if (!date) {
+          setFormAlert('kitaplik-form-alert', 'Lütfen bir tarih seçin.', 'error');
+          return;
+        }
+
+        const records = loadKitaplikRecords();
+        records.unshift({
+          id: 'ktp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: title,
+          author: author,
+          genre: genre,
+          status: status,
+          date: date,
+          pages: pages ? parseInt(pages, 10) : 0
+        });
+        saveKitaplikRecords(records);
+
+        document.getElementById('kitaplik-record-form').reset();
+        closeModal('kitaplik-record-modal');
+        renderKitaplikRecords();
+        showToast('Kitap kaydı başarıyla eklendi.', 'success');
+      }
+
       function selectKutuphaneTab(tabKey) {
         document.querySelectorAll('.kutuphane-nav-btn').forEach(function (btn) {
           const isActive = btn.getAttribute('data-kutuphane-tab') === tabKey;
@@ -4572,6 +4825,17 @@
             btn.className = 'kutuphane-nav-btn finans-panel-3d flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-bold tracking-wide';
           }
         });
+
+        const kitaplikPanel = document.getElementById('kutuphane-kitaplik-panel');
+        if (kitaplikPanel) {
+          if (tabKey === 'kitaplik') {
+            kitaplikPanel.classList.remove('hidden');
+            renderKitaplikRecords();
+          } else {
+            kitaplikPanel.classList.add('hidden');
+          }
+        }
+
         toggleKutuphaneSidebar(false);
       }
 
@@ -4972,8 +5236,37 @@
           showToast('Hedef kaydı silindi.', 'info');
         });
 
+        // KİTAPLIK KAYIT butonu, tarih filtresi ve modalı
+        document.getElementById('kitaplik-open-record-btn').addEventListener('click', function () {
+          setFormAlert('kitaplik-form-alert', '');
+          const dateInput = document.getElementById('kitaplik-date');
+          if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+          }
+          openModal('kitaplik-record-modal');
+        });
+        document.getElementById('close-kitaplik-modal-btn').addEventListener('click', function () { closeModal('kitaplik-record-modal'); });
+        document.getElementById('cancel-kitaplik-modal-btn').addEventListener('click', function () { closeModal('kitaplik-record-modal'); });
+        document.getElementById('kitaplik-record-form').addEventListener('submit', handleKitaplikSubmit);
+        document.getElementById('kitaplik-filter-start').addEventListener('change', renderKitaplikRecords);
+        document.getElementById('kitaplik-filter-end').addEventListener('change', renderKitaplikRecords);
+        document.getElementById('kitaplik-filter-clear-btn').addEventListener('click', function () {
+          document.getElementById('kitaplik-filter-start').value = '';
+          document.getElementById('kitaplik-filter-end').value = '';
+          renderKitaplikRecords();
+        });
+        document.getElementById('kitaplik-records-container').addEventListener('click', function (e) {
+          const delBtn = e.target.closest('[data-delete-kitaplik]');
+          if (!delBtn) return;
+          const id = delBtn.getAttribute('data-delete-kitaplik');
+          const next = loadKitaplikRecords().filter(function (r) { return r.id !== id; });
+          saveKitaplikRecords(next);
+          renderKitaplikRecords();
+          showToast('Kitap kaydı silindi.', 'info');
+        });
+
         // Modal arka planına tıklayınca kapatma
-        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal'].forEach(function (id) {
+        ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal'].forEach(function (id) {
           document.getElementById(id).addEventListener('click', function (e) {
             if (e.target === this) closeModal(id);
           });
@@ -4982,7 +5275,7 @@
         // ESC ile açık modalları kapatma
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal'].forEach(closeModal);
+            ['reset-modal', 'terms-modal', 'gg-record-modal', 'yatirim-record-modal', 'borc-record-modal', 'hedef-record-modal', 'kitaplik-record-modal'].forEach(closeModal);
           }
         });
 
